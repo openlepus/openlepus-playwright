@@ -17,4 +17,8 @@ async test "页面标题" {
 
 `openlepus/playwright` 尚未发布。请先按[快速开始](examples/getting_started/README.md)从源码运行，再参考[网络拦截](examples/network_mocking/README.md)、[虚拟时钟](examples/virtual_clock/README.md)、[截图](examples/screenshots/README.md)和[测试](examples/testing/README.md)。
 
+在 `async fn` 或 `async test` 中，调用异步函数会自动等待结果。[顺序调用示例](examples/testing/reader_test.mbt)展示了如何在点击前登记事件，点击后读取结果。也可以用 `on_*` 持续订阅事件。
+
+[接口清单](docs/api.md)列出全部 745 条 JS 文档成员对应的公开方法，并标明使用 JS 原生值的场景。可选断言包依赖 `@playwright/test@1.66.0`。生成数量不代表实际浏览器测试覆盖率。
+
 升级前请查看[兼容性说明](docs/compatibility.md)。开发、评审和发布流程见[贡献指南](CONTRIBUTING.md)。
