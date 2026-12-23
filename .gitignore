@@ -4,3 +4,8 @@ _build/
 target/
 node_modules/
 *.log
+
+/api.generated.mbt
+pkg.generated.mbti
+/tools/signatures.txt
+/docs/api.md

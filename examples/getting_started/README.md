@@ -4,6 +4,7 @@ From the repository root, use stable MoonBit and Node 26 on Linux.
 
 ```sh
 npm ci --ignore-scripts
+moon run --deny-warn tools/bootstrap.mbtx
 node node_modules/playwright-core/cli.js install chromium
 moon run examples/getting_started --target js
 ```

@@ -2,14 +2,14 @@
 
 ## Scope
 
-The JS package delegates actions and protocol handling to the installed Playwright runtime. The SDK owns the MoonBit representation, cancellation boundaries and resource lifetime. See the [inventory](api.md), [generated public interface](../pkg.generated.mbti) and [compatibility notes](compatibility.md).
+The JS package delegates actions and protocol handling to the installed Playwright runtime. The SDK owns the MoonBit representation, cancellation boundaries and resource lifetime. See the generated inventory in `docs/api.md`, generated public interface in `pkg.generated.mbti` and [compatibility notes](compatibility.md).
 
 ## Generation
 
 1. [Source acquisition](../tools/upstream.mbtx) extracts the public documentation and three parser files from a pinned upstream archive after SHA-256 verification. The source stays in the ignored build area.
 2. The [generator](../tools/generate.mbtx) uses the official parser for the core, mobile and Electron documentation, filters for JavaScript and expands inherited members. Only its input adapter reads Playwright internals and TypeScript ASTs. The generator sees member names, argument and option types, async flags, literal unions, versions and matching declaration signatures.
-3. Lower every member into a recursive model. Generate handles, record constructors and getters, union variants, options, event subscriptions, single-event waits and Promise wrappers. The [generated file](../api.generated.mbt) preserves JS receivers and omitted argument positions. Unknown types or missing declarations fail generation. The adapter name table reserves shorthand names while still emitting the generated variants.
-4. Resolve inherited declarations, exports and Playwright Test matchers. Supplement the three name-only Android types using official type aliases. Record the [declarations](../tools/signatures.txt) for review. Check names, kinds, core async flags and positional arity. Fold the waitForEvent predicate into its second argument and follow declared $eval arity. Inspect detailed argument and result types during upgrades.
+3. Lower every member into a recursive model. Generate handles, record constructors and getters, union variants, options, event subscriptions, single-event waits and Promise wrappers. The generated file `api.generated.mbt` preserves JS receivers and omitted argument positions. Unknown types or missing declarations fail generation. The adapter name table reserves shorthand names while still emitting the generated variants.
+4. Resolve inherited declarations, exports and Playwright Test matchers. Supplement the three name-only Android types using official type aliases. Record the declarations in `tools/signatures.txt` for review. Check names, kinds, core async flags and positional arity. Fold the waitForEvent predicate into its second argument and follow declared $eval arity. Inspect detailed argument and result types during upgrades.
 5. The [audit](../tools/audit.mbtx) checks the pinned inventory size and every emitted name against the compiler interface. Update the baseline only after reviewing upstream changes. The [runtime bridge](../wire.mbt) handles native payloads and event cleanup. Optional Android, Electron and assertion loaders share generated handles.
 
 ## Lifetime
@@ -18,15 +18,14 @@ Browser contexts isolate storage. Close them and their parent browsers in protec
 
 ## Local checks
 
+Run the [bootstrap script](../tools/bootstrap.mbtx) after installing the locked Node dependencies. Every CI and release checkout generates the binding, interfaces, inventory and declaration snapshot locally. Keep these outputs out of Git. Mooncakes source archives include the generated SDK, so consumers need no generation step. For upgrades, review the new declaration snapshot against a previous local build before updating `tools/signatures.sha256`.
+
 Use stable MoonBit and Node 26 on Linux. Install the OS dependencies for your browser through Playwright on a disposable runner. From the repository root run the following checks.
 
 ```sh
 npm ci --ignore-scripts
 node node_modules/playwright-core/cli.js install chromium firefox webkit
-moon run --deny-warn tools/upstream.mbtx
-moon run --deny-warn tools/generate.mbtx --target js
-moon info
-moon run --deny-warn tools/audit.mbtx
+moon run --deny-warn tools/bootstrap.mbtx
 moon fmt
 moon fmt tools/*.mbtx .github/scripts/*.mbtx
 git diff --exit-code

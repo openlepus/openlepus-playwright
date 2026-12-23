@@ -4,7 +4,7 @@ The reference pair is Playwright **1.66.0** and Node **26.13.1** on Linux. Insta
 
 ## Reading the inventory
 
-The [inventory](api.md) maps 656 methods, 31 properties and 58 events to the [public interface](../pkg.generated.mbti). Upstream rows include inherited members and documented overloads. The 938 public symbols include convenience signatures, additional union variants and two operations per event. The TS column counts candidate declarations by name and kind. A row does not guarantee every TypeScript overload, default, option or runtime environment has been tested.
+The generated inventory in `docs/api.md` maps 656 methods, 31 properties and 58 events to the public interface in `pkg.generated.mbti`. Upstream rows include inherited members and documented overloads. The 938 public symbols include convenience signatures, additional union variants and two operations per event. The TS column counts candidate declarations by name and kind. A row does not guarantee every TypeScript overload, default, option or runtime environment has been tested.
 
 ## OpenLepus migration audit
 

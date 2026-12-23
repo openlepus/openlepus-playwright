@@ -51,6 +51,8 @@ jobs:
       - run: pnpm --dir .github/release install --frozen-lockfile --ignore-scripts
       - name: Refresh the Mooncakes index for the release scripts
         run: moon update
+      - run: npm ci --ignore-scripts
+      - run: moon run --deny-warn tools/bootstrap.mbtx
       - name: Verify the checked commit is still current
         env:
           GH_TOKEN: ${{ github.token }}
@@ -102,7 +104,13 @@ jobs:
       - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
         with:
           version: stable
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
       - run: moon update
+      - run: npm ci --ignore-scripts
+      - run: moon run --deny-warn tools/bootstrap.mbtx
       - name: Verify the release version
         id: registry
         env:

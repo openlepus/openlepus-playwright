@@ -32,14 +32,14 @@ jobs:
           package-manager-cache: false
       - run: moon update
       - run: npm ci --ignore-scripts
+      - name: Generate and audit the JS bindings
+        run: |
+          test -z "$(git ls-files 'api.generated.mbt' 'pkg.generated.mbti' '*/pkg.generated.mbti' 'tools/signatures.txt' 'docs/api.md')"
+          moon run --deny-warn tools/bootstrap.mbtx
       - run: node node_modules/playwright-core/cli.js install --with-deps ${{ matrix.engine }}
-      - name: Regenerate and verify the public interface
+      - name: Check source formatting
         if: matrix.engine == 'chromium'
         run: |
-          moon run --deny-warn tools/upstream.mbtx
-          moon run --deny-warn tools/generate.mbtx --target js
-          moon info
-          moon run --deny-warn tools/audit.mbtx
           moon fmt
           moon fmt tools/*.mbtx .github/scripts/*.mbtx
           git diff --exit-code

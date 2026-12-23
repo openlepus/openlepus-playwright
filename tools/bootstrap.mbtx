@@ -1,0 +1,24 @@
+----
+import {
+  "moonbitlang/core/async/process",
+}
+----
+
+///|
+async fn run(cmd : String, args : Array[String]) -> Unit {
+  let result = @process.run(cmd, args)
+  guard result.exit_code == 0 else {
+    fail(cmd + " failed " + result.stderr_text())
+  }
+}
+
+///|
+/// Materialize the SDK for a fresh checkout after npm ci.
+async fn main {
+  run("moon", ["run", "--deny-warn", "tools/upstream.mbtx"])
+  run("moon", ["run", "--deny-warn", "tools/generate.mbtx", "--target", "js"])
+  run("sha256sum", ["-c", "tools/signatures.sha256"])
+  run("moon", ["fmt", "api.generated.mbt"])
+  run("moon", ["info"])
+  run("moon", ["run", "--deny-warn", "tools/audit.mbtx"])
+}
