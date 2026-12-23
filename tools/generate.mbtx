@@ -1,0 +1,368 @@
+----
+import {
+  "moonbitlang/async",
+  "moonbitlang/async/js_async",
+}
+----
+
+// Only this adapter knows the upstream documentation and TypeScript AST shapes.
+///|
+#external
+type Member
+
+///|
+extern "js" fn load() -> @js_async.Promise[FixedArray[Member]] =
+  #| async () => {
+  #|   const root = process.cwd() + "/"
+  #|   const up = root + ".local/upstream/"
+  #|   const docs = up + "docs/src/"
+  #|   const {readFileSync:read} = await import("node:fs")
+  #|   const pw = root + "node_modules/playwright-core/"
+  #|   const version = dir => JSON.parse(read(dir+"package.json","utf8")).version
+  #|   if (version(up) !== version(pw)) throw Error("Playwright source/runtime version mismatch")
+  #|   const {parseApi} = await import(up+"utils/doclint/api_parser.js")
+  #|   const api = parseApi(docs+"api").mergeWith(parseApi(docs+"electron-api",docs+"api/params.md"))
+  #|     .mergeWith(parseApi(docs+"mobile-api",docs+"api/params.md"))
+  #|   api.filterForLanguage("js")
+  #|   const errors = []
+  #|   api.copyDocsFromSuperclasses(errors)
+  #|   if (errors.length) throw Error(errors.join("\n"))
+  #|   const ts = (await import(root+"node_modules/typescript/lib/typescript.js")).default
+  #|   const file = ts.createSourceFile("types.d.ts",read(pw+"types/types.d.ts","utf8"),ts.ScriptTarget.Latest,true)
+  #|   if (file.parseDiagnostics.length) throw Error("Invalid Playwright declarations")
+  #|   const byClass = new Map()
+  #|   for (const n of file.statements) if(ts.isInterfaceDeclaration(n)) {
+  #|     const name = n.name.text
+  #|     const list = byClass.get(name) || []
+  #|     byClass.set(name,list.concat([...n.members]))
+  #|   }
+  #|   const result = []
+  #|   for(const c of api.classesArray) for(const m of c.membersArray) {
+  #|     const members = byClass.get(c.name) || []
+  #|     const matches = members.filter(x=>m.kind==="event"
+  #|       ? x.name?.getText()==="on" && x.parameters[0]?.type?.literal?.text===m.alias
+  #|       : x.name?.getText()===m.alias && (m.kind==="property" ? ts.isPropertySignature(x)
+  #|         : ts.isMethodSignature(x) && m.async===x.type.getText().startsWith("Promise<")))
+  #|     const sig = matches.map(x=>x.getText().replace(/\/\*[\s\S]*?\*\//g,"").replace(/\s+/g," ")).join("\n")
+  #|     result.push({cls:c.name,m,sig})
+  #|   }
+  #|   return result
+  #| }
+
+///|
+extern "js" fn cls(m : Member) -> String =
+  #| x => x.cls
+
+///|
+extern "js" fn kind(m : Member) -> String =
+  #| x => x.m.kind
+
+///|
+extern "js" fn name(m : Member) -> String =
+  #| x => x.m.alias
+
+///|
+extern "js" fn signature(m : Member) -> String =
+  #| x => x.sig
+
+///|
+extern "js" fn is_async(m : Member) -> Bool =
+  #| x => x.m.async
+
+///|
+extern "js" fn args(m : Member) -> FixedArray[Member] =
+  #| x => x.m.argsArray.map(m=>({m}))
+
+///|
+extern "js" fn required(m : Member) -> Bool =
+  #| x => !!x.m.required
+
+///|
+extern "js" fn options(m : Member) -> FixedArray[Member] =
+  #| x => (x.m.args.get("options")?.type.properties || []).map(m=>({m}))
+
+///|
+extern "js" fn typ(m : Member) -> String =
+  #| x => x.m.type?.name || x.m.type?.expression || "unknown"
+
+///|
+extern "js" fn since(m : Member) -> String =
+  #| x => x.m.since
+
+///|
+extern "js" fn snake(s : String) -> String =
+  #| s => s.replace(/([A-Z]+)([A-Z][a-z])/g,"$1_$2").replace(/([a-z0-9])([A-Z])/g,"$1_$2").toLowerCase()
+
+///|
+extern "js" fn write(path : String, data : String) -> @js_async.Promise[Unit] =
+  #| async (path,data) => (await import("node:fs")).writeFileSync(path,data)
+
+///|
+let handles : Array[String] = [
+  "BrowserType", "Browser", "BrowserContext", "Page", "Locator", "Frame", "FrameLocator",
+  "Clock", "Request", "Response", "Route", "Disposable", "Keyboard", "Mouse", "Touchscreen",
+  "Tracing", "Download", "Dialog", "ConsoleMessage",
+]
+
+// Select the portable subset. An API change on this list must break generation.
+
+///|
+let groups : Map[String, String] = {
+  "BrowserType": "name launch",
+  "Browser": "isConnected newPage newContext close",
+  "BrowserContext": "newPage close clearCookies setDefaultTimeout tracing",
+  "Page": "url title content setContent close isClosed bringToFront context mainFrame locator frameLocator getByText getByLabel click fill inputValue innerText isVisible setDefaultTimeout screenshot keyboard mouse touchscreen clock press waitForURL waitForResponse waitForRequest",
+  "Frame": "url title content locator getByText frameLocator",
+  "FrameLocator": "locator getByText getByLabel frameLocator",
+  "Locator": "locator frameLocator getByText getByLabel count first last nth click dblclick check uncheck isChecked isEnabled isDisabled isVisible isHidden innerText innerHTML inputValue fill clear press hover focus blur waitFor screenshot setInputFiles",
+  "Clock": "install resume runFor fastForward pauseAt setFixedTime setSystemTime",
+  "Keyboard": "press insertText down up",
+  "Mouse": "move click wheel",
+  "Touchscreen": "tap",
+  "Request": "url method resourceType isNavigationRequest",
+  "Response": "url status statusText ok request body text",
+  "Route": "request abort continue",
+  "Disposable": "dispose",
+  "Dialog": "message dismiss accept defaultValue",
+  "Download": "suggestedFilename saveAs cancel",
+  "ConsoleMessage": "text",
+  "Tracing": "start stop",
+}
+
+///|
+let custom : Map[String, String] = {
+  "Page": "goto reload setViewportSize evaluate route emulateMedia waitForEvent",
+  "BrowserContext": "storageState",
+  "Locator": "textContent getAttribute",
+  "Route": "fulfill",
+}
+
+///|
+fn primitive(t : String) -> String {
+  match t {
+    "void" => "Unit"
+    "boolean" => "Bool"
+    "string" | "path" => "String"
+    "float" => "Double"
+    "int" => "Int"
+    "Buffer" => "Bytes"
+    _ => if handles.contains(t) { t } else { abort("Unsupported type " + t) }
+  }
+}
+
+///|
+fn emit(m : Member) -> String {
+  let c = cls(m)
+  let js = name(m)
+  let id = match js {
+    "continue" => "continue_"
+    "resume" => "resume_clock"
+    "move" => "move_to"
+    "method" => "http_method"
+    _ => snake(js)
+  }
+  let out = primitive(typ(m))
+  let mut signature_text = "self : " + c
+  let mut raw = signature_text
+  let mut pass = ""
+  let mut call = ""
+  let mut setup = ""
+  let mut signal = false
+  for a in args(m) {
+    let key = name(a)
+    if key == "options" {
+      continue
+    }
+    let t = typ(a)
+    let mt = if c == "Clock" && t.contains("[long]") {
+      "Int64"
+    } else if t.contains("[string]") || t.contains("[path]") {
+      "String"
+    } else {
+      primitive(t)
+    }
+    let label = snake(key)
+    if !required(a) && key != "selector" {
+      continue
+    }
+    signature_text += ", " + label + " : " + mt
+    raw += ", " + label + " : " + mt
+    pass += ", " + label
+    if call != "" {
+      call += ", "
+    }
+    call += if mt == "Int64" { "Number(" + label + ")" } else { label }
+  }
+  for opt in options(m) {
+    let k = name(opt)
+    if k == "signal" {
+      signal = true
+      continue
+    }
+    let ot = match k {
+      "timeout" | "delay" | "clickCount" => "Int"
+      "force"
+      | "exact"
+      | "fullPage"
+      | "headless"
+      | "screenshots"
+      | "snapshots"
+      | "hasTouch"
+      | "acceptDownloads" => "Bool"
+      "channel" | "executablePath" | "locale" | "path" | "baseURL" => "String"
+      _ => continue
+    }
+    let label = snake(k)
+    signature_text += ", " + label + "? : " + ot
+    if setup == "" {
+      setup = "  let opts = options()\n"
+    }
+    setup += "  if " +
+      label +
+      " is Some(v) { opts.put_" +
+      snake(ot) +
+      "(\"" +
+      k +
+      "\", v) }\n"
+  }
+  if signal {
+    if setup == "" {
+      setup = "  let opts = options()\n"
+    }
+    setup += "  let controller = @js_async.AbortController::new()\n  opts.put_signal(controller.signal())\n"
+  }
+  if setup != "" {
+    raw += ", opts : Options"
+    pass += ", opts"
+    if call != "" {
+      call += ", "
+    }
+    call += "opts"
+  }
+  let async_ = is_async(m)
+  let access = "self." +
+    js +
+    (if kind(m) == "property" { "" } else { "(" + call + ")" })
+  let expr = if out == "Bytes" {
+    access + ".then(b => new Uint8Array(b))"
+  } else {
+    access
+  }
+  let ffi = "ffi_" + snake(c) + "_" + id
+  let ret = if async_ { "@js_async.Promise[" + out + "]" } else { out }
+  let action = if async_ { "async " } else { "" }
+  let wait = if signal {
+    ".wait(abort_controller=controller)"
+  } else if async_ {
+    ".wait()"
+  } else {
+    ""
+  }
+  let doc = "/// Playwright " + c + "." + js + " (since " + since(m) + ")."
+  "extern \"js\" fn " +
+  ffi +
+  "(" +
+  raw +
+  ") -> " +
+  ret +
+  " =\n  #| (self" +
+  pass +
+  ") => " +
+  expr +
+  "\n\n" +
+  doc +
+  "\npub " +
+  action +
+  "fn " +
+  c +
+  "::" +
+  id +
+  "(" +
+  signature_text +
+  ") -> " +
+  out +
+  " {\n" +
+  setup +
+  "  " +
+  ffi +
+  "(self" +
+  pass +
+  ")" +
+  wait +
+  "\n}\n\n"
+}
+
+///|
+async fn main {
+  let data = load().wait()
+  let mut code = "// Generated by tools/generate.mbtx from Playwright API docs. Do not edit.\n\n"
+  let mut report = "# API inventory\n\nOfficial documentation filtered for JavaScript. Generated and adapted rows describe selected signatures only. See pkg.generated.mbti for supported arguments. Unbound rows have no public binding. TS counts matching declarations by name and kind, including overloads.\n\n"
+  let mut rows = "| Class | Kind | Member | Binding | TS |\n|---|---|---|---|---|\n"
+  let pending : Map[String, Bool] = Map([])
+  for c in handles {
+    code += "#external\npub type " + c + "\n\n"
+  }
+  for c, names in groups {
+    for n in names.split(" ") {
+      pending[c + "." + n.to_owned()] = true
+    }
+  }
+  for c, names in custom {
+    for n in names.split(" ") {
+      pending[c + "." + n.to_owned()] = false
+    }
+  }
+  let mut generated = 0
+  let mut adapted = 0
+  for m in data {
+    let key = cls(m) + "." + name(m)
+    let sig = signature(m)
+    let selected = if kind(m) == "event" { None } else { pending.get(key) }
+    let status = match selected {
+      Some(auto) => {
+        guard sig != "" else {
+          fail("Missing declaration or changed async signature: " + key)
+        }
+        pending.remove(key)
+        if auto {
+          code += emit(m)
+          generated += 1
+          "Generated"
+        } else {
+          adapted += 1
+          "Adapted"
+        }
+      }
+      None =>
+        if kind(m) == "event" &&
+          cls(m) == "Page" &&
+          ["dialog", "request", "response", "console", "download", "pageerror"].contains(
+            name(m),
+          ) {
+          guard sig != "" else { fail("Missing event: " + key) }
+          adapted += 1
+          "Adapted"
+        } else {
+          "Unbound"
+        }
+    }
+    let n = if sig == "" { 0 } else { sig.split("\n").count() }
+    rows += "| " +
+      cls(m) +
+      " | " +
+      kind(m) +
+      " | " +
+      name(m) +
+      " | " +
+      status +
+      " | " +
+      n.to_string() +
+      " |\n"
+  }
+  for k, _ in pending {
+    fail("Missing upstream member " + k)
+  }
+  report += "\{generated} generated and \{adapted} adapted of \{data.length()} members.\n\n"
+  write("api.generated.mbt", code).wait()
+  write("docs/api.md", report + rows).wait()
+}

@@ -1,0 +1,213 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "openlepus/playwright"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub async fn[T] with_browser(async (Browser) -> T, engine? : Engine, headless? : Bool, executable_path? : String) -> T
+
+// Errors
+
+// Types and methods
+#external
+pub type Browser
+pub async fn Browser::close(Self) -> Unit
+pub fn Browser::is_connected(Self) -> Bool
+pub async fn Browser::new_context(Self, accept_downloads? : Bool, base_url? : String, has_touch? : Bool, locale? : String) -> BrowserContext
+pub async fn Browser::new_page(Self, accept_downloads? : Bool, base_url? : String, has_touch? : Bool, locale? : String) -> Page
+pub async fn[T] Browser::with_page(Self, async (Page) -> T, locale? : String) -> T
+
+#external
+pub type BrowserContext
+pub async fn BrowserContext::clear_cookies(Self, path? : String) -> Unit
+pub async fn BrowserContext::close(Self) -> Unit
+pub async fn BrowserContext::new_page(Self) -> Page
+pub fn BrowserContext::set_default_timeout(Self, Double) -> Unit
+pub async fn BrowserContext::storage_state(Self) -> @json.Json
+pub fn BrowserContext::tracing(Self) -> Tracing
+
+#external
+pub type BrowserType
+pub async fn BrowserType::launch(Self, channel? : String, executable_path? : String, headless? : Bool, timeout? : Int32) -> Browser
+pub fn BrowserType::name(Self) -> String
+
+#external
+pub type Clock
+pub async fn Clock::fast_forward(Self, Int64) -> Unit
+pub async fn Clock::install(Self) -> Unit
+pub async fn Clock::pause_at(Self, Int64) -> Unit
+pub async fn Clock::resume_clock(Self) -> Unit
+pub async fn Clock::run_for(Self, Int64) -> Unit
+pub async fn Clock::set_fixed_time(Self, Int64) -> Unit
+pub async fn Clock::set_system_time(Self, Int64) -> Unit
+
+pub(all) enum ColorScheme {
+  Light
+  Dark
+  NoPreference
+}
+
+#external
+pub type ConsoleMessage
+pub fn ConsoleMessage::text(Self) -> String
+
+#external
+pub type Dialog
+pub async fn Dialog::accept(Self) -> Unit
+pub fn Dialog::default_value(Self) -> String
+pub async fn Dialog::dismiss(Self) -> Unit
+pub fn Dialog::message(Self) -> String
+
+#external
+pub type Disposable
+pub async fn Disposable::dispose(Self) -> Unit
+
+#external
+pub type Download
+pub async fn Download::cancel(Self) -> Unit
+pub async fn Download::save_as(Self, String) -> Unit
+pub fn Download::suggested_filename(Self) -> String
+
+pub(all) enum Engine {
+  Chromium
+  Firefox
+  WebKit
+}
+pub async fn Engine::driver(Self) -> BrowserType
+
+#external
+pub type Frame
+pub async fn Frame::content(Self) -> String
+pub fn Frame::frame_locator(Self, String) -> FrameLocator
+pub fn Frame::get_by_text(Self, String, exact? : Bool) -> Locator
+pub fn Frame::locator(Self, String) -> Locator
+pub async fn Frame::title(Self) -> String
+pub fn Frame::url(Self) -> String
+
+#external
+pub type FrameLocator
+pub fn FrameLocator::frame_locator(Self, String) -> Self
+pub fn FrameLocator::get_by_label(Self, String, exact? : Bool) -> Locator
+pub fn FrameLocator::get_by_text(Self, String, exact? : Bool) -> Locator
+pub fn FrameLocator::locator(Self, String) -> Locator
+
+#external
+pub type Keyboard
+pub async fn Keyboard::down(Self, String) -> Unit
+pub async fn Keyboard::insert_text(Self, String) -> Unit
+pub async fn Keyboard::press(Self, String, delay? : Int32) -> Unit
+pub async fn Keyboard::up(Self, String) -> Unit
+
+#external
+pub type Locator
+pub async fn Locator::blur(Self, timeout? : Int32) -> Unit
+pub async fn Locator::check(Self, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::clear(Self, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::click(Self, click_count? : Int32, delay? : Int32, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::count(Self) -> Int32
+pub async fn Locator::dblclick(Self, delay? : Int32, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::fill(Self, String, force? : Bool, timeout? : Int32) -> Unit
+pub fn Locator::first(Self) -> Self
+pub async fn Locator::focus(Self, timeout? : Int32) -> Unit
+pub fn Locator::frame_locator(Self, String) -> FrameLocator
+pub async fn Locator::get_attribute(Self, String) -> String?
+pub fn Locator::get_by_label(Self, String, exact? : Bool) -> Self
+pub fn Locator::get_by_text(Self, String, exact? : Bool) -> Self
+pub async fn Locator::hover(Self, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::inner_html(Self, timeout? : Int32) -> String
+pub async fn Locator::inner_text(Self, timeout? : Int32) -> String
+pub async fn Locator::input_value(Self, timeout? : Int32) -> String
+pub async fn Locator::is_checked(Self, timeout? : Int32) -> Bool
+pub async fn Locator::is_disabled(Self, timeout? : Int32) -> Bool
+pub async fn Locator::is_enabled(Self, timeout? : Int32) -> Bool
+pub async fn Locator::is_hidden(Self, timeout? : Int32) -> Bool
+pub async fn Locator::is_visible(Self, timeout? : Int32) -> Bool
+pub fn Locator::last(Self) -> Self
+pub fn Locator::locator(Self, String) -> Self
+pub fn Locator::nth(Self, Int32) -> Self
+pub async fn Locator::press(Self, String, delay? : Int32, timeout? : Int32) -> Unit
+pub async fn Locator::screenshot(Self, path? : String, timeout? : Int32) -> Bytes
+pub async fn Locator::set_input_files(Self, String, timeout? : Int32) -> Unit
+pub async fn Locator::text_content(Self) -> String?
+pub async fn Locator::uncheck(Self, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::wait_for(Self, timeout? : Int32) -> Unit
+
+#external
+pub type Mouse
+pub async fn Mouse::click(Self, Double, Double, click_count? : Int32, delay? : Int32) -> Unit
+pub async fn Mouse::move_to(Self, Double, Double) -> Unit
+pub async fn Mouse::wheel(Self, Double, Double) -> Unit
+
+#external
+pub type Page
+pub async fn Page::bring_to_front(Self) -> Unit
+pub async fn Page::click(Self, String, click_count? : Int32, delay? : Int32, force? : Bool, timeout? : Int32) -> Unit
+pub fn Page::clock(Self) -> Clock
+pub async fn Page::close(Self) -> Unit
+pub async fn Page::content(Self) -> String
+pub fn Page::context(Self) -> BrowserContext
+pub async fn Page::emulate_media(Self, color_scheme~ : ColorScheme) -> Unit
+pub async fn Page::evaluate(Self, String) -> @json.Json
+pub async fn Page::fill(Self, String, String, force? : Bool, timeout? : Int32) -> Unit
+pub fn Page::frame_locator(Self, String) -> FrameLocator
+pub fn Page::get_by_label(Self, String, exact? : Bool) -> Locator
+pub fn Page::get_by_text(Self, String, exact? : Bool) -> Locator
+pub async fn Page::goto(Self, String, timeout? : Int32) -> Response?
+pub async fn Page::inner_text(Self, String, timeout? : Int32) -> String
+pub async fn Page::input_value(Self, String, timeout? : Int32) -> String
+pub fn Page::is_closed(Self) -> Bool
+pub async fn Page::is_visible(Self, String, timeout? : Int32) -> Bool
+pub fn Page::keyboard(Self) -> Keyboard
+pub fn Page::locator(Self, String) -> Locator
+pub fn Page::main_frame(Self) -> Frame
+pub fn Page::mouse(Self) -> Mouse
+pub async fn Page::press(Self, String, String, delay? : Int32, timeout? : Int32) -> Unit
+pub async fn Page::reload(Self) -> Response?
+pub async fn Page::screenshot(Self, full_page? : Bool, path? : String, timeout? : Int32) -> Bytes
+pub async fn Page::set_content(Self, String, timeout? : Int32) -> Unit
+pub fn Page::set_default_timeout(Self, Double) -> Unit
+pub async fn Page::set_viewport_size(Self, width~ : Int32, height~ : Int32) -> Unit
+pub async fn Page::title(Self) -> String
+pub fn Page::touchscreen(Self) -> Touchscreen
+pub fn Page::url(Self) -> String
+pub async fn Page::wait_for_request(Self, String, timeout? : Int32) -> Request
+pub async fn Page::wait_for_response(Self, String, timeout? : Int32) -> Response
+pub async fn Page::wait_for_url(Self, String, timeout? : Int32) -> Unit
+
+#external
+pub type Request
+pub fn Request::http_method(Self) -> String
+pub fn Request::is_navigation_request(Self) -> Bool
+pub fn Request::resource_type(Self) -> String
+pub fn Request::url(Self) -> String
+
+#external
+pub type Response
+pub async fn Response::body(Self) -> Bytes
+pub fn Response::ok(Self) -> Bool
+pub fn Response::request(Self) -> Request
+pub fn Response::status(Self) -> Int32
+pub fn Response::status_text(Self) -> String
+pub async fn Response::text(Self) -> String
+pub fn Response::url(Self) -> String
+
+#external
+pub type Route
+pub async fn Route::abort(Self) -> Unit
+pub async fn Route::continue_(Self) -> Unit
+pub fn Route::request(Self) -> Request
+
+#external
+pub type Touchscreen
+pub async fn Touchscreen::tap(Self, Double, Double) -> Unit
+
+#external
+pub type Tracing
+pub async fn Tracing::start(Self, screenshots? : Bool, snapshots? : Bool) -> Disposable
+pub async fn Tracing::stop(Self, path? : String) -> Unit
+
+// Type aliases
+
+// Traits
