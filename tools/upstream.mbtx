@@ -1,0 +1,43 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+}
+----
+
+///|
+async fn run(program : String, args : Array[String]) -> Unit {
+  let result = @process.run(program, args)
+  guard result.exit_code == 0 else {
+    fail(program + " failed " + result.stderr_text())
+  }
+}
+
+///|
+async fn main {
+  let revision = "3c14ce782706e0a5c474a7034e5eafbd4fe0b7a4"
+  let archive = ".local/upstream.tar.gz"
+  run("mkdir", ["-p", ".local/upstream"])
+  if !@fs.exists(archive) {
+    run("curl", [
+      "-fLsS",
+      "--retry",
+      "3",
+      "-o",
+      archive + ".part",
+      "https://codeload.github.com/microsoft/playwright/tar.gz/" + revision,
+    ])
+    run("mv", [archive + ".part", archive])
+  }
+  run("sha256sum", ["-c", "tools/upstream.sha256"])
+  let prefix = "playwright-" + revision + "/"
+  let args = ["-xzf", archive, "--strip-components=1", "-C", ".local/upstream"]
+  for
+    path in [
+      "docs/src/api", "docs/src/mobile-api", "docs/src/electron-api", "utils/markdown.js",
+      "utils/doclint/api_parser.js", "utils/doclint/documentation.js", "package.json",
+    ] {
+    args.push(prefix + path)
+  }
+  run("tar", args)
+}

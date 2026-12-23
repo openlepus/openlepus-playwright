@@ -1,0 +1,712 @@
+----
+import {
+  "moonbitlang/async",
+  "moonbitlang/async/js_async",
+  "moonbitlang/core/json",
+}
+----
+
+// Only this adapter knows the upstream documentation and TypeScript AST shapes.
+
+///|
+extern "js" fn load() -> @js_async.Promise[String] =
+  #| async () => {
+  #|   const root = process.cwd() + "/"
+  #|   const up = root + ".local/upstream/"
+  #|   const docs = up + "docs/src/"
+  #|   const {readFileSync:read} = await import("node:fs")
+  #|   const pw = root + "node_modules/playwright-core/"
+  #|   const version = dir => JSON.parse(read(dir+"package.json","utf8")).version
+  #|   if (version(up) !== version(pw)) throw Error("Playwright source/runtime version mismatch")
+  #|   const {parseApi} = await import(up+"utils/doclint/api_parser.js")
+  #|   const api = parseApi(docs+"api").mergeWith(parseApi(docs+"electron-api",docs+"api/params.md"))
+  #|     .mergeWith(parseApi(docs+"mobile-api",docs+"api/params.md"))
+  #|   api.filterForLanguage("js")
+  #|   const errors = []
+  #|   api.copyDocsFromSuperclasses(errors)
+  #|   if (errors.length) throw Error(errors.join("\n"))
+  #|   const ts = (await import(root+"node_modules/typescript/lib/typescript.js")).default
+  #|   const members = new Map(), parents = new Map(), exports = new Map(), aliases = new Map()
+  #|   if(version(root+"node_modules/playwright/") !== version(pw)) throw Error("Mismatched assertion runtime")
+  #|   for(const path of [pw+"types/types.d.ts",root+"node_modules/playwright/types/test.d.ts"]){
+  #|     const file=ts.createSourceFile(path,read(path,"utf8"),ts.ScriptTarget.Latest,true)
+  #|     if(file.parseDiagnostics.length) throw Error("Invalid declarations in "+path)
+  #|     for(const d of file.statements){
+  #|       if(ts.isTypeAliasDeclaration(d))aliases.set(d.name.text,d.type)
+  #|       if(ts.isVariableStatement(d)) for(const v of d.declarationList.declarations) exports.set(v.name.getText(),v)
+  #|       if(ts.isModuleDeclaration(d)) exports.set(d.name.getText(),d)
+  #|       if(ts.isInterfaceDeclaration(d)){
+  #|         const n=d.name.text
+  #|         members.set(n,[...members.get(n)||[],...d.members])
+  #|         parents.set(n,d.heritageClauses?.flatMap(h=>h.types.map(t=>t.expression.getText()))||[])
+  #|       }
+  #|       if(ts.isTypeAliasDeclaration(d)&&["MakeMatchers","Expect"].includes(d.name.text))
+  #|         members.set(d.name.text,[...d.type.types[0].members])
+  #|     }
+  #|   }
+  #|   function lookup(n,k) {
+  #|     const own=(members.get(n)||[]).filter(t=>t.name?.getText()===k)
+  #|     return own.length ? own : (parents.get(n)||[]).flatMap(b=>lookup(b,k))
+  #|   }
+  #|   function field(f){return {key:f.alias,required:f.required,ty:lower(f.type)}}
+  #|   function lower(t){
+  #|     return {name:t.name,parts:(t.union||t.templates||t.args||[]).map(lower),union:!!t.union,
+  #|       fields:(t.properties||[]).map(field),description:t.expression||t.name}
+  #|   }
+  #|   const result=[],seen=new Map()
+  #|   for(const c of api.classesArray) for(const m of c.membersArray){
+  #|     const cls=c.name,name=m.alias,key=cls+"."+name,event=m.kind==="event"
+  #|     const matcher=cls.endsWith("Assertions")
+  #|     const asymmetric=cls==="GenericAssertions" && lookup("AsymmetricMatchers",name).length>0
+  #|     let matches=lookup(cls,event?"on":name).filter(x=>event
+  #|       ? x.parameters[0]?.type?.literal?.text===name.toLowerCase()
+  #|       : m.kind==="property" ? ts.isPropertySignature(x)
+  #|       : ts.isMethodSignature(x) && (matcher||m.async===x.type.getText().startsWith("Promise<")))
+  #|     if(cls==="Playwright")matches=[exports.get(name)].filter(Boolean)
+  #|     if(cls==="PlaywrightAssertions")matches=members.get("Expect").filter(ts.isCallSignatureDeclaration)
+  #|     if(asymmetric)matches=lookup("AsymmetricMatchers",name)
+  #|     if(matcher&&m.kind==="property")matches=lookup("MakeMatchers",name)
+  #|     if(!matches.length)throw Error("Missing or incompatible declaration: "+key+" "+m.kind)
+  #|     const sig=matches.map(x=>x.getText().replace(/\/\*[\s\S]*?\*\//g,"").replace(/\s+/g," "))
+  #|     const args=m.argsArray.map(field)
+  #|     // JS folds the predicate into the second argument. It never reads a third argument.
+  #|     if(name==="waitForEvent"){
+  #|       if(args.at(-1).key==="options")args.pop()
+  #|       for(const f of args[1].ty.parts.flatMap(t=>t.fields))if(f.key==="predicate")f.required=false
+  #|     }
+  #|     // Only ElementHandle has the fourth argument in the published JS declarations.
+  #|     if(name==="$eval" && args.length===4 && matches.every(x=>x.parameters.length<=3))args.pop()
+  #|     if(m.kind==="method" && !matches.some(x=>x.parameters.length>=args.length && x.parameters.every((p,i)=>
+  #|       p.questionToken||p.dotDotDotToken||args[i]?.required||name==="removeAllListeners")))
+  #|       throw Error("Incompatible parameter count: "+key)
+  #|     const id=m.kind+key,ordinal=(seen.get(id)||0)+1
+  #|     seen.set(id,ordinal)
+  #|     result.push({cls,name,kind:m.kind,ordinal,sig,asymmetric,awaited:m.async,
+  #|       since:m.since||"",args,out:lower(m.type)})
+  #|   }
+  #|   // Documentation references these three native types by name only.
+  #|   // Preserve recursive references as names rather than expanding cycles.
+  #|   function android(t){
+  #|     if(ts.isTypeLiteralNode(t))return {name:"Object",properties:t.members.map(p=>({
+  #|       alias:p.name.getText(),required:!p.questionToken,type:android(p.type)
+  #|     }))}
+  #|     if(ts.isUnionTypeNode(t))return {name:"",union:t.types.map(android)}
+  #|     if(ts.isLiteralTypeNode(t))return {name:JSON.stringify(t.literal.text)}
+  #|     return {name:t.getText()==="number"?"int":t.getText()}
+  #|   }
+  #|   const types=["AndroidKey","AndroidSelector","AndroidElementInfo"].map(name=>{
+  #|     const type=android(aliases.get(name))
+  #|     return {name,ty:lower({...type,name})}
+  #|   })
+  #|   return JSON.stringify({types,members:result})
+  #| }
+
+///|
+#derive(FromJson)
+struct NamedType {
+  name : String
+  ty : Ty
+}
+
+///|
+#derive(FromJson)
+struct Model {
+  types : Array[NamedType]
+  members : Array[Member]
+}
+
+///|
+#derive(FromJson)
+struct Ty {
+  name : String
+  parts : Array[Ty]
+  union : Bool
+  fields : Array[Field]
+  description : String
+}
+
+///|
+#derive(FromJson)
+struct Field {
+  key : String
+  required : Bool
+  ty : Ty
+}
+
+///|
+#derive(FromJson)
+struct Member {
+  cls : String
+  name : String
+  kind : String
+  ordinal : Int32
+  sig : Array[String]
+  asymmetric : Bool
+  awaited : Bool
+  since : String
+  args : Array[Field]
+  out : Ty
+}
+
+///|
+extern "js" fn snake(s : String) -> String =
+  #| s => s.replace(/([A-Z]+)([A-Z][a-z])/g,"$1_$2").replace(/([a-z0-9])([A-Z])/g,"$1_$2").replace(/[^A-Za-z0-9_]+/g,"_").toLowerCase()
+
+///|
+extern "js" fn upper(s : String) -> String =
+  #| s => s.replace(/(^|[^A-Za-z0-9]+)([A-Za-z0-9])/g,(_,a,b)=>b.toUpperCase()).replace(/[^A-Za-z0-9]/g,"").replace(/^(\d)/,"N$1") || "Empty"
+
+///|
+extern "js" fn write(path : String, data : String) -> @js_async.Promise[Unit] =
+  #| async (path,data) => (await import("node:fs")).writeFileSync(path,data)
+
+///|
+fn label(s : String) -> String {
+  match snake(s) {
+    "move" => "move_to"
+    "resume" => "resume_clock"
+    "method" => "http_method"
+    "constructor"
+    | "type"
+    | "continue"
+    | "end"
+    | "fn"
+    | "let"
+    | "match"
+    | "and"
+    | "or"
+    | "as"
+    | "in"
+    | "is"
+    | "self"
+    | "async"
+    | "object"
+    | "enum"
+    | "struct"
+    | "ref"
+    | "val"
+    | "trait"
+    | "test"
+    | "raise"
+    | "error"
+    | "try"
+    | "catch"
+    | "finally"
+    | "import"
+    | "new"
+    | "for"
+    | "break"
+    | "return" => snake(s) + "_"
+    x => x
+  }
+}
+
+///|
+struct Generator {
+  handles : Map[String, Bool]
+  definitions : Map[String, String]
+  native_types : Array[String]
+  mut code : String
+}
+
+///|
+fn Generator::native_value(self : Generator, name : String) -> Codec {
+  if !self.native_types.contains(name) {
+    self.native_types.push(name)
+  }
+  { ty: "JsValue", expr: "%", }
+}
+
+///|
+fn Generator::declare_type(self : Generator, n : String, src : String) -> Unit {
+  if self.definitions.get(n) is Some(existing) {
+    guard existing == src else { abort("Type collision " + n) }
+  } else {
+    self.definitions[n] = src
+    self.code += "///|\n" + src + "\n\n"
+  }
+}
+
+///|
+/// The expression contains a single placeholder for the input value.
+struct Codec {
+  ty : String
+  expr : String
+}
+
+///|
+fn Codec::render(self : Codec, s : String) -> String {
+  self.expr.replace_all(old="%", new=s)
+}
+
+///|
+fn native_codec(n : String, input : Bool) -> Codec {
+  { ty: n, expr: if input { "pack(%)" } else { "unpack(%)" }, }
+}
+
+///|
+fn Generator::literal_enum(self : Generator, t : Ty, input : Bool) -> Codec {
+  let n = t.name
+  let mut body = "pub(all) enum \{n} {\n"
+  let mut wire = "fn \{n}::wire(self : \{n}) -> String {\nmatch self {\n"
+  for i, p in t.parts {
+    let tag = if n == "AndroidKey" &&
+      i > 0 &&
+      (upper(p.name) == "Empty" || p.name.contains("\\")) {
+      upper(t.parts[i - 1].name) + "Symbol"
+    } else {
+      upper(p.name)
+    }
+    body += tag + "\n"
+    wire += "\{tag} => \{p.name}\n"
+  }
+  if !input {
+    return native_codec("String", false)
+  }
+  self.declare_type(n, body + "}\n\n" + wire + "}\n}")
+  { ty: n, expr: "pack((%).wire())", }
+}
+
+///|
+fn Generator::variant(self : Generator, t : Ty, n : String) -> Codec {
+  let mut body = "pub(all) enum \{n} {\n"
+  let mut wire = "fn \{n}::wire(self : \{n}) -> JsValue {\nmatch self {\n"
+  let tags : Map[String, Bool] = Map([])
+  for i, p in t.parts {
+    let base = match p.name {
+      "Array" =>
+        "ListOf" +
+        (if p.parts.is_empty() { "Values" } else { upper(p.parts[0].name) })
+      "null" => "Null"
+      "undefined" => "Undefined"
+      "Object" => "Record"
+      s => upper(s)
+    }
+    let tag = if tags.contains(base) { base + i.to_string() } else { base }
+    tags[tag] = true
+    let constant = match p.name {
+      "null" => "js_null()"
+      "undefined" => "JsValue::undefined()"
+      x if x.has_prefix("\"") => "pack(" + x + ")"
+      _ => ""
+    }
+    if constant != "" {
+      body += "\{tag}\n"
+      wire += "\{tag} => \{constant}\n"
+    } else {
+      let enc = self.codec(p, n + tag, true)
+      body += "\{tag}(\{enc.ty})\n"
+      wire += "\{tag}(v) => " + enc.render("v") + "\n"
+    }
+  }
+  self.declare_type(n, body + "}\n\n" + wire + "}\n}")
+  { ty: n, expr: "(%).wire()", }
+}
+
+///|
+fn Generator::record(
+  self : Generator,
+  t : Ty,
+  n : String,
+  input : Bool,
+) -> Codec {
+  let mut src = "#external\npub type \{n}\n\n"
+  let mut sig = ""
+  let mut body = "let obj = options()\n"
+  for f in t.fields {
+    let k = f.key
+    let id = label(k)
+    let c = self.codec(f.ty, n + upper(k), input)
+    if input {
+      let mark = if f.required { "~" } else { "?" }
+      sig += "\{id}\{mark} : \{c.ty},"
+      if f.required {
+        body += "obj.set(\"\{k}\", " + c.render(id) + ")\n"
+      } else {
+        body += "if \{id} is Some(v) { obj.set(\"\{k}\"," +
+          c.render("v") +
+          ") }\n"
+      }
+    } else {
+      let optional = !f.required
+      let ret = c.ty + (if optional { "?" } else { "" })
+      let get = "pack(self).get(\"\{k}\")"
+      let expr = if optional {
+        "decode_optional(\{get}, v => " + c.render("v") + ")"
+      } else {
+        c.render(get)
+      }
+      src += "pub fn \{n}::\{id}(self : \{n}) -> \{ret} {\n\{expr}\n}\n\n"
+    }
+  }
+  if input {
+    src += "pub fn \{n}::new(\{sig}) -> \{n} {\n\{body}unpack(pack(obj))\n}"
+  }
+  self.declare_type(n, src)
+  native_codec(n, input)
+}
+
+///|
+fn Generator::codec(
+  self : Generator,
+  t : Ty,
+  n : String,
+  input : Bool,
+) -> Codec {
+  if t.union {
+    if t.name != "" && t.parts.iter().all(p => p.name.has_prefix("\"")) {
+      return self.literal_enum(t, input)
+    }
+    if input {
+      return self.variant(t, n)
+    }
+    if t.parts.length() == 2 && t.parts[0].name == "null" {
+      let item = self.codec(t.parts[1], n, false)
+      return {
+        ty: item.ty + "?",
+        expr: "decode_optional(%, x => " + item.render("x") + ")",
+      }
+    }
+    if t.parts.map(p => p.name) == ["string", "Buffer"] {
+      return { ty: "SocketPayload", expr: "socket_payload(%)", }
+    }
+    abort("Unknown output union " + n + " " + t.description)
+  }
+  match t.name {
+    "void" => { ty: "Unit", expr: "ignore(%)", }
+    "string" | "path" => native_codec("String", input)
+    "AndroidKey" => { ty: "AndroidKey", expr: "pack((%).wire())", }
+    "int" => native_codec("Int", input)
+    "number" | "float" => native_codec("Double", input)
+    "boolean" => native_codec("Bool", input)
+    "long" if input => { ty: "Int64", expr: "js_long(%)", }
+    "Buffer" =>
+      {
+        ty: "Bytes",
+        expr: if input {
+          "JsValue::from_bytes(%)"
+        } else {
+          "js_bytes(%)"
+        },
+      }
+    "Array" if t.parts.length() == 1 => {
+      let item = self.codec(t.parts[0], n + "Item", input)
+      let f = if input { "encode_list" } else { "decode_list" }
+      {
+        ty: "FixedArray[" + item.ty + "]",
+        expr: "\{f}(%, item => " + item.render("item") + ")",
+      }
+    }
+    "Object" if !t.fields.is_empty() => self.record(t, n, input)
+    "Object" if t.parts.map(p => p.name) == ["string", "string"] =>
+      {
+        ty: "Map[String,String]",
+        expr: if input {
+          "encode_headers(%)"
+        } else {
+          "decode_headers(%)"
+        },
+      }
+    "Map" if !input && t.parts.map(p => p.name) == ["string", "JSHandle"] =>
+      { ty: "Map[String,JSHandle]", expr: "handle_map(%)", }
+    "RegExp" => native_codec("Regex", input)
+    "URLPattern" => native_codec("URLPattern", input)
+    "function" if t.parts.map(a => a.name) == ["Route", "Request"] =>
+      { ty: "async (Route,Request) -> Unit", expr: "route_fn(%)", }
+    "function" if t.parts.map(a => a.name) == ["WebSocketRoute"] =>
+      { ty: "async (WebSocketRoute) -> Unit", expr: "websocket_fn(%)", }
+    "function" if t.parts.map(a => a.name) == ["Locator"] =>
+      { ty: "async (Locator) -> Unit", expr: "locator_fn(%)", }
+    "function" if t.parts.map(a => a.name) == ["URL"] =>
+      { ty: "(String) -> Bool", expr: "pack(predicate(%))", }
+    "function" if t.parts.map(a => a.name) == ["Request"] =>
+      { ty: "(Request) -> Bool", expr: "pack(%)", }
+    "function" if t.parts.map(a => a.name) == ["Response"] =>
+      { ty: "(Response) -> Bool", expr: "pack(%)", }
+    "function" | "Function" => native_codec("JsFunction", input)
+    "Array"
+    | "Object"
+    | "any"
+    | "Serializable"
+    | "EvaluationArgument"
+    | "Error"
+    | "FormData"
+    | "URLSearchParams"
+    | "ReadStream"
+    | "Readable"
+    | "ChildProcess"
+    | "Date"
+    | "bigint"
+    | "AbortSignal"
+    | "Element" => self.native_value(t.name)
+    s if self.handles.contains(s) => native_codec(s, input)
+    _ => abort("Unsupported " + n + " " + t.description)
+  }
+}
+
+///|
+fn Member::id(self : Member) -> String {
+  if self.cls == "PlaywrightAssertions" {
+    return "expect_" + label(self.args[0].key)
+  }
+  let base = match self.name {
+    "$" => "query_selector"
+    "$$" => "query_selector_all"
+    "$eval" => "eval_on_selector"
+    "$$eval" => "eval_on_selector_all"
+    n => label(n)
+  }
+  if self.ordinal > 1 {
+    base + "_" + self.ordinal.to_string()
+  } else {
+    base
+  }
+}
+
+///|
+fn Member::adapter(self : Member) -> Bool {
+  match self.cls + "." + self.name {
+    "Page.goto"
+    | "Page.reload"
+    | "Page.setViewportSize"
+    | "Page.evaluate"
+    | "Page.route"
+    | "Page.emulateMedia"
+    | "Page.waitForFunction"
+    | "BrowserContext.storageState"
+    | "Locator.textContent"
+    | "Locator.getAttribute"
+    | "Route.fulfill" => true
+    _ => false
+  }
+}
+
+///|
+fn Generator::event(self : Generator, m : Member) -> String {
+  let cls = m.cls
+  let id = m.id()
+  let key = m.name.to_lower()
+  let out = self.codec(m.out, cls + upper(id) + "Event", false)
+  let listen = if cls == "Page" && id == "dialog" {
+    "on_dialog_sync"
+  } else {
+    "on_" + id
+  }
+  let payload = if cls == "Page" && id == "page_error" {
+    Codec::{ ty: "String", expr: "(%).text()", }
+  } else {
+    out
+  }
+  let decode = payload.render("value")
+  let ty = payload.ty
+  self.code += (
+      $|/// Playwright event \{cls}.\{m.name}.
+      $|pub fn \{cls}::\{listen}(self : \{cls}, cb : (\{ty}) -> Unit) -> Subscription {
+      $| subscribe(pack(self), "\{key}", value => cb(\{decode}))
+      $|}
+      $|
+      $|/// Start listening now. Wait after triggering the event.
+      $|pub fn \{cls}::next_\{id}(self : \{cls}, timeout~ : Int = 30000) -> PendingEvent[\{ty}] {
+      $| pending(pack(self),"\{key}",timeout,value => \{decode})
+      $|}
+    ) +
+    "\n\n"
+  listen + ", next_" + id
+}
+
+///|
+/// Prefer plain string arguments for common selectors. Every shortened
+/// signature also gets an overload accepting the full union.
+fn compact(t : Ty, clock : Bool) -> Ty? {
+  if !t.union || t.name != "" {
+    return None
+  }
+  for p in t.parts {
+    if clock && p.name == "long" {
+      return Some(p)
+    }
+    if !clock && (p.name == "string" || p.name == "path" || p.name == "boolean") {
+      return Some(p)
+    }
+  }
+  None
+}
+
+///|
+struct Call {
+  mut sig : String
+  mut setup : String
+  mut short : Bool
+  mut signal : Bool
+}
+
+///|
+fn Generator::arg(
+  self : Generator,
+  m : Member,
+  b : Call,
+  f : Field,
+  pos : Int32,
+  opt : Bool,
+  full : Bool,
+) -> Unit {
+  let key = f.key
+  let id = if opt && m.args.iter().any(a => a.key == key) {
+    "option_" + label(key)
+  } else {
+    label(key)
+  }
+  if opt && key == "signal" && f.ty.name == "AbortSignal" {
+    b.signal = true
+    b.setup += "let controller = @js_async.AbortController::new()\nopts.put_signal(controller.signal())\n"
+    return
+  }
+  let t = if !full && compact(f.ty, m.cls == "Clock") is Some(simple) {
+    b.short = true
+    simple
+  } else {
+    f.ty
+  }
+  let codec = if (key == "timeout" || key == "delay") && t.name == "float" {
+    native_codec("Int", true)
+  } else {
+    self.codec(
+      t,
+      m.cls + upper(m.id()) + (if opt { "Option" } else { "Arg" }) + upper(key),
+      true,
+    )
+  }
+  let required = f.required || (!opt && key == "selector")
+  let mark = if !required { "?" } else if opt { "~" } else { "" }
+  b.sig += ", \{id}\{mark} : \{codec.ty}"
+  let prefix = if opt { "opts.set(\"\{key}\", " } else { "argv.set(\{pos}, " }
+  b.setup += if required {
+    prefix + codec.render(id) + ")\n"
+  } else {
+    "if \{id} is Some(v) { " + prefix + codec.render("v") + ") }\n"
+  }
+}
+
+///|
+fn Generator::emit_method(self : Generator, m : Member, full : Bool) -> String {
+  let cls = m.cls
+  let id = m.id() + (if full { "_full" } else { "" })
+  let receiver = if m.asymmetric { "PlaywrightAssertions" } else { cls }
+  let b : Call = { sig: "", setup: "", signal: false, short: false, }
+  for i, a in m.args {
+    if a.key == "options" && !a.ty.fields.is_empty() {
+      b.setup += "let opts = options()\n"
+      for f in a.ty.fields {
+        self.arg(m, b, f, i, true, full)
+      }
+      b.setup += "argv.set(\{i}, pack(opts))\n"
+    } else {
+      self.arg(m, b, a, i, false, full)
+    }
+  }
+  let out = if m.asymmetric {
+    self.native_value("AsymmetricMatcher")
+  } else {
+    self.codec(m.out, cls + upper(m.id()) + "Result", false)
+  }
+  let ffi = "ffi_" + snake(receiver) + "_" + id
+  let access = if cls == "PlaywrightAssertions" {
+    "self(...args)"
+  } else if m.kind == "property" {
+    "self." + m.name
+  } else {
+    "self." + m.name + "(...args)"
+  }
+  let awaited = m.awaited ||
+    (
+      cls.has_suffix("Assertions") &&
+      !m.asymmetric &&
+      m.kind == "method" &&
+      cls != "PlaywrightAssertions"
+    )
+  let action = if awaited { "async " } else { "" }
+  let result = if awaited { "@js_async.Promise[JsValue]" } else { "JsValue" }
+  let call = if awaited { "async (self,args) => " } else { "(self,args) => " }
+  let wait = if b.signal {
+    ".wait(abort_controller=controller)"
+  } else if awaited {
+    ".wait()"
+  } else {
+    ""
+  }
+  let expr = out.render("\{ffi}(self,argv)" + wait)
+  self.code += (
+      $|extern "js" fn \{ffi}(self : \{receiver}, argv : Arguments) -> \{result} =
+      $|  #| \{call}\{access}
+      $|
+      $|/// Playwright \{cls}.\{m.name} (since \{m.since}).
+      $|pub \{action}fn \{receiver}::\{id}(self : \{receiver}\{b.sig}) -> \{out.ty} {
+      $| let argv = arguments_new()
+      $| \{b.setup}\{expr}
+      $|}
+    ) +
+    "\n\n"
+  if b.short {
+    id + ", " + self.emit_method(m, true)
+  } else {
+    id
+  }
+}
+
+///|
+async fn main {
+  let model : Model = @json.from_json(@json.parse(load().wait()))
+  let data = model.members
+  let gen : Generator = {
+    handles: Map([]),
+    definitions: Map([]),
+    native_types: [],
+    code: "// Generated by tools/generate.mbtx from Playwright API docs. Do not edit.\n\n",
+  }
+  for m in data {
+    gen.handles[m.cls] = true
+    gen.declare_type(m.cls, "#external\npub type " + m.cls)
+  }
+  for item in model.types {
+    gen.handles[item.name] = true
+    if item.ty.union {
+      ignore(gen.literal_enum(item.ty, true))
+    } else {
+      ignore(gen.record(item.ty, item.name, item.name == "AndroidSelector"))
+    }
+  }
+  let mut report = "# API inventory\n\nJS Documentation rows count upstream overloads and inherited members. See the public interface for signatures. The _full variant accepts union arguments or sits alongside a convenience adapter. TS counts matching declarations before overload selection. Asymmetric matchers live on PlaywrightAssertions.\n\n"
+  let mut signatures = ""
+  let mut rows = "| Class | Kind | Member | Generated MoonBit | TS | Native payload types |\n|---|---|---|---|---|---|\n"
+  let mut generated = 0
+  let mut native_count = 0
+  let mut events = 0
+  for m in data {
+    gen.native_types.clear()
+    let binding = if m.kind == "event" {
+      events += 1
+      gen.event(m)
+    } else {
+      gen.emit_method(m, m.adapter())
+    }
+    generated += 1
+    for sig in m.sig {
+      signatures += "\{m.cls}.\{m.name} \{sig}\n"
+    }
+    if !gen.native_types.is_empty() {
+      native_count += 1
+    }
+    let native = gen.native_types.join(", ")
+    let receiver = if m.asymmetric { "PlaywrightAssertions" } else { m.cls }
+    let symbols = binding
+      .split(", ")
+      .map(id => receiver + "::" + id.to_owned())
+      .to_array()
+      .join(", ")
+    rows += "| \{m.cls} | \{m.kind} | \{m.name} | \{symbols} | \{m.sig.length()} | \{native} |\n"
+  }
+  report += "\{generated} generated of \{data.length()} members, including \{events} events. \{native_count} rows use JsValue directly or inside a nested type for at least one documented variant. JsFunction represents native callables. These counts measure generation, not runtime tests or TypeScript overload parity.\n\n"
+  write("api.generated.mbt", gen.code).wait()
+  write("docs/api.md", report + rows).wait()
+  write("tools/signatures.txt", signatures).wait()
+}

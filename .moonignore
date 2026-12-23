@@ -1,0 +1,12 @@
+/.github/
+/.local/
+/node_modules/
+/tools/
+/examples/
+/docs/
+/AGENTS.md
+/CONTRIBUTING.md
+/README.md
+/README.zh-CN.md
+/package*.json
+/.releaserc.json

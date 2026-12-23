@@ -1,0 +1,44 @@
+{
+  "branches": [
+    "main"
+  ],
+  "tagFormat": "v${version}",
+  "plugins": [
+    [
+      "@semantic-release/commit-analyzer",
+      {
+        "preset": "conventionalcommits",
+        "releaseRules": [
+          { "breaking": true, "release": "minor" }
+        ]
+      }
+    ],
+    [
+      "@semantic-release/release-notes-generator",
+      {
+        "preset": "conventionalcommits"
+      }
+    ],
+    [
+      "@semantic-release/exec",
+      {
+        "verifyReleaseCmd": "env -u GITHUB_TOKEN -u GH_TOKEN moon run --deny-warn .github/scripts/prepare.mbtx -- --check ${nextRelease.version}",
+        "prepareCmd": "env -u GITHUB_TOKEN -u GH_TOKEN moon run --deny-warn .github/scripts/package.mbtx -- ${nextRelease.version}"
+      }
+    ],
+    [
+      "@semantic-release/github",
+      {
+        "successCommentCondition": false,
+        "failCommentCondition": false,
+        "releasedLabels": false,
+        "assets": [
+          {
+            "path": "_build/publish/openlepus-playwright-*.zip",
+            "label": "Mooncakes source package"
+          }
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+# Known limitations
+
+- The generated inventory in `docs/api.md` lists native payload types for each affected row. These include evaluation arguments, arbitrary JS objects, assertion values, errors, streams and platform objects. `JsValue` preserves native identity but cannot prove a dynamic payload is valid. JSON conversion can lose non-JSON data. Generic handles do not encode the page-side type.
+- Functions passed across the browser boundary must be serializable by Playwright. Use trusted expression strings for page code and `JsFunction::from_async` for host callbacks such as exposeFunction. MoonBit closures capture host state. They cannot be transferred directly to the page.
+- The generated API follows the documented JS model. Some convenience arguments use integer milliseconds. Clock values must fit JavaScript's exact integer range. The _full suffix distinguishes alternatives to a short signature. TypeScript-only overloads may differ.
+- JS Promise rejections use the MoonBit Async error path. For operations without upstream cancellation, set finite timeouts. Use defer to cancel an armed event when the trigger fails. A pending event listens until delivery, cancellation or timeout, including after an unrelated page close.
+- Use the scoped route adapter with an error observer when a handler can fail. Low-level callbacks are responsible for their own failures and must settle requests. Keep dialog handlers responsive.
+- The optional driver smoke tests load Android and Electron. Real devices, Electron applications, browser-specific protocols, authenticated remote connections and runner-managed snapshots require separate integration tests. The MoonBit suite exercises a subset of generated calls.
