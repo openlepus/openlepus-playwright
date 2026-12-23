@@ -6,6 +6,9 @@ import {
 
 import {
   "moonbitlang/core/env",
+  "openlepus/playwright/assertions",
+  "openlepus/playwright/android",
+  "openlepus/playwright/electron",
   "moonbitlang/async",
 } for "test"
 

@@ -8,46 +8,6 @@ pub extern "js" fn Subscription::dispose(self : Subscription) -> Unit =
   #| token => { token.page.off(token.event, token.fn) }
 
 ///|
-extern "js" fn listen_request(p : Page, cb : (Request) -> Unit) -> Subscription =
-  #| (page,cb) => {const fn = r => cb(r); page.on("request",fn); return {page,event:"request",fn}}
-
-///|
-pub fn Page::on_request(
-  self : Page,
-  callback : (Request) -> Unit,
-) -> Subscription {
-  listen_request(self, callback)
-}
-
-///|
-pub extern "js" fn Page::on_response(
-  self : Page,
-  callback : (Response) -> Unit,
-) -> Subscription =
-  #| (page,cb) => {const fn = r => cb(r); page.on("response",fn); return {page,event:"response",fn}}
-
-///|
-pub extern "js" fn Page::on_console(
-  self : Page,
-  callback : (ConsoleMessage) -> Unit,
-) -> Subscription =
-  #| (page,cb) => {const fn = r => cb(r); page.on("console",fn); return {page,event:"console",fn}}
-
-///|
-pub extern "js" fn Page::on_page_error(
-  self : Page,
-  callback : (String) -> Unit,
-) -> Subscription =
-  #| (page,cb) => {const fn = err => cb(String(err)); page.on("pageerror",fn); return {page,event:"pageerror",fn}}
-
-///|
-pub extern "js" fn Page::on_download(
-  self : Page,
-  callback : (Download) -> Unit,
-) -> Subscription =
-  #| (page,cb) => {const fn = d => cb(d); page.on("download",fn); return {page,event:"download",fn}}
-
-///|
 extern "js" fn listen_dialog(
   page : Page,
   cb : (Dialog) -> @js_async.Promise[Unit],

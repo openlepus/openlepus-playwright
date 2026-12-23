@@ -22,10 +22,21 @@ async fn main {
     dir + "/sdk",
   ])
   let files = @fs.readdir(dir + "/sdk", include_hidden=true)
+  let subpackages = ["android", "electron", "assertions"]
+  for name in subpackages {
+    let entries = @fs.readdir(dir + "/sdk/" + name, include_hidden=true)
+    guard entries.length() == 3 &&
+      entries.contains("moon.pkg") &&
+      entries.contains("load.mbt") &&
+      entries.contains("pkg.generated.mbti") else {
+      fail("Unexpected optional package contents in " + name)
+    }
+  }
   for file in files {
     guard [
         "moon.mod", "moon.pkg", "LICENSE", "NOTICE", "README.mbt.md", "pkg.generated.mbti",
       ].contains(file) ||
+      subpackages.contains(file) ||
       file.has_suffix(".mbt") else {
       fail("Unexpected archive entry " + file)
     }

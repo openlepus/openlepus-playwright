@@ -1,0 +1,17 @@
+// Generated file, DON'T EDIT IT
+package "openlepus/playwright/assertions"
+
+import {
+  "openlepus/playwright",
+}
+
+// Values
+pub async fn load() -> @playwright.PlaywrightAssertions
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

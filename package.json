@@ -2,6 +2,7 @@
   "name": "openlepus-playwright",
   "private": true,
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "playwright-core": "1.66.0",
     "typescript": "5.9.3"
   }
