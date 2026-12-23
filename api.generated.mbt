@@ -476,6 +476,32 @@ pub fn Frame::frame_locator(self : Frame, selector : String) -> FrameLocator {
 }
 
 ///|
+extern "js" fn ffi_frame_get_by_role(
+  self : Frame,
+  role : String,
+  opts : Options,
+) -> Locator =
+  #| (self, role, opts) => self.getByRole(role, opts)
+
+///|
+/// Playwright Frame.getByRole (since v1.27).
+pub fn Frame::get_by_role(
+  self : Frame,
+  role : AriaRole,
+  exact? : Bool,
+  name? : String,
+) -> Locator {
+  let opts = options()
+  if exact is Some(v) {
+    opts.put_bool("exact", v)
+  }
+  if name is Some(v) {
+    opts.put_string("name", v)
+  }
+  ffi_frame_get_by_role(self, role.wire(), opts)
+}
+
+///|
 extern "js" fn ffi_frame_get_by_text(
   self : Frame,
   text : String,
@@ -563,6 +589,32 @@ pub fn FrameLocator::get_by_label(
     opts.put_bool("exact", v)
   }
   ffi_frame_locator_get_by_label(self, text, opts)
+}
+
+///|
+extern "js" fn ffi_frame_locator_get_by_role(
+  self : FrameLocator,
+  role : String,
+  opts : Options,
+) -> Locator =
+  #| (self, role, opts) => self.getByRole(role, opts)
+
+///|
+/// Playwright FrameLocator.getByRole (since v1.27).
+pub fn FrameLocator::get_by_role(
+  self : FrameLocator,
+  role : AriaRole,
+  exact? : Bool,
+  name? : String,
+) -> Locator {
+  let opts = options()
+  if exact is Some(v) {
+    opts.put_bool("exact", v)
+  }
+  if name is Some(v) {
+    opts.put_string("name", v)
+  }
+  ffi_frame_locator_get_by_role(self, role.wire(), opts)
 }
 
 ///|
@@ -736,6 +788,22 @@ pub async fn Locator::clear(
 }
 
 ///|
+pub(all) enum MouseButton {
+  Left
+  Right
+  Middle
+}
+
+///|
+fn MouseButton::wire(self : MouseButton) -> String {
+  match self {
+    Left => "left"
+    Right => "right"
+    Middle => "middle"
+  }
+}
+
+///|
 extern "js" fn ffi_locator_click(
   self : Locator,
   opts : Options,
@@ -746,12 +814,16 @@ extern "js" fn ffi_locator_click(
 /// Playwright Locator.click (since v1.14).
 pub async fn Locator::click(
   self : Locator,
+  button? : MouseButton,
   click_count? : Int32,
   delay? : Int32,
   force? : Bool,
   timeout? : Int32,
 ) -> Unit {
   let opts = options()
+  if button is Some(v) {
+    opts.put_string("button", v.wire())
+  }
   if click_count is Some(v) {
     opts.put_int("clickCount", v)
   }
@@ -790,11 +862,15 @@ extern "js" fn ffi_locator_dblclick(
 /// Playwright Locator.dblclick (since v1.14).
 pub async fn Locator::dblclick(
   self : Locator,
+  button? : MouseButton,
   delay? : Int32,
   force? : Bool,
   timeout? : Int32,
 ) -> Unit {
   let opts = options()
+  if button is Some(v) {
+    opts.put_string("button", v.wire())
+  }
   if delay is Some(v) {
     opts.put_int("delay", v)
   }
@@ -902,6 +978,32 @@ pub fn Locator::get_by_label(
     opts.put_bool("exact", v)
   }
   ffi_locator_get_by_label(self, text, opts)
+}
+
+///|
+extern "js" fn ffi_locator_get_by_role(
+  self : Locator,
+  role : String,
+  opts : Options,
+) -> Locator =
+  #| (self, role, opts) => self.getByRole(role, opts)
+
+///|
+/// Playwright Locator.getByRole (since v1.27).
+pub fn Locator::get_by_role(
+  self : Locator,
+  role : AriaRole,
+  exact? : Bool,
+  name? : String,
+) -> Locator {
+  let opts = options()
+  if exact is Some(v) {
+    opts.put_bool("exact", v)
+  }
+  if name is Some(v) {
+    opts.put_string("name", v)
+  }
+  ffi_locator_get_by_role(self, role.wire(), opts)
 }
 
 ///|
@@ -1191,6 +1293,36 @@ pub async fn Locator::screenshot(
 }
 
 ///|
+extern "js" fn ffi_locator_select_option(
+  self : Locator,
+  values : String,
+  opts : Options,
+) -> @js_async.Promise[FixedArray[String]] =
+  #| (self, values, opts) => self.selectOption(values, opts)
+
+///|
+/// Playwright Locator.selectOption (since v1.14).
+pub async fn Locator::select_option(
+  self : Locator,
+  values : String,
+  force? : Bool,
+  timeout? : Int32,
+) -> FixedArray[String] {
+  let opts = options()
+  if force is Some(v) {
+    opts.put_bool("force", v)
+  }
+  if timeout is Some(v) {
+    opts.put_int("timeout", v)
+  }
+  let controller = @js_async.AbortController::new()
+  opts.put_signal(controller.signal())
+  ffi_locator_select_option(self, values, opts).wait(
+    abort_controller=controller,
+  )
+}
+
+///|
 extern "js" fn ffi_locator_set_input_files(
   self : Locator,
   files : String,
@@ -1276,10 +1408,14 @@ pub async fn Mouse::click(
   self : Mouse,
   x : Double,
   y : Double,
+  button? : MouseButton,
   click_count? : Int32,
   delay? : Int32,
 ) -> Unit {
   let opts = options()
+  if button is Some(v) {
+    opts.put_string("button", v.wire())
+  }
   if click_count is Some(v) {
     opts.put_int("clickCount", v)
   }
@@ -1322,6 +1458,19 @@ pub async fn Mouse::wheel(
 }
 
 ///|
+extern "js" fn ffi_page_add_init_script(
+  self : Page,
+  script : String,
+) -> @js_async.Promise[Disposable] =
+  #| (self, script) => self.addInitScript(script)
+
+///|
+/// Playwright Page.addInitScript (since v1.8).
+pub async fn Page::add_init_script(self : Page, script : String) -> Disposable {
+  ffi_page_add_init_script(self, script).wait()
+}
+
+///|
 extern "js" fn ffi_page_bring_to_front(self : Page) -> @js_async.Promise[Unit] =
   #| (self) => self.bringToFront()
 
@@ -1329,6 +1478,34 @@ extern "js" fn ffi_page_bring_to_front(self : Page) -> @js_async.Promise[Unit] =
 /// Playwright Page.bringToFront (since v1.8).
 pub async fn Page::bring_to_front(self : Page) -> Unit {
   ffi_page_bring_to_front(self).wait()
+}
+
+///|
+extern "js" fn ffi_page_check(
+  self : Page,
+  selector : String,
+  opts : Options,
+) -> @js_async.Promise[Unit] =
+  #| (self, selector, opts) => self.check(selector, opts)
+
+///|
+/// Playwright Page.check (since v1.8).
+pub async fn Page::check(
+  self : Page,
+  selector : String,
+  force? : Bool,
+  timeout? : Int32,
+) -> Unit {
+  let opts = options()
+  if force is Some(v) {
+    opts.put_bool("force", v)
+  }
+  if timeout is Some(v) {
+    opts.put_int("timeout", v)
+  }
+  let controller = @js_async.AbortController::new()
+  opts.put_signal(controller.signal())
+  ffi_page_check(self, selector, opts).wait(abort_controller=controller)
 }
 
 ///|
@@ -1344,12 +1521,16 @@ extern "js" fn ffi_page_click(
 pub async fn Page::click(
   self : Page,
   selector : String,
+  button? : MouseButton,
   click_count? : Int32,
   delay? : Int32,
   force? : Bool,
   timeout? : Int32,
 ) -> Unit {
   let opts = options()
+  if button is Some(v) {
+    opts.put_string("button", v.wire())
+  }
   if click_count is Some(v) {
     opts.put_int("clickCount", v)
   }
@@ -1459,6 +1640,206 @@ pub fn Page::get_by_label(self : Page, text : String, exact? : Bool) -> Locator 
 }
 
 ///|
+pub(all) enum AriaRole {
+  Alert
+  Alertdialog
+  Application
+  Article
+  Banner
+  Blockquote
+  Button
+  Caption
+  Cell
+  Checkbox
+  Code
+  Columnheader
+  Combobox
+  Complementary
+  Contentinfo
+  Definition
+  Deletion
+  Dialog
+  Directory
+  Document
+  Emphasis
+  Feed
+  Figure
+  Form
+  Generic
+  Grid
+  Gridcell
+  Group
+  Heading
+  Img
+  Insertion
+  Link
+  List
+  Listbox
+  Listitem
+  Log
+  Main
+  Marquee
+  Math
+  Meter
+  Menu
+  Menubar
+  Menuitem
+  Menuitemcheckbox
+  Menuitemradio
+  Navigation
+  None
+  Note
+  Option
+  Paragraph
+  Presentation
+  Progressbar
+  Radio
+  Radiogroup
+  Region
+  Row
+  Rowgroup
+  Rowheader
+  Scrollbar
+  Search
+  Searchbox
+  Separator
+  Slider
+  Spinbutton
+  Status
+  Strong
+  Subscript
+  Superscript
+  Switch
+  Tab
+  Table
+  Tablist
+  Tabpanel
+  Term
+  Textbox
+  Time
+  Timer
+  Toolbar
+  Tooltip
+  Tree
+  Treegrid
+  Treeitem
+}
+
+///|
+fn AriaRole::wire(self : AriaRole) -> String {
+  match self {
+    Alert => "alert"
+    Alertdialog => "alertdialog"
+    Application => "application"
+    Article => "article"
+    Banner => "banner"
+    Blockquote => "blockquote"
+    Button => "button"
+    Caption => "caption"
+    Cell => "cell"
+    Checkbox => "checkbox"
+    Code => "code"
+    Columnheader => "columnheader"
+    Combobox => "combobox"
+    Complementary => "complementary"
+    Contentinfo => "contentinfo"
+    Definition => "definition"
+    Deletion => "deletion"
+    Dialog => "dialog"
+    Directory => "directory"
+    Document => "document"
+    Emphasis => "emphasis"
+    Feed => "feed"
+    Figure => "figure"
+    Form => "form"
+    Generic => "generic"
+    Grid => "grid"
+    Gridcell => "gridcell"
+    Group => "group"
+    Heading => "heading"
+    Img => "img"
+    Insertion => "insertion"
+    Link => "link"
+    List => "list"
+    Listbox => "listbox"
+    Listitem => "listitem"
+    Log => "log"
+    Main => "main"
+    Marquee => "marquee"
+    Math => "math"
+    Meter => "meter"
+    Menu => "menu"
+    Menubar => "menubar"
+    Menuitem => "menuitem"
+    Menuitemcheckbox => "menuitemcheckbox"
+    Menuitemradio => "menuitemradio"
+    Navigation => "navigation"
+    None => "none"
+    Note => "note"
+    Option => "option"
+    Paragraph => "paragraph"
+    Presentation => "presentation"
+    Progressbar => "progressbar"
+    Radio => "radio"
+    Radiogroup => "radiogroup"
+    Region => "region"
+    Row => "row"
+    Rowgroup => "rowgroup"
+    Rowheader => "rowheader"
+    Scrollbar => "scrollbar"
+    Search => "search"
+    Searchbox => "searchbox"
+    Separator => "separator"
+    Slider => "slider"
+    Spinbutton => "spinbutton"
+    Status => "status"
+    Strong => "strong"
+    Subscript => "subscript"
+    Superscript => "superscript"
+    Switch => "switch"
+    Tab => "tab"
+    Table => "table"
+    Tablist => "tablist"
+    Tabpanel => "tabpanel"
+    Term => "term"
+    Textbox => "textbox"
+    Time => "time"
+    Timer => "timer"
+    Toolbar => "toolbar"
+    Tooltip => "tooltip"
+    Tree => "tree"
+    Treegrid => "treegrid"
+    Treeitem => "treeitem"
+  }
+}
+
+///|
+extern "js" fn ffi_page_get_by_role(
+  self : Page,
+  role : String,
+  opts : Options,
+) -> Locator =
+  #| (self, role, opts) => self.getByRole(role, opts)
+
+///|
+/// Playwright Page.getByRole (since v1.27).
+pub fn Page::get_by_role(
+  self : Page,
+  role : AriaRole,
+  exact? : Bool,
+  name? : String,
+) -> Locator {
+  let opts = options()
+  if exact is Some(v) {
+    opts.put_bool("exact", v)
+  }
+  if name is Some(v) {
+    opts.put_string("name", v)
+  }
+  ffi_page_get_by_role(self, role.wire(), opts)
+}
+
+///|
 extern "js" fn ffi_page_get_by_text(
   self : Page,
   text : String,
@@ -1522,6 +1903,30 @@ pub async fn Page::input_value(
   let controller = @js_async.AbortController::new()
   opts.put_signal(controller.signal())
   ffi_page_input_value(self, selector, opts).wait(abort_controller=controller)
+}
+
+///|
+extern "js" fn ffi_page_is_checked(
+  self : Page,
+  selector : String,
+  opts : Options,
+) -> @js_async.Promise[Bool] =
+  #| (self, selector, opts) => self.isChecked(selector, opts)
+
+///|
+/// Playwright Page.isChecked (since v1.8).
+pub async fn Page::is_checked(
+  self : Page,
+  selector : String,
+  timeout? : Int32,
+) -> Bool {
+  let opts = options()
+  if timeout is Some(v) {
+    opts.put_int("timeout", v)
+  }
+  let controller = @js_async.AbortController::new()
+  opts.put_signal(controller.signal())
+  ffi_page_is_checked(self, selector, opts).wait(abort_controller=controller)
 }
 
 ///|
@@ -1637,6 +2042,38 @@ pub async fn Page::screenshot(
 }
 
 ///|
+extern "js" fn ffi_page_select_option(
+  self : Page,
+  selector : String,
+  values : String,
+  opts : Options,
+) -> @js_async.Promise[FixedArray[String]] =
+  #| (self, selector, values, opts) => self.selectOption(selector, values, opts)
+
+///|
+/// Playwright Page.selectOption (since v1.8).
+pub async fn Page::select_option(
+  self : Page,
+  selector : String,
+  values : String,
+  force? : Bool,
+  timeout? : Int32,
+) -> FixedArray[String] {
+  let opts = options()
+  if force is Some(v) {
+    opts.put_bool("force", v)
+  }
+  if timeout is Some(v) {
+    opts.put_int("timeout", v)
+  }
+  let controller = @js_async.AbortController::new()
+  opts.put_signal(controller.signal())
+  ffi_page_select_option(self, selector, values, opts).wait(
+    abort_controller=controller,
+  )
+}
+
+///|
 extern "js" fn ffi_page_set_content(
   self : Page,
   html : String,
@@ -1681,6 +2118,34 @@ extern "js" fn ffi_page_title(self : Page) -> @js_async.Promise[String] =
 /// Playwright Page.title (since v1.8).
 pub async fn Page::title(self : Page) -> String {
   ffi_page_title(self).wait()
+}
+
+///|
+extern "js" fn ffi_page_uncheck(
+  self : Page,
+  selector : String,
+  opts : Options,
+) -> @js_async.Promise[Unit] =
+  #| (self, selector, opts) => self.uncheck(selector, opts)
+
+///|
+/// Playwright Page.uncheck (since v1.8).
+pub async fn Page::uncheck(
+  self : Page,
+  selector : String,
+  force? : Bool,
+  timeout? : Int32,
+) -> Unit {
+  let opts = options()
+  if force is Some(v) {
+    opts.put_bool("force", v)
+  }
+  if timeout is Some(v) {
+    opts.put_int("timeout", v)
+  }
+  let controller = @js_async.AbortController::new()
+  opts.put_signal(controller.signal())
+  ffi_page_uncheck(self, selector, opts).wait(abort_controller=controller)
 }
 
 ///|

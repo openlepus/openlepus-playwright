@@ -1,4 +1,7 @@
 ///|
+let browser_slots : @async.Semaphore = @async.Semaphore(2)
+
+///|
 fn test_engine() -> @playwright.Engine {
   match @env.get_env_var("PW_ENGINE") {
     Some("firefox") => Firefox
@@ -10,6 +13,8 @@ fn test_engine() -> @playwright.Engine {
 
 ///|
 async fn on_page(run : async (@playwright.Page) -> Unit) -> Unit {
+  browser_slots.acquire()
+  defer browser_slots.release()
   @playwright.with_browser(engine=test_engine(), async fn(b) {
     b.with_page(run, locale="zh-CN")
   })
@@ -67,6 +72,8 @@ async test "actionability, strictness and delayed enablement" {
 
 ///|
 async test "failure closes browser and cancellation closes the page" {
+  browser_slots.acquire()
+  defer browser_slots.release()
   let mut observed : @playwright.Browser? = None
   let failed = try {
     @playwright.with_browser(engine=test_engine(), async fn(b) {

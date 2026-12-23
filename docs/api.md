@@ -2,7 +2,7 @@
 
 Official documentation filtered for JavaScript. Generated and adapted rows describe selected signatures only. See pkg.generated.mbti for supported arguments. Unbound rows have no public binding. TS counts matching declarations by name and kind, including overloads.
 
-118 generated and 17 adapted of 745 members.
+128 generated and 18 adapted of 745 members.
 
 | Class | Kind | Member | Binding | TS |
 |---|---|---|---|---|
@@ -235,7 +235,7 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | Frame | method | getByAltText | Unbound | 1 |
 | Frame | method | getByLabel | Unbound | 1 |
 | Frame | method | getByPlaceholder | Unbound | 1 |
-| Frame | method | getByRole | Unbound | 1 |
+| Frame | method | getByRole | Generated | 1 |
 | Frame | method | getByTestId | Unbound | 1 |
 | Frame | method | getByText | Generated | 1 |
 | Frame | method | getByTitle | Unbound | 1 |
@@ -278,7 +278,7 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | FrameLocator | method | getByAltText | Unbound | 1 |
 | FrameLocator | method | getByLabel | Generated | 1 |
 | FrameLocator | method | getByPlaceholder | Unbound | 1 |
-| FrameLocator | method | getByRole | Unbound | 1 |
+| FrameLocator | method | getByRole | Generated | 1 |
 | FrameLocator | method | getByTestId | Unbound | 1 |
 | FrameLocator | method | getByText | Generated | 1 |
 | FrameLocator | method | getByTitle | Unbound | 1 |
@@ -366,7 +366,7 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | Locator | method | getByAltText | Unbound | 1 |
 | Locator | method | getByLabel | Generated | 1 |
 | Locator | method | getByPlaceholder | Unbound | 1 |
-| Locator | method | getByRole | Unbound | 1 |
+| Locator | method | getByRole | Generated | 1 |
 | Locator | method | getByTestId | Unbound | 1 |
 | Locator | method | getByText | Generated | 1 |
 | Locator | method | getByTitle | Unbound | 1 |
@@ -392,7 +392,7 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | Locator | method | pressSequentially | Unbound | 1 |
 | Locator | method | screenshot | Generated | 1 |
 | Locator | method | scrollIntoViewIfNeeded | Unbound | 1 |
-| Locator | method | selectOption | Unbound | 1 |
+| Locator | method | selectOption | Generated | 1 |
 | Locator | method | selectText | Unbound | 1 |
 | Locator | method | setChecked | Unbound | 1 |
 | Locator | method | setInputFiles | Generated | 1 |
@@ -468,7 +468,7 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | Page | method | $$ | Unbound | 2 |
 | Page | method | $$eval | Unbound | 4 |
 | Page | method | $eval | Unbound | 4 |
-| Page | method | addInitScript | Unbound | 1 |
+| Page | method | addInitScript | Generated | 1 |
 | Page | method | addLocatorHandler | Unbound | 1 |
 | Page | method | addScriptTag | Unbound | 1 |
 | Page | method | addStyleTag | Unbound | 1 |
@@ -476,7 +476,7 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | Page | method | ariaSnapshotJSON | Unbound | 1 |
 | Page | method | bringToFront | Generated | 1 |
 | Page | method | cancelPickLocator | Unbound | 1 |
-| Page | method | check | Unbound | 1 |
+| Page | method | check | Generated | 1 |
 | Page | method | clearConsoleMessages | Unbound | 1 |
 | Page | method | clearPageErrors | Unbound | 1 |
 | Page | method | click | Generated | 1 |
@@ -502,7 +502,7 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | Page | method | getByLabel | Generated | 1 |
 | Page | method | getByPlaceholder | Unbound | 1 |
 | Page | method | getByRef | Unbound | 1 |
-| Page | method | getByRole | Unbound | 1 |
+| Page | method | getByRole | Generated | 1 |
 | Page | method | getByTestId | Unbound | 1 |
 | Page | method | getByText | Generated | 1 |
 | Page | method | getByTitle | Unbound | 1 |
@@ -514,7 +514,7 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | Page | method | innerHTML | Unbound | 1 |
 | Page | method | innerText | Generated | 1 |
 | Page | method | inputValue | Generated | 1 |
-| Page | method | isChecked | Unbound | 1 |
+| Page | method | isChecked | Generated | 1 |
 | Page | method | isClosed | Generated | 1 |
 | Page | method | isDisabled | Unbound | 1 |
 | Page | method | isEditable | Unbound | 1 |
@@ -538,7 +538,7 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | Page | method | routeFromHAR | Unbound | 1 |
 | Page | method | routeWebSocket | Unbound | 1 |
 | Page | method | screenshot | Generated | 1 |
-| Page | method | selectOption | Unbound | 1 |
+| Page | method | selectOption | Generated | 1 |
 | Page | method | setChecked | Unbound | 1 |
 | Page | method | setContent | Generated | 1 |
 | Page | method | setDefaultNavigationTimeout | Unbound | 1 |
@@ -550,14 +550,14 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | Page | method | textContent | Unbound | 1 |
 | Page | method | title | Generated | 1 |
 | Page | method | type | Unbound | 1 |
-| Page | method | uncheck | Unbound | 1 |
+| Page | method | uncheck | Generated | 1 |
 | Page | method | unroute | Unbound | 1 |
 | Page | method | unrouteAll | Unbound | 1 |
 | Page | method | url | Generated | 1 |
 | Page | method | video | Unbound | 1 |
 | Page | method | viewportSize | Unbound | 1 |
 | Page | method | waitForEvent | Adapted | 20 |
-| Page | method | waitForFunction | Unbound | 2 |
+| Page | method | waitForFunction | Adapted | 2 |
 | Page | method | waitForLoadState | Unbound | 1 |
 | Page | method | waitForNavigation | Unbound | 1 |
 | Page | method | waitForRequest | Generated | 1 |

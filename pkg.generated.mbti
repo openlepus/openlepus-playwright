@@ -11,6 +11,91 @@ pub async fn[T] with_browser(async (Browser) -> T, engine? : Engine, headless? :
 // Errors
 
 // Types and methods
+pub(all) enum AriaRole {
+  Alert
+  Alertdialog
+  Application
+  Article
+  Banner
+  Blockquote
+  Button
+  Caption
+  Cell
+  Checkbox
+  Code
+  Columnheader
+  Combobox
+  Complementary
+  Contentinfo
+  Definition
+  Deletion
+  Dialog
+  Directory
+  Document
+  Emphasis
+  Feed
+  Figure
+  Form
+  Generic
+  Grid
+  Gridcell
+  Group
+  Heading
+  Img
+  Insertion
+  Link
+  List
+  Listbox
+  Listitem
+  Log
+  Main
+  Marquee
+  Math
+  Meter
+  Menu
+  Menubar
+  Menuitem
+  Menuitemcheckbox
+  Menuitemradio
+  Navigation
+  None
+  Note
+  Option
+  Paragraph
+  Presentation
+  Progressbar
+  Radio
+  Radiogroup
+  Region
+  Row
+  Rowgroup
+  Rowheader
+  Scrollbar
+  Search
+  Searchbox
+  Separator
+  Slider
+  Spinbutton
+  Status
+  Strong
+  Subscript
+  Superscript
+  Switch
+  Tab
+  Table
+  Tablist
+  Tabpanel
+  Term
+  Textbox
+  Time
+  Timer
+  Toolbar
+  Tooltip
+  Tree
+  Treegrid
+  Treeitem
+}
+
 #external
 pub type Browser
 pub async fn Browser::close(Self) -> Unit
@@ -81,6 +166,7 @@ pub async fn Engine::driver(Self) -> BrowserType
 pub type Frame
 pub async fn Frame::content(Self) -> String
 pub fn Frame::frame_locator(Self, String) -> FrameLocator
+pub fn Frame::get_by_role(Self, AriaRole, exact? : Bool, name? : String) -> Locator
 pub fn Frame::get_by_text(Self, String, exact? : Bool) -> Locator
 pub fn Frame::locator(Self, String) -> Locator
 pub async fn Frame::title(Self) -> String
@@ -90,6 +176,7 @@ pub fn Frame::url(Self) -> String
 pub type FrameLocator
 pub fn FrameLocator::frame_locator(Self, String) -> Self
 pub fn FrameLocator::get_by_label(Self, String, exact? : Bool) -> Locator
+pub fn FrameLocator::get_by_role(Self, AriaRole, exact? : Bool, name? : String) -> Locator
 pub fn FrameLocator::get_by_text(Self, String, exact? : Bool) -> Locator
 pub fn FrameLocator::locator(Self, String) -> Locator
 
@@ -105,15 +192,16 @@ pub type Locator
 pub async fn Locator::blur(Self, timeout? : Int32) -> Unit
 pub async fn Locator::check(Self, force? : Bool, timeout? : Int32) -> Unit
 pub async fn Locator::clear(Self, force? : Bool, timeout? : Int32) -> Unit
-pub async fn Locator::click(Self, click_count? : Int32, delay? : Int32, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::click(Self, button? : MouseButton, click_count? : Int32, delay? : Int32, force? : Bool, timeout? : Int32) -> Unit
 pub async fn Locator::count(Self) -> Int32
-pub async fn Locator::dblclick(Self, delay? : Int32, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::dblclick(Self, button? : MouseButton, delay? : Int32, force? : Bool, timeout? : Int32) -> Unit
 pub async fn Locator::fill(Self, String, force? : Bool, timeout? : Int32) -> Unit
 pub fn Locator::first(Self) -> Self
 pub async fn Locator::focus(Self, timeout? : Int32) -> Unit
 pub fn Locator::frame_locator(Self, String) -> FrameLocator
 pub async fn Locator::get_attribute(Self, String) -> String?
 pub fn Locator::get_by_label(Self, String, exact? : Bool) -> Self
+pub fn Locator::get_by_role(Self, AriaRole, exact? : Bool, name? : String) -> Self
 pub fn Locator::get_by_text(Self, String, exact? : Bool) -> Self
 pub async fn Locator::hover(Self, force? : Bool, timeout? : Int32) -> Unit
 pub async fn Locator::inner_html(Self, timeout? : Int32) -> String
@@ -129,6 +217,7 @@ pub fn Locator::locator(Self, String) -> Self
 pub fn Locator::nth(Self, Int32) -> Self
 pub async fn Locator::press(Self, String, delay? : Int32, timeout? : Int32) -> Unit
 pub async fn Locator::screenshot(Self, path? : String, timeout? : Int32) -> Bytes
+pub async fn Locator::select_option(Self, String, force? : Bool, timeout? : Int32) -> FixedArray[String]
 pub async fn Locator::set_input_files(Self, String, timeout? : Int32) -> Unit
 pub async fn Locator::text_content(Self) -> String?
 pub async fn Locator::uncheck(Self, force? : Bool, timeout? : Int32) -> Unit
@@ -136,14 +225,22 @@ pub async fn Locator::wait_for(Self, timeout? : Int32) -> Unit
 
 #external
 pub type Mouse
-pub async fn Mouse::click(Self, Double, Double, click_count? : Int32, delay? : Int32) -> Unit
+pub async fn Mouse::click(Self, Double, Double, button? : MouseButton, click_count? : Int32, delay? : Int32) -> Unit
 pub async fn Mouse::move_to(Self, Double, Double) -> Unit
 pub async fn Mouse::wheel(Self, Double, Double) -> Unit
 
+pub(all) enum MouseButton {
+  Left
+  Right
+  Middle
+}
+
 #external
 pub type Page
+pub async fn Page::add_init_script(Self, String) -> Disposable
 pub async fn Page::bring_to_front(Self) -> Unit
-pub async fn Page::click(Self, String, click_count? : Int32, delay? : Int32, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Page::check(Self, String, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Page::click(Self, String, button? : MouseButton, click_count? : Int32, delay? : Int32, force? : Bool, timeout? : Int32) -> Unit
 pub fn Page::clock(Self) -> Clock
 pub async fn Page::close(Self) -> Unit
 pub async fn Page::content(Self) -> String
@@ -153,10 +250,12 @@ pub async fn Page::evaluate(Self, String) -> @json.Json
 pub async fn Page::fill(Self, String, String, force? : Bool, timeout? : Int32) -> Unit
 pub fn Page::frame_locator(Self, String) -> FrameLocator
 pub fn Page::get_by_label(Self, String, exact? : Bool) -> Locator
+pub fn Page::get_by_role(Self, AriaRole, exact? : Bool, name? : String) -> Locator
 pub fn Page::get_by_text(Self, String, exact? : Bool) -> Locator
 pub async fn Page::goto(Self, String, timeout? : Int32) -> Response?
 pub async fn Page::inner_text(Self, String, timeout? : Int32) -> String
 pub async fn Page::input_value(Self, String, timeout? : Int32) -> String
+pub async fn Page::is_checked(Self, String, timeout? : Int32) -> Bool
 pub fn Page::is_closed(Self) -> Bool
 pub async fn Page::is_visible(Self, String, timeout? : Int32) -> Bool
 pub fn Page::keyboard(Self) -> Keyboard
@@ -174,13 +273,16 @@ pub async fn Page::reload(Self) -> Response?
 pub async fn Page::route(Self, String, async (Route) -> Unit, times? : Int32, on_error~ : (String) -> Unit) -> Disposable
 pub async fn Page::route_where(Self, (String) -> Bool, async (Route) -> Unit, on_error~ : (String) -> Unit) -> Disposable
 pub async fn Page::screenshot(Self, full_page? : Bool, path? : String, timeout? : Int32) -> Bytes
+pub async fn Page::select_option(Self, String, String, force? : Bool, timeout? : Int32) -> FixedArray[String]
 pub async fn Page::set_content(Self, String, timeout? : Int32) -> Unit
 pub fn Page::set_default_timeout(Self, Double) -> Unit
 pub async fn Page::set_viewport_size(Self, width~ : Int32, height~ : Int32) -> Unit
 pub async fn Page::title(Self) -> String
 pub fn Page::touchscreen(Self) -> Touchscreen
+pub async fn Page::uncheck(Self, String, force? : Bool, timeout? : Int32) -> Unit
 pub fn Page::url(Self) -> String
 pub async fn Page::wait_for_download(Self, timeout? : Int32) -> Download
+pub async fn Page::wait_for_function(Self, String, timeout? : Int32) -> Unit
 pub async fn Page::wait_for_request(Self, String, timeout? : Int32) -> Request
 pub async fn Page::wait_for_response(Self, String, timeout? : Int32) -> Response
 pub async fn Page::wait_for_response_where(Self, (Response) -> Bool, timeout? : Int32) -> Response

@@ -26,6 +26,8 @@ async test "frames, keyboard, pointer, color scheme, and screenshot bytes" {
 
 ///|
 async test "touch, dialogs and console subscriptions" {
+  browser_slots.acquire()
+  defer browser_slots.release()
   @playwright.with_browser(engine=test_engine(), async fn(b) {
     let p = b.new_page(has_touch=true)
     let log = []
@@ -110,5 +112,31 @@ async test "upload, download, trace and isolated storage" {
     trace.stop(path=dir + "/trace.zip")
     assert_true(read(dir + "/trace.zip").has_prefix("PK"))
     assert_eq(errors, [])
+  })
+}
+
+///|
+async test "ARIA names, typed buttons, initialization and selection" {
+  on_page(async fn(p) {
+    let init = p.add_init_script("window.booted = true")
+    defer @async.protect_from_cancel(() => init.dispose())
+    let _ = p.goto("data:text/html,<title>init</title>")
+    p.wait_for_function("window.booted === true", timeout=3000)
+    p.set_content(
+      (
+        #|<button onclick="document.title='clicked'">Save</button>
+        #|<input type="checkbox">
+        #|<select><option>alpha</option><option>beta</option></select>
+      ),
+    )
+    let button = p.get_by_role(Button, name="Save", exact=true)
+    button.click(button=Left, click_count=1, delay=1, timeout=2000)
+    assert_eq(p.title(), "clicked")
+    p.check("input", timeout=3000)
+    assert_true(p.is_checked("input"))
+    p.uncheck("input")
+    assert_false(p.locator("input").is_checked())
+    assert_eq(p.select_option("select", "beta")[0], "beta")
+    assert_eq(p.locator("select").select_option("alpha")[0], "alpha")
   })
 }

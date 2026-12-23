@@ -144,3 +144,27 @@ pub async fn Page::emulate_media(
     },
   ).wait()
 }
+
+///|
+extern "js" fn wait_until(
+  p : Page,
+  expression : String,
+  opts : Options,
+) -> @js_async.Promise[Unit] =
+  #| (p,expression,opts) => p.waitForFunction(expression,undefined,opts).then(handle=>handle.dispose())
+
+///|
+/// Wait until a trusted expression is truthy. Release the result handle immediately.
+pub async fn Page::wait_for_function(
+  self : Page,
+  expression : String,
+  timeout? : Int32,
+) -> Unit {
+  let opts = options()
+  if timeout is Some(ms) {
+    opts.put_int("timeout", ms)
+  }
+  let controller = @js_async.AbortController::new()
+  opts.put_signal(controller.signal())
+  wait_until(self, expression, opts).wait(abort_controller=controller)
+}

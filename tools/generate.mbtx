@@ -112,10 +112,10 @@ let groups : Map[String, String] = {
   "BrowserType": "name launch",
   "Browser": "isConnected newPage newContext close",
   "BrowserContext": "newPage close clearCookies setDefaultTimeout tracing",
-  "Page": "url title content setContent close isClosed bringToFront context mainFrame locator frameLocator getByText getByLabel click fill inputValue innerText isVisible setDefaultTimeout screenshot keyboard mouse touchscreen clock press waitForURL waitForResponse waitForRequest",
-  "Frame": "url title content locator getByText frameLocator",
-  "FrameLocator": "locator getByText getByLabel frameLocator",
-  "Locator": "locator frameLocator getByText getByLabel count first last nth click dblclick check uncheck isChecked isEnabled isDisabled isVisible isHidden innerText innerHTML inputValue fill clear press hover focus blur waitFor screenshot setInputFiles",
+  "Page": "url title content setContent close isClosed bringToFront context mainFrame locator frameLocator getByText getByLabel getByRole click fill inputValue innerText isVisible setDefaultTimeout screenshot keyboard mouse touchscreen clock press waitForURL waitForResponse waitForRequest check isChecked uncheck addInitScript selectOption",
+  "Frame": "url title content locator getByText getByRole frameLocator",
+  "FrameLocator": "locator getByText getByLabel getByRole frameLocator",
+  "Locator": "locator frameLocator getByText getByLabel getByRole count first last nth click dblclick check uncheck isChecked isEnabled isDisabled isVisible isHidden innerText innerHTML inputValue fill clear press hover selectOption focus blur waitFor screenshot setInputFiles",
   "Clock": "install resume runFor fastForward pauseAt setFixedTime setSystemTime",
   "Keyboard": "press insertText down up",
   "Mouse": "move click wheel",
@@ -132,7 +132,7 @@ let groups : Map[String, String] = {
 
 ///|
 let custom : Map[String, String] = {
-  "Page": "goto reload setViewportSize evaluate route emulateMedia waitForEvent",
+  "Page": "goto reload setViewportSize evaluate route emulateMedia waitForEvent waitForFunction",
   "BrowserContext": "storageState",
   "Locator": "textContent getAttribute",
   "Route": "fulfill",
@@ -147,8 +147,39 @@ fn primitive(t : String) -> String {
     "float" => "Double"
     "int" => "Int"
     "Buffer" => "Bytes"
+    "Array" => "FixedArray[String]"
+    "AriaRole" => "AriaRole"
     _ => if handles.contains(t) { t } else { abort("Unsupported type " + t) }
   }
+}
+
+///|
+
+///|
+extern "js" fn cases(m : Member) -> FixedArray[String] =
+  #| x => x.m.type.union.map(v => JSON.parse(v.name))
+
+///|
+extern "js" fn variant(s : String) -> String =
+  #| s => s[0].toUpperCase() + s.slice(1)
+
+///|
+fn enum_code(m : Member) -> String {
+  let t = typ(m)
+  let mut decl = "pub(all) enum " + t + " {\n"
+  let mut arms = ""
+  for item in cases(m) {
+    decl += "  " + variant(item) + "\n"
+    arms += "    " + variant(item) + " => \"" + item + "\"\n"
+  }
+  decl +
+  "}\n\nfn " +
+  t +
+  "::wire(self : " +
+  t +
+  ") -> String {\n  match self {\n" +
+  arms +
+  "  }\n}\n\n"
 }
 
 ///|
@@ -166,12 +197,16 @@ fn emit(m : Member) -> String {
   let mut signature_text = "self : " + c
   let mut raw = signature_text
   let mut pass = ""
+  let mut invoke = ""
   let mut call = ""
   let mut setup = ""
   let mut signal = false
   for a in args(m) {
     let key = name(a)
     if key == "options" {
+      continue
+    }
+    if !required(a) && key != "selector" {
       continue
     }
     let t = typ(a)
@@ -183,11 +218,9 @@ fn emit(m : Member) -> String {
       primitive(t)
     }
     let label = snake(key)
-    if !required(a) && key != "selector" {
-      continue
-    }
     signature_text += ", " + label + " : " + mt
-    raw += ", " + label + " : " + mt
+    raw += ", " + label + " : " + (if mt == "AriaRole" { "String" } else { mt })
+    invoke += ", " + label + (if mt == "AriaRole" { ".wire()" } else { "" })
     pass += ", " + label
     if call != "" {
       call += ", "
@@ -201,6 +234,8 @@ fn emit(m : Member) -> String {
       continue
     }
     let ot = match k {
+      "button" => "MouseButton"
+      "name" if js == "getByRole" => "String"
       "timeout" | "delay" | "clickCount" => "Int"
       "force"
       | "exact"
@@ -221,10 +256,12 @@ fn emit(m : Member) -> String {
     setup += "  if " +
       label +
       " is Some(v) { opts.put_" +
-      snake(ot) +
+      (if ot == "MouseButton" { "string" } else { snake(ot) }) +
       "(\"" +
       k +
-      "\", v) }\n"
+      "\", " +
+      (if ot == "MouseButton" { "v.wire()" } else { "v" }) +
+      ") }\n"
   }
   if signal {
     if setup == "" {
@@ -235,6 +272,7 @@ fn emit(m : Member) -> String {
   if setup != "" {
     raw += ", opts : Options"
     pass += ", opts"
+    invoke += ", opts"
     if call != "" {
       call += ", "
     }
@@ -287,7 +325,7 @@ fn emit(m : Member) -> String {
   "  " +
   ffi +
   "(self" +
-  pass +
+  invoke +
   ")" +
   wait +
   "\n}\n\n"
@@ -298,6 +336,7 @@ async fn main {
   let data = load().wait()
   let mut code = "// Generated by tools/generate.mbtx from Playwright API docs. Do not edit.\n\n"
   let mut report = "# API inventory\n\nOfficial documentation filtered for JavaScript. Generated and adapted rows describe selected signatures only. See pkg.generated.mbti for supported arguments. Unbound rows have no public binding. TS counts matching declarations by name and kind, including overloads.\n\n"
+  let mut signatures = ""
   let mut rows = "| Class | Kind | Member | Binding | TS |\n|---|---|---|---|---|\n"
   let pending : Map[String, Bool] = Map([])
   for c in handles {
@@ -317,6 +356,16 @@ async fn main {
   let mut adapted = 0
   for m in data {
     let key = cls(m) + "." + name(m)
+    if key == "Page.getByRole" {
+      code += enum_code(args(m)[0])
+    }
+    if key == "Locator.click" {
+      for o in options(m) {
+        if name(o) == "button" {
+          code += enum_code(o)
+        }
+      }
+    }
     let sig = signature(m)
     let selected = if kind(m) == "event" { None } else { pending.get(key) }
     let status = match selected {
@@ -347,6 +396,11 @@ async fn main {
           "Unbound"
         }
     }
+    if status != "Unbound" {
+      for line in sig.split("\n") {
+        signatures += key + " " + line.trim().to_owned() + "\n"
+      }
+    }
     let n = if sig == "" { 0 } else { sig.split("\n").count() }
     rows += "| " +
       cls(m) +
@@ -366,4 +420,5 @@ async fn main {
   report += "\{generated} generated and \{adapted} adapted of \{data.length()} members.\n\n"
   write("api.generated.mbt", code).wait()
   write("docs/api.md", report + rows).wait()
+  write("tools/signatures.txt", signatures).wait()
 }
