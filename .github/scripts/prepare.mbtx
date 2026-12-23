@@ -1,0 +1,26 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/env",
+  "mizchi/semver@0.1.2",
+  "unmbt/moon-manifest@0.5.0" @manifest,
+}
+----
+
+///|
+/// Previews and both publication jobs share the same stable 0.x policy.
+async fn main {
+  let (version, check_only) = match @env.args() {
+    [_, "--check", version] => (version, true)
+    [_, version] => (version, false)
+    _ => fail("Expected [--check] MAJOR.MINOR.PATCH")
+  }
+  guard @semver.parse(version) is { major: 0, pre: [], build: [], .. } else {
+    fail("Expected a stable 0.x.y release")
+  }
+  if !check_only {
+    let doc = @manifest.parse(Mod, @fs.read_text("moon.mod"))
+    guard doc.version() is Some(_) else { fail("Missing version in moon.mod") }
+    @fs.write_text("moon.mod", doc.replace_string("version", version))
+  }
+}

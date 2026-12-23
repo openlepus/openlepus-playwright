@@ -1,0 +1,33 @@
+----
+import {
+  "moonbitlang/core/env",
+  "openlepus/moonsh@0.5.1" @sh,
+  "openlepus/moonsh@0.5.1/console",
+}
+----
+
+///|
+using @sh {type Step}
+
+///|
+async fn package_module(sh : @sh.Shell) -> Unit {
+  let Step(build) = sh.stage("Build Playwright") <+
+    "moon build --target js --deny-warn"
+  let Step(pack) = sh.stage("Package source") <+ "moon package"
+  let plan = build + pack
+  let selected = match @env.args() {
+    [_] => plan
+    [_, version] => {
+      let Step(stamp) = sh.stage("Set module version") <+
+        "moon run --deny-warn .github/scripts/prepare.mbtx -- \{version}"
+      stamp + plan
+    }
+    _ => fail("Expected an optional release version")
+  }
+  let @sh.Run = sh[selected]
+}
+
+///|
+async fn main {
+  @sh.script(package_module, reporter=@console.plain)
+}

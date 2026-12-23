@@ -1,0 +1,6 @@
+.local/
+.mooncakes/
+_build/
+target/
+node_modules/
+*.log
