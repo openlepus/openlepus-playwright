@@ -120,13 +120,6 @@ pub async fn BrowserContext::storage_state(self : BrowserContext) -> Json {
 }
 
 ///|
-pub(all) enum ColorScheme {
-  Light
-  Dark
-  NoPreference
-}
-
-///|
 extern "js" fn media(p : Page, scheme : String) -> @js_async.Promise[Unit] =
   #| (p,colorScheme) => p.emulateMedia({colorScheme})
 

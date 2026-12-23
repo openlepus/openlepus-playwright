@@ -15,6 +15,8 @@ async test "reader" {
 }
 ```
 
+MoonBit waits for each async call automatically. See the [sequential example](examples/testing/reader_test.mbt) for an event captured before a click and consumed afterwards. The [inventory](docs/api.md) maps all 745 JS Documentation members to public methods and records native payload types. Optional assertions require `@playwright/test@1.66.0`.
+
 This is a pre-release checkout of `openlepus/playwright`. The [quick start](examples/getting_started/README.md) runs directly from source. See [request mocking](examples/network_mocking/README.md), [virtual time](examples/virtual_clock/README.md), [screenshots](examples/screenshots/README.md) and [testing](examples/testing/README.md).
 
 Read the [compatibility notes](docs/compatibility.md) before upgrading. See [Contributing](CONTRIBUTING.md) for the review and release process.

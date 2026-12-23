@@ -2,15 +2,809 @@
 package "openlepus/playwright"
 
 import {
+  "moonbitlang/core/bigint",
   "moonbitlang/core/json",
 }
 
 // Values
+pub async fn driver() -> Playwright
+
 pub async fn[T] with_browser(async (Browser) -> T, engine? : Engine, headless? : Bool, executable_path? : String) -> T
 
 // Errors
 
 // Types and methods
+#external
+pub type APIRequest
+pub async fn APIRequest::new_context(Self, base_url? : String, client_certificates? : FixedArray[APIRequestNewContextOptionClientCertificatesItem], extra_http_headers? : Map[String, String], fail_on_status_code? : Bool, http_credentials? : APIRequestNewContextOptionHttpCredentials, ignore_https_errors? : Bool, max_redirects? : Int32, proxy? : APIRequestNewContextOptionProxy, storage_state? : String, timeout? : Int32, user_agent? : String) -> APIRequestContext
+pub async fn APIRequest::new_context_full(Self, base_url? : String, client_certificates? : FixedArray[APIRequestNewContextOptionClientCertificatesItem], extra_http_headers? : Map[String, String], fail_on_status_code? : Bool, http_credentials? : APIRequestNewContextOptionHttpCredentials, ignore_https_errors? : Bool, max_redirects? : Int32, proxy? : APIRequestNewContextOptionProxy, storage_state? : APIRequestNewContextOptionStorageState, timeout? : Int32, user_agent? : String) -> APIRequestContext
+
+#external
+pub type APIRequestContext
+pub async fn APIRequestContext::add_cookies(Self, FixedArray[APIRequestContextAddCookiesArgCookiesItem]) -> Unit
+pub async fn APIRequestContext::clear_cookies(Self, domain? : String, name? : String, path? : String) -> Unit
+pub async fn APIRequestContext::clear_cookies_full(Self, domain? : APIRequestContextClearCookiesOptionDomain, name? : APIRequestContextClearCookiesOptionName, path? : APIRequestContextClearCookiesOptionPath) -> Unit
+pub async fn APIRequestContext::cookies(Self, urls? : String) -> FixedArray[APIRequestContextCookiesResultItem]
+pub async fn APIRequestContext::cookies_full(Self, urls? : APIRequestContextCookiesArgUrls) -> FixedArray[APIRequestContextCookiesResultItem]
+pub async fn APIRequestContext::delete(Self, String, data? : String, fail_on_status_code? : Bool, form? : APIRequestContextDeleteOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, multipart? : APIRequestContextDeleteOptionMultipart, params? : String, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::delete_full(Self, String, data? : APIRequestContextDeleteOptionData, fail_on_status_code? : Bool, form? : APIRequestContextDeleteOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, multipart? : APIRequestContextDeleteOptionMultipart, params? : APIRequestContextDeleteOptionParams, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::dispose(Self, reason? : String) -> Unit
+pub async fn APIRequestContext::fetch(Self, String, data? : String, fail_on_status_code? : Bool, form? : APIRequestContextFetchOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, http_method? : String, multipart? : APIRequestContextFetchOptionMultipart, params? : String, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::fetch_full(Self, APIRequestContextFetchArgUrlOrRequest, data? : APIRequestContextFetchOptionData, fail_on_status_code? : Bool, form? : APIRequestContextFetchOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, http_method? : String, multipart? : APIRequestContextFetchOptionMultipart, params? : APIRequestContextFetchOptionParams, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::get(Self, String, data? : String, fail_on_status_code? : Bool, form? : APIRequestContextGetOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, multipart? : APIRequestContextGetOptionMultipart, params? : String, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::get_full(Self, String, data? : APIRequestContextGetOptionData, fail_on_status_code? : Bool, form? : APIRequestContextGetOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, multipart? : APIRequestContextGetOptionMultipart, params? : APIRequestContextGetOptionParams, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::head(Self, String, data? : String, fail_on_status_code? : Bool, form? : APIRequestContextHeadOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, multipart? : APIRequestContextHeadOptionMultipart, params? : String, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::head_full(Self, String, data? : APIRequestContextHeadOptionData, fail_on_status_code? : Bool, form? : APIRequestContextHeadOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, multipart? : APIRequestContextHeadOptionMultipart, params? : APIRequestContextHeadOptionParams, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::patch(Self, String, data? : String, fail_on_status_code? : Bool, form? : APIRequestContextPatchOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, multipart? : APIRequestContextPatchOptionMultipart, params? : String, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::patch_full(Self, String, data? : APIRequestContextPatchOptionData, fail_on_status_code? : Bool, form? : APIRequestContextPatchOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, multipart? : APIRequestContextPatchOptionMultipart, params? : APIRequestContextPatchOptionParams, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::post(Self, String, data? : String, fail_on_status_code? : Bool, form? : APIRequestContextPostOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, multipart? : APIRequestContextPostOptionMultipart, params? : String, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::post_full(Self, String, data? : APIRequestContextPostOptionData, fail_on_status_code? : Bool, form? : APIRequestContextPostOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, multipart? : APIRequestContextPostOptionMultipart, params? : APIRequestContextPostOptionParams, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::put(Self, String, data? : String, fail_on_status_code? : Bool, form? : APIRequestContextPutOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, multipart? : APIRequestContextPutOptionMultipart, params? : String, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::put_full(Self, String, data? : APIRequestContextPutOptionData, fail_on_status_code? : Bool, form? : APIRequestContextPutOptionForm, headers? : Map[String, String], ignore_https_errors? : Bool, max_redirects? : Int32, max_retries? : Int32, multipart? : APIRequestContextPutOptionMultipart, params? : APIRequestContextPutOptionParams, timeout? : Int32) -> APIResponse
+pub async fn APIRequestContext::storage_state(Self, indexed_db? : Bool, opfs? : Bool, path? : String) -> APIRequestContextStorageStateResult
+pub fn APIRequestContext::tracing(Self) -> Tracing
+
+#external
+pub type APIRequestContextAddCookiesArgCookiesItem
+pub fn APIRequestContextAddCookiesArgCookiesItem::new(name~ : String, value~ : String, url? : String, domain? : String, path? : String, expires? : Double, http_only? : Bool, secure? : Bool, same_site? : SameSiteAttribute, partition_key? : String) -> Self
+
+pub(all) enum APIRequestContextClearCookiesOptionDomain {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum APIRequestContextClearCookiesOptionName {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum APIRequestContextClearCookiesOptionPath {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum APIRequestContextCookiesArgUrls {
+  String(String)
+  ListOfString(FixedArray[String])
+}
+
+#external
+pub type APIRequestContextCookiesResultItem
+pub fn APIRequestContextCookiesResultItem::domain(Self) -> String
+pub fn APIRequestContextCookiesResultItem::expires(Self) -> Double
+pub fn APIRequestContextCookiesResultItem::http_only(Self) -> Bool
+pub fn APIRequestContextCookiesResultItem::name(Self) -> String
+pub fn APIRequestContextCookiesResultItem::partition_key(Self) -> String?
+pub fn APIRequestContextCookiesResultItem::path(Self) -> String
+pub fn APIRequestContextCookiesResultItem::same_site(Self) -> String
+pub fn APIRequestContextCookiesResultItem::secure(Self) -> Bool
+pub fn APIRequestContextCookiesResultItem::value(Self) -> String
+
+pub(all) enum APIRequestContextDeleteOptionData {
+  String(String)
+  Buffer(Bytes)
+  Serializable(JsValue)
+}
+
+pub(all) enum APIRequestContextDeleteOptionForm {
+  Record(JsValue)
+  FormData(JsValue)
+}
+
+pub(all) enum APIRequestContextDeleteOptionMultipart {
+  FormData(JsValue)
+  Record(APIRequestContextDeleteOptionMultipartRecord)
+}
+
+#external
+pub type APIRequestContextDeleteOptionMultipartRecord
+pub fn APIRequestContextDeleteOptionMultipartRecord::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+pub(all) enum APIRequestContextDeleteOptionParams {
+  Record(JsValue)
+  URLSearchParams(JsValue)
+  String(String)
+}
+
+pub(all) enum APIRequestContextFetchArgUrlOrRequest {
+  String(String)
+  Request(Request)
+}
+
+pub(all) enum APIRequestContextFetchOptionData {
+  String(String)
+  Buffer(Bytes)
+  Serializable(JsValue)
+}
+
+pub(all) enum APIRequestContextFetchOptionForm {
+  Record(JsValue)
+  FormData(JsValue)
+}
+
+pub(all) enum APIRequestContextFetchOptionMultipart {
+  FormData(JsValue)
+  Record(APIRequestContextFetchOptionMultipartRecord)
+}
+
+#external
+pub type APIRequestContextFetchOptionMultipartRecord
+pub fn APIRequestContextFetchOptionMultipartRecord::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+pub(all) enum APIRequestContextFetchOptionParams {
+  Record(JsValue)
+  URLSearchParams(JsValue)
+  String(String)
+}
+
+pub(all) enum APIRequestContextGetOptionData {
+  String(String)
+  Buffer(Bytes)
+  Serializable(JsValue)
+}
+
+pub(all) enum APIRequestContextGetOptionForm {
+  Record(JsValue)
+  FormData(JsValue)
+}
+
+pub(all) enum APIRequestContextGetOptionMultipart {
+  FormData(JsValue)
+  Record(APIRequestContextGetOptionMultipartRecord)
+}
+
+#external
+pub type APIRequestContextGetOptionMultipartRecord
+pub fn APIRequestContextGetOptionMultipartRecord::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+pub(all) enum APIRequestContextGetOptionParams {
+  Record(JsValue)
+  URLSearchParams(JsValue)
+  String(String)
+}
+
+pub(all) enum APIRequestContextHeadOptionData {
+  String(String)
+  Buffer(Bytes)
+  Serializable(JsValue)
+}
+
+pub(all) enum APIRequestContextHeadOptionForm {
+  Record(JsValue)
+  FormData(JsValue)
+}
+
+pub(all) enum APIRequestContextHeadOptionMultipart {
+  FormData(JsValue)
+  Record(APIRequestContextHeadOptionMultipartRecord)
+}
+
+#external
+pub type APIRequestContextHeadOptionMultipartRecord
+pub fn APIRequestContextHeadOptionMultipartRecord::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+pub(all) enum APIRequestContextHeadOptionParams {
+  Record(JsValue)
+  URLSearchParams(JsValue)
+  String(String)
+}
+
+pub(all) enum APIRequestContextPatchOptionData {
+  String(String)
+  Buffer(Bytes)
+  Serializable(JsValue)
+}
+
+pub(all) enum APIRequestContextPatchOptionForm {
+  Record(JsValue)
+  FormData(JsValue)
+}
+
+pub(all) enum APIRequestContextPatchOptionMultipart {
+  FormData(JsValue)
+  Record(APIRequestContextPatchOptionMultipartRecord)
+}
+
+#external
+pub type APIRequestContextPatchOptionMultipartRecord
+pub fn APIRequestContextPatchOptionMultipartRecord::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+pub(all) enum APIRequestContextPatchOptionParams {
+  Record(JsValue)
+  URLSearchParams(JsValue)
+  String(String)
+}
+
+pub(all) enum APIRequestContextPostOptionData {
+  String(String)
+  Buffer(Bytes)
+  Serializable(JsValue)
+}
+
+pub(all) enum APIRequestContextPostOptionForm {
+  Record(JsValue)
+  FormData(JsValue)
+}
+
+pub(all) enum APIRequestContextPostOptionMultipart {
+  FormData(JsValue)
+  Record(APIRequestContextPostOptionMultipartRecord)
+}
+
+#external
+pub type APIRequestContextPostOptionMultipartRecord
+pub fn APIRequestContextPostOptionMultipartRecord::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+pub(all) enum APIRequestContextPostOptionParams {
+  Record(JsValue)
+  URLSearchParams(JsValue)
+  String(String)
+}
+
+pub(all) enum APIRequestContextPutOptionData {
+  String(String)
+  Buffer(Bytes)
+  Serializable(JsValue)
+}
+
+pub(all) enum APIRequestContextPutOptionForm {
+  Record(JsValue)
+  FormData(JsValue)
+}
+
+pub(all) enum APIRequestContextPutOptionMultipart {
+  FormData(JsValue)
+  Record(APIRequestContextPutOptionMultipartRecord)
+}
+
+#external
+pub type APIRequestContextPutOptionMultipartRecord
+pub fn APIRequestContextPutOptionMultipartRecord::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+pub(all) enum APIRequestContextPutOptionParams {
+  Record(JsValue)
+  URLSearchParams(JsValue)
+  String(String)
+}
+
+#external
+pub type APIRequestContextStorageStateResult
+pub fn APIRequestContextStorageStateResult::cookies(Self) -> FixedArray[APIRequestContextStorageStateResultCookiesItem]
+pub fn APIRequestContextStorageStateResult::origins(Self) -> FixedArray[APIRequestContextStorageStateResultOriginsItem]
+
+#external
+pub type APIRequestContextStorageStateResultCookiesItem
+pub fn APIRequestContextStorageStateResultCookiesItem::domain(Self) -> String
+pub fn APIRequestContextStorageStateResultCookiesItem::expires(Self) -> Double
+pub fn APIRequestContextStorageStateResultCookiesItem::http_only(Self) -> Bool
+pub fn APIRequestContextStorageStateResultCookiesItem::name(Self) -> String
+pub fn APIRequestContextStorageStateResultCookiesItem::path(Self) -> String
+pub fn APIRequestContextStorageStateResultCookiesItem::same_site(Self) -> String
+pub fn APIRequestContextStorageStateResultCookiesItem::secure(Self) -> Bool
+pub fn APIRequestContextStorageStateResultCookiesItem::value(Self) -> String
+
+#external
+pub type APIRequestContextStorageStateResultOriginsItem
+pub fn APIRequestContextStorageStateResultOriginsItem::local_storage(Self) -> FixedArray[APIRequestContextStorageStateResultOriginsItemLocalStorageItem]
+pub fn APIRequestContextStorageStateResultOriginsItem::origin(Self) -> String
+
+#external
+pub type APIRequestContextStorageStateResultOriginsItemLocalStorageItem
+pub fn APIRequestContextStorageStateResultOriginsItemLocalStorageItem::name(Self) -> String
+pub fn APIRequestContextStorageStateResultOriginsItemLocalStorageItem::value(Self) -> String
+
+#external
+pub type APIRequestNewContextOptionClientCertificatesItem
+pub fn APIRequestNewContextOptionClientCertificatesItem::new(origin~ : String, cert_path? : String, cert? : Bytes, key_path? : String, key? : Bytes, pfx_path? : String, pfx? : Bytes, passphrase? : String) -> Self
+
+pub(all) enum APIRequestNewContextOptionHttpCredentials {
+  Record(APIRequestNewContextOptionHttpCredentialsRecord)
+  ListOfObject(FixedArray[APIRequestNewContextOptionHttpCredentialsListOfObjectItem])
+}
+
+#external
+pub type APIRequestNewContextOptionHttpCredentialsListOfObjectItem
+pub fn APIRequestNewContextOptionHttpCredentialsListOfObjectItem::new(username~ : String, password~ : String, origin? : String, send? : HttpCredentialsSend) -> Self
+
+#external
+pub type APIRequestNewContextOptionHttpCredentialsRecord
+pub fn APIRequestNewContextOptionHttpCredentialsRecord::new(username~ : String, password~ : String, origin? : String, send? : HttpCredentialsSend) -> Self
+
+#external
+pub type APIRequestNewContextOptionProxy
+pub fn APIRequestNewContextOptionProxy::new(server~ : String, bypass? : String, username? : String, password? : String) -> Self
+
+pub(all) enum APIRequestNewContextOptionStorageState {
+  Path(String)
+  Record(APIRequestNewContextOptionStorageStateRecord)
+}
+
+#external
+pub type APIRequestNewContextOptionStorageStateRecord
+pub fn APIRequestNewContextOptionStorageStateRecord::new(cookies~ : FixedArray[APIRequestNewContextOptionStorageStateRecordCookiesItem], origins~ : FixedArray[APIRequestNewContextOptionStorageStateRecordOriginsItem]) -> Self
+
+#external
+pub type APIRequestNewContextOptionStorageStateRecordCookiesItem
+pub fn APIRequestNewContextOptionStorageStateRecordCookiesItem::new(name~ : String, value~ : String, domain~ : String, path~ : String, expires~ : Double, http_only~ : Bool, secure~ : Bool, same_site~ : SameSiteAttribute) -> Self
+
+#external
+pub type APIRequestNewContextOptionStorageStateRecordOriginsItem
+pub fn APIRequestNewContextOptionStorageStateRecordOriginsItem::new(origin~ : String, local_storage~ : FixedArray[APIRequestNewContextOptionStorageStateRecordOriginsItemLocalStorageItem]) -> Self
+
+#external
+pub type APIRequestNewContextOptionStorageStateRecordOriginsItemLocalStorageItem
+pub fn APIRequestNewContextOptionStorageStateRecordOriginsItemLocalStorageItem::new(name~ : String, value~ : String) -> Self
+
+#external
+pub type APIResponse
+pub async fn APIResponse::body(Self) -> Bytes
+pub async fn APIResponse::dispose(Self) -> Unit
+pub fn APIResponse::headers(Self) -> Map[String, String]
+pub fn APIResponse::headers_array(Self) -> FixedArray[APIResponseHeadersArrayResultItem]
+pub async fn APIResponse::json(Self) -> JsValue
+pub fn APIResponse::ok(Self) -> Bool
+pub async fn APIResponse::security_details(Self) -> APIResponseSecurityDetailsResult?
+pub async fn APIResponse::server_addr(Self) -> APIResponseServerAddrResult?
+pub fn APIResponse::status(Self) -> Int32
+pub fn APIResponse::status_text(Self) -> String
+pub async fn APIResponse::text(Self) -> String
+pub fn APIResponse::timing(Self) -> APIResponseTimingResult
+pub fn APIResponse::url(Self) -> String
+
+#external
+pub type APIResponseAssertions
+pub fn APIResponseAssertions::not(Self) -> Self
+pub async fn APIResponseAssertions::to_be_ok(Self) -> Unit
+
+#external
+pub type APIResponseHeadersArrayResultItem
+pub fn APIResponseHeadersArrayResultItem::name(Self) -> String
+pub fn APIResponseHeadersArrayResultItem::value(Self) -> String
+
+#external
+pub type APIResponseSecurityDetailsResult
+pub fn APIResponseSecurityDetailsResult::issuer(Self) -> String?
+pub fn APIResponseSecurityDetailsResult::protocol(Self) -> String?
+pub fn APIResponseSecurityDetailsResult::subject_name(Self) -> String?
+pub fn APIResponseSecurityDetailsResult::valid_from(Self) -> Double?
+pub fn APIResponseSecurityDetailsResult::valid_to(Self) -> Double?
+
+#external
+pub type APIResponseServerAddrResult
+pub fn APIResponseServerAddrResult::ip_address(Self) -> String
+pub fn APIResponseServerAddrResult::port(Self) -> Int32
+
+#external
+pub type APIResponseTimingResult
+pub fn APIResponseTimingResult::connect_end(Self) -> Double
+pub fn APIResponseTimingResult::connect_start(Self) -> Double
+pub fn APIResponseTimingResult::domain_lookup_end(Self) -> Double
+pub fn APIResponseTimingResult::domain_lookup_start(Self) -> Double
+pub fn APIResponseTimingResult::request_start(Self) -> Double
+pub fn APIResponseTimingResult::response_end(Self) -> Double
+pub fn APIResponseTimingResult::response_start(Self) -> Double
+pub fn APIResponseTimingResult::secure_connection_start(Self) -> Double
+pub fn APIResponseTimingResult::start_time(Self) -> Double
+
+#external
+pub type Android
+pub async fn Android::connect(Self, String, headers? : Map[String, String], slow_mo? : Double, timeout? : Int32) -> AndroidDevice
+pub async fn Android::devices(Self, host? : String, omit_driver_install? : Bool, port? : Int32) -> FixedArray[AndroidDevice]
+pub async fn Android::launch_server(Self, adb_host? : String, adb_port? : Int32, device_serial_number? : String, host? : String, omit_driver_install? : Bool, port? : Int32, ws_path? : String) -> BrowserServer
+pub fn Android::set_default_timeout(Self, Int32) -> Unit
+
+#external
+pub type AndroidDevice
+pub async fn AndroidDevice::close(Self) -> Unit
+pub async fn AndroidDevice::drag(Self, AndroidSelector, AndroidDeviceDragArgDest, speed? : Double, timeout? : Int32) -> Unit
+pub async fn AndroidDevice::fill(Self, AndroidSelector, String, timeout? : Int32) -> Unit
+pub async fn AndroidDevice::fling(Self, AndroidSelector, AndroidFlingDirection, speed? : Double, timeout? : Int32) -> Unit
+pub async fn AndroidDevice::info(Self, AndroidSelector) -> AndroidElementInfo
+pub fn AndroidDevice::input(Self) -> AndroidInput
+pub async fn AndroidDevice::install_apk(Self, String, args? : FixedArray[String]) -> Unit
+pub async fn AndroidDevice::install_apk_full(Self, AndroidDeviceInstallApkArgFile, args? : FixedArray[String]) -> Unit
+pub async fn AndroidDevice::launch_browser(Self, accept_downloads? : Bool, args? : FixedArray[String], base_url? : String, bypass_csp? : Bool, color_scheme? : AndroidDeviceLaunchBrowserOptionColorScheme, contrast? : AndroidDeviceLaunchBrowserOptionContrast, device_scale_factor? : Double, extra_http_headers? : Map[String, String], forced_colors? : AndroidDeviceLaunchBrowserOptionForcedColors, geolocation? : AndroidDeviceLaunchBrowserOptionGeolocation, has_touch? : Bool, http_credentials? : AndroidDeviceLaunchBrowserOptionHttpCredentials, ignore_https_errors? : Bool, is_mobile? : Bool, java_script_enabled? : Bool, locale? : String, locate_only_visible? : Bool, logger? : Logger, offline? : Bool, permissions? : FixedArray[String], pkg? : String, proxy? : AndroidDeviceLaunchBrowserOptionProxy, record_har? : AndroidDeviceLaunchBrowserOptionRecordHar, record_video? : AndroidDeviceLaunchBrowserOptionRecordVideo, reduced_motion? : AndroidDeviceLaunchBrowserOptionReducedMotion, screen? : AndroidDeviceLaunchBrowserOptionScreen, service_workers? : ServiceWorkerPolicy, strict_selectors? : Bool, timezone_id? : String, user_agent? : String, viewport? : AndroidDeviceLaunchBrowserOptionViewport) -> BrowserContext
+pub async fn AndroidDevice::long_tap(Self, AndroidSelector, timeout? : Int32) -> Unit
+pub fn AndroidDevice::model(Self) -> String
+pub fn AndroidDevice::next_close(Self, timeout? : Int32) -> PendingEvent[Self]
+pub fn AndroidDevice::next_web_view(Self, timeout? : Int32) -> PendingEvent[AndroidWebView]
+pub fn AndroidDevice::on_close(Self, (Self) -> Unit) -> Subscription
+pub fn AndroidDevice::on_web_view(Self, (AndroidWebView) -> Unit) -> Subscription
+pub async fn AndroidDevice::open(Self, String) -> AndroidSocket
+pub async fn AndroidDevice::pinch_close(Self, AndroidSelector, Double, speed? : Double, timeout? : Int32) -> Unit
+pub async fn AndroidDevice::pinch_open(Self, AndroidSelector, Double, speed? : Double, timeout? : Int32) -> Unit
+pub async fn AndroidDevice::press(Self, AndroidSelector, AndroidKey, timeout? : Int32) -> Unit
+pub async fn AndroidDevice::push(Self, String, String, mode? : Int32) -> Unit
+pub async fn AndroidDevice::push_full(Self, AndroidDevicePushArgFile, String, mode? : Int32) -> Unit
+pub async fn AndroidDevice::screenshot(Self, path? : String) -> Bytes
+pub async fn AndroidDevice::scroll(Self, AndroidSelector, AndroidScrollDirection, Double, speed? : Double, timeout? : Int32) -> Unit
+pub fn AndroidDevice::serial(Self) -> String
+pub fn AndroidDevice::set_default_timeout(Self, Int32) -> Unit
+pub async fn AndroidDevice::shell(Self, String) -> Bytes
+pub async fn AndroidDevice::swipe(Self, AndroidSelector, AndroidSwipeDirection, Double, speed? : Double, timeout? : Int32) -> Unit
+pub async fn AndroidDevice::tap(Self, AndroidSelector, duration? : Double, timeout? : Int32) -> Unit
+pub async fn AndroidDevice::wait(Self, AndroidSelector, state? : AndroidDeviceState, timeout? : Int32) -> Unit
+pub async fn AndroidDevice::wait_for_event(Self, String, options_or_predicate? : AndroidDeviceWaitForEventArgOptionsOrPredicate) -> JsValue
+pub async fn AndroidDevice::web_view(Self, AndroidDeviceWebViewArgSelector, timeout? : Int32) -> AndroidWebView
+pub fn AndroidDevice::web_views(Self) -> FixedArray[AndroidWebView]
+
+#external
+pub type AndroidDeviceDragArgDest
+pub fn AndroidDeviceDragArgDest::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum AndroidDeviceInstallApkArgFile {
+  String(String)
+  Buffer(Bytes)
+}
+
+pub(all) enum AndroidDeviceLaunchBrowserOptionColorScheme {
+  Null
+  ColorScheme(ColorScheme)
+}
+
+pub(all) enum AndroidDeviceLaunchBrowserOptionContrast {
+  Null
+  Contrast(Contrast)
+}
+
+pub(all) enum AndroidDeviceLaunchBrowserOptionForcedColors {
+  Null
+  ForcedColors(ForcedColors)
+}
+
+#external
+pub type AndroidDeviceLaunchBrowserOptionGeolocation
+pub fn AndroidDeviceLaunchBrowserOptionGeolocation::new(latitude~ : Double, longitude~ : Double, accuracy? : Double) -> Self
+
+pub(all) enum AndroidDeviceLaunchBrowserOptionHttpCredentials {
+  Record(AndroidDeviceLaunchBrowserOptionHttpCredentialsRecord)
+  ListOfObject(FixedArray[AndroidDeviceLaunchBrowserOptionHttpCredentialsListOfObjectItem])
+}
+
+#external
+pub type AndroidDeviceLaunchBrowserOptionHttpCredentialsListOfObjectItem
+pub fn AndroidDeviceLaunchBrowserOptionHttpCredentialsListOfObjectItem::new(username~ : String, password~ : String, origin? : String, send? : HttpCredentialsSend) -> Self
+
+#external
+pub type AndroidDeviceLaunchBrowserOptionHttpCredentialsRecord
+pub fn AndroidDeviceLaunchBrowserOptionHttpCredentialsRecord::new(username~ : String, password~ : String, origin? : String, send? : HttpCredentialsSend) -> Self
+
+#external
+pub type AndroidDeviceLaunchBrowserOptionProxy
+pub fn AndroidDeviceLaunchBrowserOptionProxy::new(server~ : String, bypass? : String, username? : String, password? : String) -> Self
+
+#external
+pub type AndroidDeviceLaunchBrowserOptionRecordHar
+pub fn AndroidDeviceLaunchBrowserOptionRecordHar::new(omit_content? : Bool, content? : HarContentPolicy, path~ : String, mode? : HarMode, url_filter? : AndroidDeviceLaunchBrowserOptionRecordHarUrlFilter) -> Self
+
+pub(all) enum AndroidDeviceLaunchBrowserOptionRecordHarUrlFilter {
+  String(String)
+  RegExp(Regex)
+}
+
+#external
+pub type AndroidDeviceLaunchBrowserOptionRecordVideo
+pub fn AndroidDeviceLaunchBrowserOptionRecordVideo::new(dir? : String, size? : AndroidDeviceLaunchBrowserOptionRecordVideoSize, fps? : Int32, show_actions? : AndroidDeviceLaunchBrowserOptionRecordVideoShowActions) -> Self
+
+#external
+pub type AndroidDeviceLaunchBrowserOptionRecordVideoShowActions
+pub fn AndroidDeviceLaunchBrowserOptionRecordVideoShowActions::new(duration? : Double, position? : AnnotatePosition, font_size? : Int32, cursor? : ScreencastCursor, style? : AndroidDeviceLaunchBrowserOptionRecordVideoShowActionsStyle) -> Self
+
+#external
+pub type AndroidDeviceLaunchBrowserOptionRecordVideoShowActionsStyle
+pub fn AndroidDeviceLaunchBrowserOptionRecordVideoShowActionsStyle::new(point? : String, highlight? : String, title? : String) -> Self
+
+#external
+pub type AndroidDeviceLaunchBrowserOptionRecordVideoSize
+pub fn AndroidDeviceLaunchBrowserOptionRecordVideoSize::new(width~ : Int32, height~ : Int32) -> Self
+
+pub(all) enum AndroidDeviceLaunchBrowserOptionReducedMotion {
+  Null
+  ReducedMotion(ReducedMotion)
+}
+
+#external
+pub type AndroidDeviceLaunchBrowserOptionScreen
+pub fn AndroidDeviceLaunchBrowserOptionScreen::new(width~ : Int32, height~ : Int32) -> Self
+
+pub(all) enum AndroidDeviceLaunchBrowserOptionViewport {
+  Null
+  Record(AndroidDeviceLaunchBrowserOptionViewportRecord)
+}
+
+#external
+pub type AndroidDeviceLaunchBrowserOptionViewportRecord
+pub fn AndroidDeviceLaunchBrowserOptionViewportRecord::new(width~ : Int32, height~ : Int32) -> Self
+
+pub(all) enum AndroidDevicePushArgFile {
+  String(String)
+  Buffer(Bytes)
+}
+
+pub(all) enum AndroidDeviceState {
+  Gone
+}
+
+pub(all) enum AndroidDeviceWaitForEventArgOptionsOrPredicate {
+  Function(JsFunction)
+  Record(AndroidDeviceWaitForEventArgOptionsOrPredicateRecord)
+}
+
+#external
+pub type AndroidDeviceWaitForEventArgOptionsOrPredicateRecord
+pub fn AndroidDeviceWaitForEventArgOptionsOrPredicateRecord::new(predicate? : JsFunction, timeout? : Double) -> Self
+
+#external
+pub type AndroidDeviceWebViewArgSelector
+pub fn AndroidDeviceWebViewArgSelector::new(pkg? : String, socket_name? : String) -> Self
+
+#external
+pub type AndroidElementInfo
+pub fn AndroidElementInfo::bounds(Self) -> AndroidElementInfoBounds
+pub fn AndroidElementInfo::checkable(Self) -> Bool
+pub fn AndroidElementInfo::checked(Self) -> Bool
+pub fn AndroidElementInfo::clazz(Self) -> String
+pub fn AndroidElementInfo::clickable(Self) -> Bool
+pub fn AndroidElementInfo::desc(Self) -> String
+pub fn AndroidElementInfo::enabled(Self) -> Bool
+pub fn AndroidElementInfo::focusable(Self) -> Bool
+pub fn AndroidElementInfo::focused(Self) -> Bool
+pub fn AndroidElementInfo::long_clickable(Self) -> Bool
+pub fn AndroidElementInfo::pkg(Self) -> String
+pub fn AndroidElementInfo::res(Self) -> String
+pub fn AndroidElementInfo::scrollable(Self) -> Bool
+pub fn AndroidElementInfo::selected(Self) -> Bool
+pub fn AndroidElementInfo::text(Self) -> String
+
+#external
+pub type AndroidElementInfoBounds
+pub fn AndroidElementInfoBounds::height(Self) -> Int32
+pub fn AndroidElementInfoBounds::width(Self) -> Int32
+pub fn AndroidElementInfoBounds::x(Self) -> Int32
+pub fn AndroidElementInfoBounds::y(Self) -> Int32
+
+pub(all) enum AndroidFlingDirection {
+  Down
+  Up
+  Left
+  Right
+}
+
+#external
+pub type AndroidInput
+pub async fn AndroidInput::drag(Self, AndroidInputDragArgFrom, AndroidInputDragArgTo, Int32) -> Unit
+pub async fn AndroidInput::press(Self, AndroidKey) -> Unit
+pub async fn AndroidInput::swipe(Self, AndroidInputSwipeArgFrom, FixedArray[AndroidInputSwipeArgSegmentsItem], Int32) -> Unit
+pub async fn AndroidInput::tap(Self, AndroidInputTapArgPoint) -> Unit
+pub async fn AndroidInput::type_(Self, String) -> Unit
+
+#external
+pub type AndroidInputDragArgFrom
+pub fn AndroidInputDragArgFrom::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type AndroidInputDragArgTo
+pub fn AndroidInputDragArgTo::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type AndroidInputSwipeArgFrom
+pub fn AndroidInputSwipeArgFrom::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type AndroidInputSwipeArgSegmentsItem
+pub fn AndroidInputSwipeArgSegmentsItem::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type AndroidInputTapArgPoint
+pub fn AndroidInputTapArgPoint::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum AndroidKey {
+  Unknown
+  SoftLeft
+  SoftRight
+  Home
+  Back
+  Call
+  EndCall
+  N0
+  N1
+  N2
+  N3
+  N4
+  N5
+  N6
+  N7
+  N8
+  N9
+  Star
+  StarSymbol
+  Pound
+  PoundSymbol
+  DialUp
+  DialDown
+  DialLeft
+  DialRight
+  DialCenter
+  VolumeUp
+  VolumeDown
+  Power
+  Camera
+  Clear
+  A
+  B
+  C
+  D
+  E
+  F
+  G
+  H
+  I
+  J
+  K
+  L
+  M
+  N
+  O
+  P
+  Q
+  R
+  S
+  T
+  U
+  V
+  W
+  X
+  Y
+  Z
+  Comma
+  CommaSymbol
+  Period
+  PeriodSymbol
+  AltLeft
+  AltRight
+  ShiftLeft
+  ShiftRight
+  Tab
+  TabSymbol
+  Space
+  SpaceSymbol
+  Sym
+  Explorer
+  Envelop
+  Enter
+  EnterSymbol
+  Del
+  Grave
+  Minus
+  MinusSymbol
+  Equals
+  EqualsSymbol
+  LeftBracket
+  LeftBracketSymbol
+  RightBracket
+  RightBracketSymbol
+  Backslash
+  BackslashSymbol
+  Semicolon
+  SemicolonSymbol
+  Apostrophe
+  ApostropheSymbol
+  Slash
+  SlashSymbol
+  At
+  AtSymbol
+  Num
+  HeadsetHook
+  Focus
+  Plus
+  PlusSymbol
+  Menu
+  Notification
+  Search
+  RecentApps
+  MediaPlayPause
+  MediaStop
+  MediaNext
+  MediaPrevious
+  MediaRewind
+  MediaFastForward
+  MediaPlay
+  MediaPause
+  MediaClose
+  MediaEject
+  MediaRecord
+  ChannelUp
+  ChannelDown
+  AppSwitch
+  Assist
+  MediaAudioTrack
+  MediaTopMenu
+  MediaSkipForward
+  MediaSkipBackward
+  MediaStepForward
+  MediaStepBackward
+  Cut
+  Copy
+  Paste
+}
+
+pub(all) enum AndroidScrollDirection {
+  Down
+  Up
+  Left
+  Right
+}
+
+#external
+pub type AndroidSelector
+pub fn AndroidSelector::new(checkable? : Bool, checked? : Bool, clazz? : AndroidSelectorClazz, clickable? : Bool, depth? : Int32, desc? : AndroidSelectorDesc, enabled? : Bool, focusable? : Bool, focused? : Bool, has_child? : AndroidSelectorHasChild, has_descendant? : AndroidSelectorHasDescendant, long_clickable? : Bool, pkg? : AndroidSelectorPkg, res? : AndroidSelectorRes, scrollable? : Bool, selected? : Bool, text? : AndroidSelectorText) -> Self
+
+pub(all) enum AndroidSelectorClazz {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum AndroidSelectorDesc {
+  String(String)
+  RegExp(Regex)
+}
+
+#external
+pub type AndroidSelectorHasChild
+pub fn AndroidSelectorHasChild::new(selector~ : AndroidSelector) -> Self
+
+#external
+pub type AndroidSelectorHasDescendant
+pub fn AndroidSelectorHasDescendant::new(selector~ : AndroidSelector, max_depth? : Int32) -> Self
+
+pub(all) enum AndroidSelectorPkg {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum AndroidSelectorRes {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum AndroidSelectorText {
+  String(String)
+  RegExp(Regex)
+}
+
+#external
+pub type AndroidSocket
+pub async fn AndroidSocket::close(Self) -> Unit
+pub fn AndroidSocket::next_close(Self, timeout? : Int32) -> PendingEvent[Unit]
+pub fn AndroidSocket::next_data(Self, timeout? : Int32) -> PendingEvent[Bytes]
+pub fn AndroidSocket::on_close(Self, (Unit) -> Unit) -> Subscription
+pub fn AndroidSocket::on_data(Self, (Bytes) -> Unit) -> Subscription
+pub async fn AndroidSocket::write(Self, Bytes) -> Unit
+
+pub(all) enum AndroidSwipeDirection {
+  Down
+  Up
+  Left
+  Right
+}
+
+#external
+pub type AndroidWebView
+pub fn AndroidWebView::next_close(Self, timeout? : Int32) -> PendingEvent[Unit]
+pub fn AndroidWebView::on_close(Self, (Unit) -> Unit) -> Subscription
+pub async fn AndroidWebView::page(Self) -> Page
+pub fn AndroidWebView::pid(Self) -> Int32
+pub fn AndroidWebView::pkg(Self) -> String
+
+pub(all) enum AnnotatePosition {
+  TopLeft
+  Top
+  TopRight
+  BottomLeft
+  Bottom
+  BottomRight
+}
+
 pub(all) enum AriaRole {
   Alert
   Alertdialog
@@ -96,37 +890,689 @@ pub(all) enum AriaRole {
   Treeitem
 }
 
+pub(all) enum AriaSnapshotMode {
+  Ai
+  Default
+}
+
 #external
 pub type Browser
-pub async fn Browser::close(Self) -> Unit
+pub async fn Browser::bind(Self, String, host? : String, metadata? : JsValue, port? : Int32, workspace_dir? : String) -> BrowserBindResult
+pub fn Browser::browser_type(Self) -> BrowserType
+pub async fn Browser::close(Self, reason? : String) -> Unit
+pub fn Browser::contexts(Self) -> FixedArray[BrowserContext]
 pub fn Browser::is_connected(Self) -> Bool
-pub async fn Browser::new_context(Self, accept_downloads? : Bool, base_url? : String, has_touch? : Bool, locale? : String) -> BrowserContext
-pub async fn Browser::new_page(Self, accept_downloads? : Bool, base_url? : String, has_touch? : Bool, locale? : String) -> Page
+pub async fn Browser::new_browser_cdp_session(Self) -> CDPSession
+pub async fn Browser::new_context(Self, accept_downloads? : Bool, base_url? : String, bypass_csp? : Bool, client_certificates? : FixedArray[BrowserNewContextOptionClientCertificatesItem], color_scheme? : BrowserNewContextOptionColorScheme, contrast? : BrowserNewContextOptionContrast, device_scale_factor? : Double, extra_http_headers? : Map[String, String], forced_colors? : BrowserNewContextOptionForcedColors, geolocation? : BrowserNewContextOptionGeolocation, has_touch? : Bool, http_credentials? : BrowserNewContextOptionHttpCredentials, ignore_https_errors? : Bool, is_mobile? : Bool, java_script_enabled? : Bool, locale? : String, locate_only_visible? : Bool, logger? : Logger, offline? : Bool, permissions? : FixedArray[String], proxy? : BrowserNewContextOptionProxy, record_har? : BrowserNewContextOptionRecordHar, record_video? : BrowserNewContextOptionRecordVideo, reduced_motion? : BrowserNewContextOptionReducedMotion, screen? : BrowserNewContextOptionScreen, service_workers? : ServiceWorkerPolicy, storage_state? : String, strict_selectors? : Bool, timezone_id? : String, user_agent? : String, viewport? : BrowserNewContextOptionViewport) -> BrowserContext
+pub async fn Browser::new_context_full(Self, accept_downloads? : Bool, base_url? : String, bypass_csp? : Bool, client_certificates? : FixedArray[BrowserNewContextOptionClientCertificatesItem], color_scheme? : BrowserNewContextOptionColorScheme, contrast? : BrowserNewContextOptionContrast, device_scale_factor? : Double, extra_http_headers? : Map[String, String], forced_colors? : BrowserNewContextOptionForcedColors, geolocation? : BrowserNewContextOptionGeolocation, has_touch? : Bool, http_credentials? : BrowserNewContextOptionHttpCredentials, ignore_https_errors? : Bool, is_mobile? : Bool, java_script_enabled? : Bool, locale? : String, locate_only_visible? : Bool, logger? : Logger, offline? : Bool, permissions? : FixedArray[String], proxy? : BrowserNewContextOptionProxy, record_har? : BrowserNewContextOptionRecordHar, record_video? : BrowserNewContextOptionRecordVideo, reduced_motion? : BrowserNewContextOptionReducedMotion, screen? : BrowserNewContextOptionScreen, service_workers? : ServiceWorkerPolicy, storage_state? : BrowserNewContextOptionStorageState, strict_selectors? : Bool, timezone_id? : String, user_agent? : String, viewport? : BrowserNewContextOptionViewport) -> BrowserContext
+pub async fn Browser::new_page(Self, accept_downloads? : Bool, base_url? : String, bypass_csp? : Bool, client_certificates? : FixedArray[BrowserNewPageOptionClientCertificatesItem], color_scheme? : BrowserNewPageOptionColorScheme, contrast? : BrowserNewPageOptionContrast, device_scale_factor? : Double, extra_http_headers? : Map[String, String], forced_colors? : BrowserNewPageOptionForcedColors, geolocation? : BrowserNewPageOptionGeolocation, has_touch? : Bool, http_credentials? : BrowserNewPageOptionHttpCredentials, ignore_https_errors? : Bool, is_mobile? : Bool, java_script_enabled? : Bool, locale? : String, locate_only_visible? : Bool, logger? : Logger, offline? : Bool, permissions? : FixedArray[String], proxy? : BrowserNewPageOptionProxy, record_har? : BrowserNewPageOptionRecordHar, record_video? : BrowserNewPageOptionRecordVideo, reduced_motion? : BrowserNewPageOptionReducedMotion, screen? : BrowserNewPageOptionScreen, service_workers? : ServiceWorkerPolicy, storage_state? : String, strict_selectors? : Bool, timezone_id? : String, user_agent? : String, viewport? : BrowserNewPageOptionViewport) -> Page
+pub async fn Browser::new_page_full(Self, accept_downloads? : Bool, base_url? : String, bypass_csp? : Bool, client_certificates? : FixedArray[BrowserNewPageOptionClientCertificatesItem], color_scheme? : BrowserNewPageOptionColorScheme, contrast? : BrowserNewPageOptionContrast, device_scale_factor? : Double, extra_http_headers? : Map[String, String], forced_colors? : BrowserNewPageOptionForcedColors, geolocation? : BrowserNewPageOptionGeolocation, has_touch? : Bool, http_credentials? : BrowserNewPageOptionHttpCredentials, ignore_https_errors? : Bool, is_mobile? : Bool, java_script_enabled? : Bool, locale? : String, locate_only_visible? : Bool, logger? : Logger, offline? : Bool, permissions? : FixedArray[String], proxy? : BrowserNewPageOptionProxy, record_har? : BrowserNewPageOptionRecordHar, record_video? : BrowserNewPageOptionRecordVideo, reduced_motion? : BrowserNewPageOptionReducedMotion, screen? : BrowserNewPageOptionScreen, service_workers? : ServiceWorkerPolicy, storage_state? : BrowserNewPageOptionStorageState, strict_selectors? : Bool, timezone_id? : String, user_agent? : String, viewport? : BrowserNewPageOptionViewport) -> Page
+pub fn Browser::next_context(Self, timeout? : Int32) -> PendingEvent[BrowserContext]
+pub fn Browser::next_disconnected(Self, timeout? : Int32) -> PendingEvent[Self]
+pub fn Browser::on_context(Self, (BrowserContext) -> Unit) -> Subscription
+pub fn Browser::on_disconnected(Self, (Self) -> Unit) -> Subscription
+pub async fn Browser::remove_all_listeners(Self, type_? : String, behavior? : RemoveAllListenersBehavior) -> Unit
+pub async fn Browser::start_tracing(Self, page? : Page, categories? : FixedArray[String], path? : String, screenshots? : Bool) -> Unit
+pub async fn Browser::stop_tracing(Self) -> Bytes
+pub async fn Browser::unbind(Self) -> Unit
+pub fn Browser::version(Self) -> String
 pub async fn[T] Browser::with_page(Self, async (Page) -> T, locale? : String) -> T
 
 #external
+pub type BrowserBindResult
+pub fn BrowserBindResult::endpoint(Self) -> String
+
+#external
 pub type BrowserContext
-pub async fn BrowserContext::clear_cookies(Self, path? : String) -> Unit
-pub async fn BrowserContext::close(Self) -> Unit
-pub async fn BrowserContext::new_page(Self) -> Page
-pub fn BrowserContext::set_default_timeout(Self, Double) -> Unit
+pub async fn BrowserContext::add_cookies(Self, FixedArray[BrowserContextAddCookiesArgCookiesItem]) -> Unit
+pub async fn BrowserContext::add_init_script(Self, String, arg? : JsValue, expose_functions? : Bool) -> Disposable
+pub async fn BrowserContext::add_init_script_full(Self, BrowserContextAddInitScriptArgScript, arg? : JsValue, expose_functions? : Bool) -> Disposable
+pub fn BrowserContext::background_pages(Self) -> FixedArray[Page]
+pub fn BrowserContext::browser(Self) -> Browser?
+pub async fn BrowserContext::clear_cookies(Self, domain? : String, name? : String, path? : String) -> Unit
+pub async fn BrowserContext::clear_cookies_full(Self, domain? : BrowserContextClearCookiesOptionDomain, name? : BrowserContextClearCookiesOptionName, path? : BrowserContextClearCookiesOptionPath) -> Unit
+pub async fn BrowserContext::clear_permissions(Self) -> Unit
+pub fn BrowserContext::clock(Self) -> Clock
+pub async fn BrowserContext::close(Self, reason? : String) -> Unit
+pub async fn BrowserContext::cookies(Self, urls? : String) -> FixedArray[BrowserContextCookiesResultItem]
+pub async fn BrowserContext::cookies_full(Self, urls? : BrowserContextCookiesArgUrls) -> FixedArray[BrowserContextCookiesResultItem]
+pub fn BrowserContext::credentials(Self) -> Credentials
+pub fn BrowserContext::debugger(Self) -> Debugger
+pub async fn BrowserContext::expose_binding(Self, String, JsFunction) -> Disposable
+pub async fn BrowserContext::expose_function(Self, String, JsFunction) -> Disposable
+pub async fn BrowserContext::grant_permissions(Self, FixedArray[String], origin? : String) -> Unit
+pub fn BrowserContext::is_closed(Self) -> Bool
+pub async fn BrowserContext::new_cdp_session(Self, BrowserContextNewCdpSessionArgPage) -> CDPSession
+pub async fn BrowserContext::new_page(Self, background? : Bool) -> Page
+pub fn BrowserContext::next_background_page(Self, timeout? : Int32) -> PendingEvent[Page]
+pub fn BrowserContext::next_close(Self, timeout? : Int32) -> PendingEvent[Self]
+pub fn BrowserContext::next_console(Self, timeout? : Int32) -> PendingEvent[ConsoleMessage]
+pub fn BrowserContext::next_dialog(Self, timeout? : Int32) -> PendingEvent[Dialog]
+pub fn BrowserContext::next_dialog_closed(Self, timeout? : Int32) -> PendingEvent[Dialog]
+pub fn BrowserContext::next_download(Self, timeout? : Int32) -> PendingEvent[Download]
+pub fn BrowserContext::next_frame_attached(Self, timeout? : Int32) -> PendingEvent[Frame]
+pub fn BrowserContext::next_frame_detached(Self, timeout? : Int32) -> PendingEvent[Frame]
+pub fn BrowserContext::next_frame_navigated(Self, timeout? : Int32) -> PendingEvent[Frame]
+pub fn BrowserContext::next_page(Self, timeout? : Int32) -> PendingEvent[Page]
+pub fn BrowserContext::next_page_close(Self, timeout? : Int32) -> PendingEvent[Page]
+pub fn BrowserContext::next_page_load(Self, timeout? : Int32) -> PendingEvent[Page]
+pub fn BrowserContext::next_request(Self, timeout? : Int32) -> PendingEvent[Request]
+pub fn BrowserContext::next_request_failed(Self, timeout? : Int32) -> PendingEvent[Request]
+pub fn BrowserContext::next_request_finished(Self, timeout? : Int32) -> PendingEvent[Request]
+pub fn BrowserContext::next_response(Self, timeout? : Int32) -> PendingEvent[Response]
+pub fn BrowserContext::next_service_worker(Self, timeout? : Int32) -> PendingEvent[Worker]
+pub fn BrowserContext::next_web_error(Self, timeout? : Int32) -> PendingEvent[WebError]
+pub fn BrowserContext::on_background_page(Self, (Page) -> Unit) -> Subscription
+pub fn BrowserContext::on_close(Self, (Self) -> Unit) -> Subscription
+pub fn BrowserContext::on_console(Self, (ConsoleMessage) -> Unit) -> Subscription
+pub fn BrowserContext::on_dialog(Self, (Dialog) -> Unit) -> Subscription
+pub fn BrowserContext::on_dialog_closed(Self, (Dialog) -> Unit) -> Subscription
+pub fn BrowserContext::on_download(Self, (Download) -> Unit) -> Subscription
+pub fn BrowserContext::on_frame_attached(Self, (Frame) -> Unit) -> Subscription
+pub fn BrowserContext::on_frame_detached(Self, (Frame) -> Unit) -> Subscription
+pub fn BrowserContext::on_frame_navigated(Self, (Frame) -> Unit) -> Subscription
+pub fn BrowserContext::on_page(Self, (Page) -> Unit) -> Subscription
+pub fn BrowserContext::on_page_close(Self, (Page) -> Unit) -> Subscription
+pub fn BrowserContext::on_page_load(Self, (Page) -> Unit) -> Subscription
+pub fn BrowserContext::on_request(Self, (Request) -> Unit) -> Subscription
+pub fn BrowserContext::on_request_failed(Self, (Request) -> Unit) -> Subscription
+pub fn BrowserContext::on_request_finished(Self, (Request) -> Unit) -> Subscription
+pub fn BrowserContext::on_response(Self, (Response) -> Unit) -> Subscription
+pub fn BrowserContext::on_service_worker(Self, (Worker) -> Unit) -> Subscription
+pub fn BrowserContext::on_web_error(Self, (WebError) -> Unit) -> Subscription
+pub fn BrowserContext::pages(Self) -> FixedArray[Page]
+pub async fn BrowserContext::remove_all_listeners(Self, type_? : String, behavior? : RemoveAllListenersBehavior) -> Unit
+pub fn BrowserContext::request(Self) -> APIRequestContext
+pub async fn BrowserContext::route(Self, String, async (Route, Request) -> Unit, times? : Int32) -> Disposable
+pub async fn BrowserContext::route_from_har(Self, String, not_found? : HarNotFound, update? : Bool, update_content? : RouteFromHarUpdateContentPolicy, update_mode? : HarMode, url? : String) -> Unit
+pub async fn BrowserContext::route_from_har_full(Self, String, not_found? : HarNotFound, update? : Bool, update_content? : RouteFromHarUpdateContentPolicy, update_mode? : HarMode, url? : BrowserContextRouteFromHarOptionUrl) -> Unit
+pub async fn BrowserContext::route_full(Self, BrowserContextRouteArgUrl, async (Route, Request) -> Unit, times? : Int32) -> Disposable
+pub async fn BrowserContext::route_web_socket(Self, String, async (WebSocketRoute) -> Unit) -> Unit
+pub async fn BrowserContext::route_web_socket_full(Self, BrowserContextRouteWebSocketArgUrl, async (WebSocketRoute) -> Unit) -> Unit
+pub fn BrowserContext::service_workers(Self) -> FixedArray[Worker]
+pub fn BrowserContext::set_default_navigation_timeout(Self, Int32) -> Unit
+pub fn BrowserContext::set_default_timeout(Self, Int32) -> Unit
+pub async fn BrowserContext::set_extra_http_headers(Self, Map[String, String]) -> Unit
+pub async fn BrowserContext::set_geolocation(Self, BrowserContextSetGeolocationArgGeolocation) -> Unit
+pub async fn BrowserContext::set_http_credentials(Self, BrowserContextSetHttpCredentialsArgHttpCredentials) -> Unit
+pub async fn BrowserContext::set_offline(Self, Bool) -> Unit
+pub async fn BrowserContext::set_storage_state(Self, String) -> Unit
+pub async fn BrowserContext::set_storage_state_full(Self, BrowserContextSetStorageStateArgStorageState) -> Unit
 pub async fn BrowserContext::storage_state(Self) -> @json.Json
+pub async fn BrowserContext::storage_state_full(Self, credentials? : Bool, indexed_db? : Bool, opfs? : Bool, path? : String) -> BrowserContextStorageStateResult
 pub fn BrowserContext::tracing(Self) -> Tracing
+pub async fn BrowserContext::unroute(Self, String, handler? : async (Route, Request) -> Unit) -> Unit
+pub async fn BrowserContext::unroute_all(Self, behavior? : UnrouteBehavior) -> Unit
+pub async fn BrowserContext::unroute_full(Self, BrowserContextUnrouteArgUrl, handler? : async (Route, Request) -> Unit) -> Unit
+pub async fn BrowserContext::wait_for_event(Self, String, options_or_predicate? : BrowserContextWaitForEventArgOptionsOrPredicate) -> JsValue
+
+#external
+pub type BrowserContextAddCookiesArgCookiesItem
+pub fn BrowserContextAddCookiesArgCookiesItem::new(name~ : String, value~ : String, url? : String, domain? : String, path? : String, expires? : Double, http_only? : Bool, secure? : Bool, same_site? : SameSiteAttribute, partition_key? : String) -> Self
+
+pub(all) enum BrowserContextAddInitScriptArgScript {
+  Function(JsFunction)
+  String(String)
+  Record(BrowserContextAddInitScriptArgScriptRecord)
+}
+
+#external
+pub type BrowserContextAddInitScriptArgScriptRecord
+pub fn BrowserContextAddInitScriptArgScriptRecord::new(path? : String, content? : String) -> Self
+
+pub(all) enum BrowserContextClearCookiesOptionDomain {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum BrowserContextClearCookiesOptionName {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum BrowserContextClearCookiesOptionPath {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum BrowserContextCookiesArgUrls {
+  String(String)
+  ListOfString(FixedArray[String])
+}
+
+#external
+pub type BrowserContextCookiesResultItem
+pub fn BrowserContextCookiesResultItem::domain(Self) -> String
+pub fn BrowserContextCookiesResultItem::expires(Self) -> Double
+pub fn BrowserContextCookiesResultItem::http_only(Self) -> Bool
+pub fn BrowserContextCookiesResultItem::name(Self) -> String
+pub fn BrowserContextCookiesResultItem::partition_key(Self) -> String?
+pub fn BrowserContextCookiesResultItem::path(Self) -> String
+pub fn BrowserContextCookiesResultItem::same_site(Self) -> String
+pub fn BrowserContextCookiesResultItem::secure(Self) -> Bool
+pub fn BrowserContextCookiesResultItem::value(Self) -> String
+
+pub(all) enum BrowserContextNewCdpSessionArgPage {
+  Page(Page)
+  Frame(Frame)
+}
+
+pub(all) enum BrowserContextRouteArgUrl {
+  String(String)
+  RegExp(Regex)
+  URLPattern(URLPattern)
+  Function((String) -> Bool)
+}
+
+pub(all) enum BrowserContextRouteFromHarOptionUrl {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum BrowserContextRouteWebSocketArgUrl {
+  String(String)
+  RegExp(Regex)
+  Function((String) -> Bool)
+}
+
+pub(all) enum BrowserContextSetGeolocationArgGeolocation {
+  Null
+  Record(BrowserContextSetGeolocationArgGeolocationRecord)
+}
+
+#external
+pub type BrowserContextSetGeolocationArgGeolocationRecord
+pub fn BrowserContextSetGeolocationArgGeolocationRecord::new(latitude~ : Double, longitude~ : Double, accuracy? : Double) -> Self
+
+pub(all) enum BrowserContextSetHttpCredentialsArgHttpCredentials {
+  Null
+  Record(BrowserContextSetHttpCredentialsArgHttpCredentialsRecord)
+  ListOfObject(FixedArray[BrowserContextSetHttpCredentialsArgHttpCredentialsListOfObjectItem])
+}
+
+#external
+pub type BrowserContextSetHttpCredentialsArgHttpCredentialsListOfObjectItem
+pub fn BrowserContextSetHttpCredentialsArgHttpCredentialsListOfObjectItem::new(username~ : String, password~ : String, origin? : String) -> Self
+
+#external
+pub type BrowserContextSetHttpCredentialsArgHttpCredentialsRecord
+pub fn BrowserContextSetHttpCredentialsArgHttpCredentialsRecord::new(username~ : String, password~ : String, origin? : String) -> Self
+
+pub(all) enum BrowserContextSetStorageStateArgStorageState {
+  Path(String)
+  Record(BrowserContextSetStorageStateArgStorageStateRecord)
+}
+
+#external
+pub type BrowserContextSetStorageStateArgStorageStateRecord
+pub fn BrowserContextSetStorageStateArgStorageStateRecord::new(cookies~ : FixedArray[BrowserContextSetStorageStateArgStorageStateRecordCookiesItem], origins~ : FixedArray[BrowserContextSetStorageStateArgStorageStateRecordOriginsItem]) -> Self
+
+#external
+pub type BrowserContextSetStorageStateArgStorageStateRecordCookiesItem
+pub fn BrowserContextSetStorageStateArgStorageStateRecordCookiesItem::new(name~ : String, value~ : String, domain~ : String, path~ : String, expires~ : Double, http_only~ : Bool, secure~ : Bool, same_site~ : SameSiteAttribute) -> Self
+
+#external
+pub type BrowserContextSetStorageStateArgStorageStateRecordOriginsItem
+pub fn BrowserContextSetStorageStateArgStorageStateRecordOriginsItem::new(origin~ : String, local_storage~ : FixedArray[BrowserContextSetStorageStateArgStorageStateRecordOriginsItemLocalStorageItem]) -> Self
+
+#external
+pub type BrowserContextSetStorageStateArgStorageStateRecordOriginsItemLocalStorageItem
+pub fn BrowserContextSetStorageStateArgStorageStateRecordOriginsItemLocalStorageItem::new(name~ : String, value~ : String) -> Self
+
+#external
+pub type BrowserContextStorageStateResult
+pub fn BrowserContextStorageStateResult::cookies(Self) -> FixedArray[BrowserContextStorageStateResultCookiesItem]
+pub fn BrowserContextStorageStateResult::origins(Self) -> FixedArray[BrowserContextStorageStateResultOriginsItem]
+
+#external
+pub type BrowserContextStorageStateResultCookiesItem
+pub fn BrowserContextStorageStateResultCookiesItem::domain(Self) -> String
+pub fn BrowserContextStorageStateResultCookiesItem::expires(Self) -> Double
+pub fn BrowserContextStorageStateResultCookiesItem::http_only(Self) -> Bool
+pub fn BrowserContextStorageStateResultCookiesItem::name(Self) -> String
+pub fn BrowserContextStorageStateResultCookiesItem::path(Self) -> String
+pub fn BrowserContextStorageStateResultCookiesItem::same_site(Self) -> String
+pub fn BrowserContextStorageStateResultCookiesItem::secure(Self) -> Bool
+pub fn BrowserContextStorageStateResultCookiesItem::value(Self) -> String
+
+#external
+pub type BrowserContextStorageStateResultOriginsItem
+pub fn BrowserContextStorageStateResultOriginsItem::local_storage(Self) -> FixedArray[BrowserContextStorageStateResultOriginsItemLocalStorageItem]
+pub fn BrowserContextStorageStateResultOriginsItem::origin(Self) -> String
+
+#external
+pub type BrowserContextStorageStateResultOriginsItemLocalStorageItem
+pub fn BrowserContextStorageStateResultOriginsItemLocalStorageItem::name(Self) -> String
+pub fn BrowserContextStorageStateResultOriginsItemLocalStorageItem::value(Self) -> String
+
+pub(all) enum BrowserContextUnrouteArgUrl {
+  String(String)
+  RegExp(Regex)
+  URLPattern(URLPattern)
+  Function((String) -> Bool)
+}
+
+pub(all) enum BrowserContextWaitForEventArgOptionsOrPredicate {
+  Function(JsFunction)
+  Record(BrowserContextWaitForEventArgOptionsOrPredicateRecord)
+}
+
+#external
+pub type BrowserContextWaitForEventArgOptionsOrPredicateRecord
+pub fn BrowserContextWaitForEventArgOptionsOrPredicateRecord::new(predicate? : JsFunction, timeout? : Double) -> Self
+
+#external
+pub type BrowserNewContextOptionClientCertificatesItem
+pub fn BrowserNewContextOptionClientCertificatesItem::new(origin~ : String, cert_path? : String, cert? : Bytes, key_path? : String, key? : Bytes, pfx_path? : String, pfx? : Bytes, passphrase? : String) -> Self
+
+pub(all) enum BrowserNewContextOptionColorScheme {
+  Null
+  ColorScheme(ColorScheme)
+}
+
+pub(all) enum BrowserNewContextOptionContrast {
+  Null
+  Contrast(Contrast)
+}
+
+pub(all) enum BrowserNewContextOptionForcedColors {
+  Null
+  ForcedColors(ForcedColors)
+}
+
+#external
+pub type BrowserNewContextOptionGeolocation
+pub fn BrowserNewContextOptionGeolocation::new(latitude~ : Double, longitude~ : Double, accuracy? : Double) -> Self
+
+pub(all) enum BrowserNewContextOptionHttpCredentials {
+  Record(BrowserNewContextOptionHttpCredentialsRecord)
+  ListOfObject(FixedArray[BrowserNewContextOptionHttpCredentialsListOfObjectItem])
+}
+
+#external
+pub type BrowserNewContextOptionHttpCredentialsListOfObjectItem
+pub fn BrowserNewContextOptionHttpCredentialsListOfObjectItem::new(username~ : String, password~ : String, origin? : String, send? : HttpCredentialsSend) -> Self
+
+#external
+pub type BrowserNewContextOptionHttpCredentialsRecord
+pub fn BrowserNewContextOptionHttpCredentialsRecord::new(username~ : String, password~ : String, origin? : String, send? : HttpCredentialsSend) -> Self
+
+#external
+pub type BrowserNewContextOptionProxy
+pub fn BrowserNewContextOptionProxy::new(server~ : String, bypass? : String, username? : String, password? : String) -> Self
+
+#external
+pub type BrowserNewContextOptionRecordHar
+pub fn BrowserNewContextOptionRecordHar::new(omit_content? : Bool, content? : HarContentPolicy, path~ : String, mode? : HarMode, url_filter? : BrowserNewContextOptionRecordHarUrlFilter) -> Self
+
+pub(all) enum BrowserNewContextOptionRecordHarUrlFilter {
+  String(String)
+  RegExp(Regex)
+}
+
+#external
+pub type BrowserNewContextOptionRecordVideo
+pub fn BrowserNewContextOptionRecordVideo::new(dir? : String, size? : BrowserNewContextOptionRecordVideoSize, fps? : Int32, show_actions? : BrowserNewContextOptionRecordVideoShowActions) -> Self
+
+#external
+pub type BrowserNewContextOptionRecordVideoShowActions
+pub fn BrowserNewContextOptionRecordVideoShowActions::new(duration? : Double, position? : AnnotatePosition, font_size? : Int32, cursor? : ScreencastCursor, style? : BrowserNewContextOptionRecordVideoShowActionsStyle) -> Self
+
+#external
+pub type BrowserNewContextOptionRecordVideoShowActionsStyle
+pub fn BrowserNewContextOptionRecordVideoShowActionsStyle::new(point? : String, highlight? : String, title? : String) -> Self
+
+#external
+pub type BrowserNewContextOptionRecordVideoSize
+pub fn BrowserNewContextOptionRecordVideoSize::new(width~ : Int32, height~ : Int32) -> Self
+
+pub(all) enum BrowserNewContextOptionReducedMotion {
+  Null
+  ReducedMotion(ReducedMotion)
+}
+
+#external
+pub type BrowserNewContextOptionScreen
+pub fn BrowserNewContextOptionScreen::new(width~ : Int32, height~ : Int32) -> Self
+
+pub(all) enum BrowserNewContextOptionStorageState {
+  Path(String)
+  Record(BrowserNewContextOptionStorageStateRecord)
+}
+
+#external
+pub type BrowserNewContextOptionStorageStateRecord
+pub fn BrowserNewContextOptionStorageStateRecord::new(cookies~ : FixedArray[BrowserNewContextOptionStorageStateRecordCookiesItem], origins~ : FixedArray[BrowserNewContextOptionStorageStateRecordOriginsItem]) -> Self
+
+#external
+pub type BrowserNewContextOptionStorageStateRecordCookiesItem
+pub fn BrowserNewContextOptionStorageStateRecordCookiesItem::new(name~ : String, value~ : String, domain~ : String, path~ : String, expires~ : Double, http_only~ : Bool, secure~ : Bool, same_site~ : SameSiteAttribute) -> Self
+
+#external
+pub type BrowserNewContextOptionStorageStateRecordOriginsItem
+pub fn BrowserNewContextOptionStorageStateRecordOriginsItem::new(origin~ : String, local_storage~ : FixedArray[BrowserNewContextOptionStorageStateRecordOriginsItemLocalStorageItem]) -> Self
+
+#external
+pub type BrowserNewContextOptionStorageStateRecordOriginsItemLocalStorageItem
+pub fn BrowserNewContextOptionStorageStateRecordOriginsItemLocalStorageItem::new(name~ : String, value~ : String) -> Self
+
+pub(all) enum BrowserNewContextOptionViewport {
+  Null
+  Record(BrowserNewContextOptionViewportRecord)
+}
+
+#external
+pub type BrowserNewContextOptionViewportRecord
+pub fn BrowserNewContextOptionViewportRecord::new(width~ : Int32, height~ : Int32) -> Self
+
+#external
+pub type BrowserNewPageOptionClientCertificatesItem
+pub fn BrowserNewPageOptionClientCertificatesItem::new(origin~ : String, cert_path? : String, cert? : Bytes, key_path? : String, key? : Bytes, pfx_path? : String, pfx? : Bytes, passphrase? : String) -> Self
+
+pub(all) enum BrowserNewPageOptionColorScheme {
+  Null
+  ColorScheme(ColorScheme)
+}
+
+pub(all) enum BrowserNewPageOptionContrast {
+  Null
+  Contrast(Contrast)
+}
+
+pub(all) enum BrowserNewPageOptionForcedColors {
+  Null
+  ForcedColors(ForcedColors)
+}
+
+#external
+pub type BrowserNewPageOptionGeolocation
+pub fn BrowserNewPageOptionGeolocation::new(latitude~ : Double, longitude~ : Double, accuracy? : Double) -> Self
+
+pub(all) enum BrowserNewPageOptionHttpCredentials {
+  Record(BrowserNewPageOptionHttpCredentialsRecord)
+  ListOfObject(FixedArray[BrowserNewPageOptionHttpCredentialsListOfObjectItem])
+}
+
+#external
+pub type BrowserNewPageOptionHttpCredentialsListOfObjectItem
+pub fn BrowserNewPageOptionHttpCredentialsListOfObjectItem::new(username~ : String, password~ : String, origin? : String, send? : HttpCredentialsSend) -> Self
+
+#external
+pub type BrowserNewPageOptionHttpCredentialsRecord
+pub fn BrowserNewPageOptionHttpCredentialsRecord::new(username~ : String, password~ : String, origin? : String, send? : HttpCredentialsSend) -> Self
+
+#external
+pub type BrowserNewPageOptionProxy
+pub fn BrowserNewPageOptionProxy::new(server~ : String, bypass? : String, username? : String, password? : String) -> Self
+
+#external
+pub type BrowserNewPageOptionRecordHar
+pub fn BrowserNewPageOptionRecordHar::new(omit_content? : Bool, content? : HarContentPolicy, path~ : String, mode? : HarMode, url_filter? : BrowserNewPageOptionRecordHarUrlFilter) -> Self
+
+pub(all) enum BrowserNewPageOptionRecordHarUrlFilter {
+  String(String)
+  RegExp(Regex)
+}
+
+#external
+pub type BrowserNewPageOptionRecordVideo
+pub fn BrowserNewPageOptionRecordVideo::new(dir? : String, size? : BrowserNewPageOptionRecordVideoSize, fps? : Int32, show_actions? : BrowserNewPageOptionRecordVideoShowActions) -> Self
+
+#external
+pub type BrowserNewPageOptionRecordVideoShowActions
+pub fn BrowserNewPageOptionRecordVideoShowActions::new(duration? : Double, position? : AnnotatePosition, font_size? : Int32, cursor? : ScreencastCursor, style? : BrowserNewPageOptionRecordVideoShowActionsStyle) -> Self
+
+#external
+pub type BrowserNewPageOptionRecordVideoShowActionsStyle
+pub fn BrowserNewPageOptionRecordVideoShowActionsStyle::new(point? : String, highlight? : String, title? : String) -> Self
+
+#external
+pub type BrowserNewPageOptionRecordVideoSize
+pub fn BrowserNewPageOptionRecordVideoSize::new(width~ : Int32, height~ : Int32) -> Self
+
+pub(all) enum BrowserNewPageOptionReducedMotion {
+  Null
+  ReducedMotion(ReducedMotion)
+}
+
+#external
+pub type BrowserNewPageOptionScreen
+pub fn BrowserNewPageOptionScreen::new(width~ : Int32, height~ : Int32) -> Self
+
+pub(all) enum BrowserNewPageOptionStorageState {
+  Path(String)
+  Record(BrowserNewPageOptionStorageStateRecord)
+}
+
+#external
+pub type BrowserNewPageOptionStorageStateRecord
+pub fn BrowserNewPageOptionStorageStateRecord::new(cookies~ : FixedArray[BrowserNewPageOptionStorageStateRecordCookiesItem], origins~ : FixedArray[BrowserNewPageOptionStorageStateRecordOriginsItem]) -> Self
+
+#external
+pub type BrowserNewPageOptionStorageStateRecordCookiesItem
+pub fn BrowserNewPageOptionStorageStateRecordCookiesItem::new(name~ : String, value~ : String, domain~ : String, path~ : String, expires~ : Double, http_only~ : Bool, secure~ : Bool, same_site~ : SameSiteAttribute) -> Self
+
+#external
+pub type BrowserNewPageOptionStorageStateRecordOriginsItem
+pub fn BrowserNewPageOptionStorageStateRecordOriginsItem::new(origin~ : String, local_storage~ : FixedArray[BrowserNewPageOptionStorageStateRecordOriginsItemLocalStorageItem]) -> Self
+
+#external
+pub type BrowserNewPageOptionStorageStateRecordOriginsItemLocalStorageItem
+pub fn BrowserNewPageOptionStorageStateRecordOriginsItemLocalStorageItem::new(name~ : String, value~ : String) -> Self
+
+pub(all) enum BrowserNewPageOptionViewport {
+  Null
+  Record(BrowserNewPageOptionViewportRecord)
+}
+
+#external
+pub type BrowserNewPageOptionViewportRecord
+pub fn BrowserNewPageOptionViewportRecord::new(width~ : Int32, height~ : Int32) -> Self
+
+#external
+pub type BrowserServer
+pub async fn BrowserServer::close(Self) -> Unit
+pub async fn BrowserServer::kill(Self) -> Unit
+pub fn BrowserServer::next_close(Self, timeout? : Int32) -> PendingEvent[Unit]
+pub fn BrowserServer::on_close(Self, (Unit) -> Unit) -> Subscription
+pub fn BrowserServer::process(Self) -> JsValue
+pub fn BrowserServer::ws_endpoint(Self) -> String
 
 #external
 pub type BrowserType
-pub async fn BrowserType::launch(Self, channel? : String, executable_path? : String, headless? : Bool, timeout? : Int32) -> Browser
+pub async fn BrowserType::connect(Self, String, expose_network? : String, headers? : Map[String, String], launch_options? : BrowserTypeConnectOptionLaunchOptions, slow_mo? : Double, timeout? : Int32) -> Browser
+pub async fn BrowserType::connect_over_cdp(Self, String, artifacts_dir? : String, option_endpoint_url? : String, headers? : Map[String, String], is_local? : Bool, no_defaults? : Bool, slow_mo? : Double, timeout? : Int32) -> Browser
+pub fn BrowserType::executable_path(Self) -> String
+pub async fn BrowserType::launch(Self, args? : FixedArray[String], artifacts_dir? : String, channel? : String, chromium_sandbox? : Bool, downloads_path? : String, env? : JsValue, executable_path? : String, firefox_user_prefs? : JsValue, handle_sighup? : Bool, handle_sigint? : Bool, handle_sigterm? : Bool, headless? : Bool, ignore_default_args? : Bool, logger? : Logger, proxy? : BrowserTypeLaunchOptionProxy, slow_mo? : Double, timeout? : Int32, traces_dir? : String) -> Browser
+pub async fn BrowserType::launch_full(Self, args? : FixedArray[String], artifacts_dir? : String, channel? : String, chromium_sandbox? : Bool, downloads_path? : String, env? : JsValue, executable_path? : String, firefox_user_prefs? : JsValue, handle_sighup? : Bool, handle_sigint? : Bool, handle_sigterm? : Bool, headless? : Bool, ignore_default_args? : BrowserTypeLaunchOptionIgnoreDefaultArgs, logger? : Logger, proxy? : BrowserTypeLaunchOptionProxy, slow_mo? : Double, timeout? : Int32, traces_dir? : String) -> Browser
+pub async fn BrowserType::launch_persistent_context(Self, String, accept_downloads? : Bool, args? : FixedArray[String], artifacts_dir? : String, base_url? : String, bypass_csp? : Bool, channel? : String, chromium_sandbox? : Bool, client_certificates? : FixedArray[BrowserTypeLaunchPersistentContextOptionClientCertificatesItem], color_scheme? : BrowserTypeLaunchPersistentContextOptionColorScheme, contrast? : BrowserTypeLaunchPersistentContextOptionContrast, device_scale_factor? : Double, downloads_path? : String, env? : JsValue, executable_path? : String, extra_http_headers? : Map[String, String], firefox_user_prefs? : JsValue, forced_colors? : BrowserTypeLaunchPersistentContextOptionForcedColors, geolocation? : BrowserTypeLaunchPersistentContextOptionGeolocation, handle_sighup? : Bool, handle_sigint? : Bool, handle_sigterm? : Bool, has_touch? : Bool, headless? : Bool, http_credentials? : BrowserTypeLaunchPersistentContextOptionHttpCredentials, ignore_default_args? : Bool, ignore_https_errors? : Bool, is_mobile? : Bool, java_script_enabled? : Bool, locale? : String, locate_only_visible? : Bool, logger? : Logger, offline? : Bool, permissions? : FixedArray[String], proxy? : BrowserTypeLaunchPersistentContextOptionProxy, record_har? : BrowserTypeLaunchPersistentContextOptionRecordHar, record_video? : BrowserTypeLaunchPersistentContextOptionRecordVideo, reduced_motion? : BrowserTypeLaunchPersistentContextOptionReducedMotion, screen? : BrowserTypeLaunchPersistentContextOptionScreen, service_workers? : ServiceWorkerPolicy, slow_mo? : Double, strict_selectors? : Bool, timeout? : Int32, timezone_id? : String, traces_dir? : String, user_agent? : String, viewport? : BrowserTypeLaunchPersistentContextOptionViewport) -> BrowserContext
+pub async fn BrowserType::launch_persistent_context_full(Self, String, accept_downloads? : Bool, args? : FixedArray[String], artifacts_dir? : String, base_url? : String, bypass_csp? : Bool, channel? : String, chromium_sandbox? : Bool, client_certificates? : FixedArray[BrowserTypeLaunchPersistentContextOptionClientCertificatesItem], color_scheme? : BrowserTypeLaunchPersistentContextOptionColorScheme, contrast? : BrowserTypeLaunchPersistentContextOptionContrast, device_scale_factor? : Double, downloads_path? : String, env? : JsValue, executable_path? : String, extra_http_headers? : Map[String, String], firefox_user_prefs? : JsValue, forced_colors? : BrowserTypeLaunchPersistentContextOptionForcedColors, geolocation? : BrowserTypeLaunchPersistentContextOptionGeolocation, handle_sighup? : Bool, handle_sigint? : Bool, handle_sigterm? : Bool, has_touch? : Bool, headless? : Bool, http_credentials? : BrowserTypeLaunchPersistentContextOptionHttpCredentials, ignore_default_args? : BrowserTypeLaunchPersistentContextOptionIgnoreDefaultArgs, ignore_https_errors? : Bool, is_mobile? : Bool, java_script_enabled? : Bool, locale? : String, locate_only_visible? : Bool, logger? : Logger, offline? : Bool, permissions? : FixedArray[String], proxy? : BrowserTypeLaunchPersistentContextOptionProxy, record_har? : BrowserTypeLaunchPersistentContextOptionRecordHar, record_video? : BrowserTypeLaunchPersistentContextOptionRecordVideo, reduced_motion? : BrowserTypeLaunchPersistentContextOptionReducedMotion, screen? : BrowserTypeLaunchPersistentContextOptionScreen, service_workers? : ServiceWorkerPolicy, slow_mo? : Double, strict_selectors? : Bool, timeout? : Int32, timezone_id? : String, traces_dir? : String, user_agent? : String, viewport? : BrowserTypeLaunchPersistentContextOptionViewport) -> BrowserContext
+pub async fn BrowserType::launch_server(Self, allowed_hosts? : FixedArray[String], args? : FixedArray[String], artifacts_dir? : String, channel? : String, chromium_sandbox? : Bool, downloads_path? : String, env? : JsValue, executable_path? : String, firefox_user_prefs? : JsValue, handle_sighup? : Bool, handle_sigint? : Bool, handle_sigterm? : Bool, headless? : Bool, host? : String, ignore_default_args? : Bool, logger? : Logger, port? : Int32, proxy? : BrowserTypeLaunchServerOptionProxy, timeout? : Int32, traces_dir? : String, ws_path? : String) -> BrowserServer
+pub async fn BrowserType::launch_server_full(Self, allowed_hosts? : FixedArray[String], args? : FixedArray[String], artifacts_dir? : String, channel? : String, chromium_sandbox? : Bool, downloads_path? : String, env? : JsValue, executable_path? : String, firefox_user_prefs? : JsValue, handle_sighup? : Bool, handle_sigint? : Bool, handle_sigterm? : Bool, headless? : Bool, host? : String, ignore_default_args? : BrowserTypeLaunchServerOptionIgnoreDefaultArgs, logger? : Logger, port? : Int32, proxy? : BrowserTypeLaunchServerOptionProxy, timeout? : Int32, traces_dir? : String, ws_path? : String) -> BrowserServer
 pub fn BrowserType::name(Self) -> String
+
+#external
+pub type BrowserTypeConnectOptionLaunchOptions
+pub fn BrowserTypeConnectOptionLaunchOptions::new(args? : FixedArray[String], artifacts_dir? : String, channel? : String, chromium_sandbox? : Bool, downloads_path? : String, executable_path? : String, firefox_user_prefs? : JsValue, headless? : Bool, ignore_default_args? : BrowserTypeConnectOptionLaunchOptionsIgnoreDefaultArgs, proxy? : BrowserTypeConnectOptionLaunchOptionsProxy, slow_mo? : Double, timeout? : Double) -> Self
+
+pub(all) enum BrowserTypeConnectOptionLaunchOptionsIgnoreDefaultArgs {
+  Boolean(Bool)
+  ListOfString(FixedArray[String])
+}
+
+#external
+pub type BrowserTypeConnectOptionLaunchOptionsProxy
+pub fn BrowserTypeConnectOptionLaunchOptionsProxy::new(server~ : String, bypass? : String, username? : String, password? : String) -> Self
+
+pub(all) enum BrowserTypeLaunchOptionIgnoreDefaultArgs {
+  Boolean(Bool)
+  ListOfString(FixedArray[String])
+}
+
+#external
+pub type BrowserTypeLaunchOptionProxy
+pub fn BrowserTypeLaunchOptionProxy::new(server~ : String, bypass? : String, username? : String, password? : String) -> Self
+
+#external
+pub type BrowserTypeLaunchPersistentContextOptionClientCertificatesItem
+pub fn BrowserTypeLaunchPersistentContextOptionClientCertificatesItem::new(origin~ : String, cert_path? : String, cert? : Bytes, key_path? : String, key? : Bytes, pfx_path? : String, pfx? : Bytes, passphrase? : String) -> Self
+
+pub(all) enum BrowserTypeLaunchPersistentContextOptionColorScheme {
+  Null
+  ColorScheme(ColorScheme)
+}
+
+pub(all) enum BrowserTypeLaunchPersistentContextOptionContrast {
+  Null
+  Contrast(Contrast)
+}
+
+pub(all) enum BrowserTypeLaunchPersistentContextOptionForcedColors {
+  Null
+  ForcedColors(ForcedColors)
+}
+
+#external
+pub type BrowserTypeLaunchPersistentContextOptionGeolocation
+pub fn BrowserTypeLaunchPersistentContextOptionGeolocation::new(latitude~ : Double, longitude~ : Double, accuracy? : Double) -> Self
+
+pub(all) enum BrowserTypeLaunchPersistentContextOptionHttpCredentials {
+  Record(BrowserTypeLaunchPersistentContextOptionHttpCredentialsRecord)
+  ListOfObject(FixedArray[BrowserTypeLaunchPersistentContextOptionHttpCredentialsListOfObjectItem])
+}
+
+#external
+pub type BrowserTypeLaunchPersistentContextOptionHttpCredentialsListOfObjectItem
+pub fn BrowserTypeLaunchPersistentContextOptionHttpCredentialsListOfObjectItem::new(username~ : String, password~ : String, origin? : String, send? : HttpCredentialsSend) -> Self
+
+#external
+pub type BrowserTypeLaunchPersistentContextOptionHttpCredentialsRecord
+pub fn BrowserTypeLaunchPersistentContextOptionHttpCredentialsRecord::new(username~ : String, password~ : String, origin? : String, send? : HttpCredentialsSend) -> Self
+
+pub(all) enum BrowserTypeLaunchPersistentContextOptionIgnoreDefaultArgs {
+  Boolean(Bool)
+  ListOfString(FixedArray[String])
+}
+
+#external
+pub type BrowserTypeLaunchPersistentContextOptionProxy
+pub fn BrowserTypeLaunchPersistentContextOptionProxy::new(server~ : String, bypass? : String, username? : String, password? : String) -> Self
+
+#external
+pub type BrowserTypeLaunchPersistentContextOptionRecordHar
+pub fn BrowserTypeLaunchPersistentContextOptionRecordHar::new(omit_content? : Bool, content? : HarContentPolicy, path~ : String, mode? : HarMode, url_filter? : BrowserTypeLaunchPersistentContextOptionRecordHarUrlFilter) -> Self
+
+pub(all) enum BrowserTypeLaunchPersistentContextOptionRecordHarUrlFilter {
+  String(String)
+  RegExp(Regex)
+}
+
+#external
+pub type BrowserTypeLaunchPersistentContextOptionRecordVideo
+pub fn BrowserTypeLaunchPersistentContextOptionRecordVideo::new(dir? : String, size? : BrowserTypeLaunchPersistentContextOptionRecordVideoSize, fps? : Int32, show_actions? : BrowserTypeLaunchPersistentContextOptionRecordVideoShowActions) -> Self
+
+#external
+pub type BrowserTypeLaunchPersistentContextOptionRecordVideoShowActions
+pub fn BrowserTypeLaunchPersistentContextOptionRecordVideoShowActions::new(duration? : Double, position? : AnnotatePosition, font_size? : Int32, cursor? : ScreencastCursor, style? : BrowserTypeLaunchPersistentContextOptionRecordVideoShowActionsStyle) -> Self
+
+#external
+pub type BrowserTypeLaunchPersistentContextOptionRecordVideoShowActionsStyle
+pub fn BrowserTypeLaunchPersistentContextOptionRecordVideoShowActionsStyle::new(point? : String, highlight? : String, title? : String) -> Self
+
+#external
+pub type BrowserTypeLaunchPersistentContextOptionRecordVideoSize
+pub fn BrowserTypeLaunchPersistentContextOptionRecordVideoSize::new(width~ : Int32, height~ : Int32) -> Self
+
+pub(all) enum BrowserTypeLaunchPersistentContextOptionReducedMotion {
+  Null
+  ReducedMotion(ReducedMotion)
+}
+
+#external
+pub type BrowserTypeLaunchPersistentContextOptionScreen
+pub fn BrowserTypeLaunchPersistentContextOptionScreen::new(width~ : Int32, height~ : Int32) -> Self
+
+pub(all) enum BrowserTypeLaunchPersistentContextOptionViewport {
+  Null
+  Record(BrowserTypeLaunchPersistentContextOptionViewportRecord)
+}
+
+#external
+pub type BrowserTypeLaunchPersistentContextOptionViewportRecord
+pub fn BrowserTypeLaunchPersistentContextOptionViewportRecord::new(width~ : Int32, height~ : Int32) -> Self
+
+pub(all) enum BrowserTypeLaunchServerOptionIgnoreDefaultArgs {
+  Boolean(Bool)
+  ListOfString(FixedArray[String])
+}
+
+#external
+pub type BrowserTypeLaunchServerOptionProxy
+pub fn BrowserTypeLaunchServerOptionProxy::new(server~ : String, bypass? : String, username? : String, password? : String) -> Self
+
+#external
+pub type CDPSession
+pub async fn CDPSession::detach(Self) -> Unit
+pub fn CDPSession::next_close(Self, timeout? : Int32) -> PendingEvent[Self]
+pub fn CDPSession::next_event(Self, timeout? : Int32) -> PendingEvent[CDPSessionEventEvent]
+pub fn CDPSession::on_close(Self, (Self) -> Unit) -> Subscription
+pub fn CDPSession::on_event(Self, (CDPSessionEventEvent) -> Unit) -> Subscription
+pub async fn CDPSession::send(Self, String, params? : JsValue, timeout? : Int32) -> JsValue
+
+#external
+pub type CDPSessionEventEvent
+pub fn CDPSessionEventEvent::http_method(Self) -> String
+pub fn CDPSessionEventEvent::params(Self) -> JsValue?
 
 #external
 pub type Clock
 pub async fn Clock::fast_forward(Self, Int64) -> Unit
-pub async fn Clock::install(Self) -> Unit
+pub async fn Clock::fast_forward_full(Self, ClockFastForwardArgTicks) -> Unit
+pub async fn Clock::install(Self, time? : Int64) -> Unit
+pub async fn Clock::install_full(Self, time? : ClockInstallOptionTime) -> Unit
 pub async fn Clock::pause_at(Self, Int64) -> Unit
+pub async fn Clock::pause_at_full(Self, ClockPauseAtArgTime) -> Unit
 pub async fn Clock::resume_clock(Self) -> Unit
 pub async fn Clock::run_for(Self, Int64) -> Unit
+pub async fn Clock::run_for_full(Self, ClockRunForArgTicks) -> Unit
 pub async fn Clock::set_fixed_time(Self, Int64) -> Unit
+pub async fn Clock::set_fixed_time_full(Self, ClockSetFixedTimeArgTime) -> Unit
 pub async fn Clock::set_system_time(Self, Int64) -> Unit
+pub async fn Clock::set_system_time_full(Self, ClockSetSystemTimeArgTime) -> Unit
+
+pub(all) enum ClockFastForwardArgTicks {
+  Long(Int64)
+  String(String)
+}
+
+pub(all) enum ClockInstallOptionTime {
+  Long(Int64)
+  String(String)
+  Date(JsValue)
+}
+
+pub(all) enum ClockPauseAtArgTime {
+  Long(Int64)
+  String(String)
+  Date(JsValue)
+}
+
+pub(all) enum ClockRunForArgTicks {
+  Long(Int64)
+  String(String)
+}
+
+pub(all) enum ClockSetFixedTimeArgTime {
+  Long(Int64)
+  String(String)
+  Date(JsValue)
+}
+
+pub(all) enum ClockSetSystemTimeArgTime {
+  Long(Int64)
+  String(String)
+  Date(JsValue)
+}
 
 pub(all) enum ColorScheme {
   Light
@@ -136,14 +1582,127 @@ pub(all) enum ColorScheme {
 
 #external
 pub type ConsoleMessage
+pub fn ConsoleMessage::args(Self) -> FixedArray[JSHandle]
+pub fn ConsoleMessage::location(Self) -> ConsoleMessageLocationResult
+pub fn ConsoleMessage::page(Self) -> Page?
 pub fn ConsoleMessage::text(Self) -> String
+pub fn ConsoleMessage::timestamp(Self) -> Double
+pub fn ConsoleMessage::type_(Self) -> String
+pub fn ConsoleMessage::worker(Self) -> Worker?
+
+#external
+pub type ConsoleMessageLocationResult
+pub fn ConsoleMessageLocationResult::column(Self) -> Int32
+pub fn ConsoleMessageLocationResult::column_number(Self) -> Int32
+pub fn ConsoleMessageLocationResult::line(Self) -> Int32
+pub fn ConsoleMessageLocationResult::line_number(Self) -> Int32
+pub fn ConsoleMessageLocationResult::url(Self) -> String
+
+pub(all) enum ConsoleMessagesFilter {
+  All
+  SinceNavigation
+}
+
+pub(all) enum Contrast {
+  NoPreference
+  More
+}
+
+#external
+pub type Coverage
+pub async fn Coverage::start_css_coverage(Self, reset_on_navigation? : Bool) -> Unit
+pub async fn Coverage::start_js_coverage(Self, report_anonymous_scripts? : Bool, reset_on_navigation? : Bool) -> Unit
+pub async fn Coverage::stop_css_coverage(Self) -> FixedArray[CoverageStopCssCoverageResultItem]
+pub async fn Coverage::stop_js_coverage(Self) -> FixedArray[CoverageStopJsCoverageResultItem]
+
+#external
+pub type CoverageStopCssCoverageResultItem
+pub fn CoverageStopCssCoverageResultItem::ranges(Self) -> FixedArray[CoverageStopCssCoverageResultItemRangesItem]
+pub fn CoverageStopCssCoverageResultItem::text(Self) -> String?
+pub fn CoverageStopCssCoverageResultItem::url(Self) -> String
+
+#external
+pub type CoverageStopCssCoverageResultItemRangesItem
+pub fn CoverageStopCssCoverageResultItemRangesItem::end_(Self) -> Int32
+pub fn CoverageStopCssCoverageResultItemRangesItem::start(Self) -> Int32
+
+#external
+pub type CoverageStopJsCoverageResultItem
+pub fn CoverageStopJsCoverageResultItem::functions(Self) -> FixedArray[CoverageStopJsCoverageResultItemFunctionsItem]
+pub fn CoverageStopJsCoverageResultItem::script_id(Self) -> String
+pub fn CoverageStopJsCoverageResultItem::source(Self) -> String?
+pub fn CoverageStopJsCoverageResultItem::url(Self) -> String
+
+#external
+pub type CoverageStopJsCoverageResultItemFunctionsItem
+pub fn CoverageStopJsCoverageResultItemFunctionsItem::function_name(Self) -> String
+pub fn CoverageStopJsCoverageResultItemFunctionsItem::is_block_coverage(Self) -> Bool
+pub fn CoverageStopJsCoverageResultItemFunctionsItem::ranges(Self) -> FixedArray[CoverageStopJsCoverageResultItemFunctionsItemRangesItem]
+
+#external
+pub type CoverageStopJsCoverageResultItemFunctionsItemRangesItem
+pub fn CoverageStopJsCoverageResultItemFunctionsItemRangesItem::count(Self) -> Int32
+pub fn CoverageStopJsCoverageResultItemFunctionsItemRangesItem::end_offset(Self) -> Int32
+pub fn CoverageStopJsCoverageResultItemFunctionsItemRangesItem::start_offset(Self) -> Int32
+
+#external
+pub type Credentials
+pub async fn Credentials::create(Self, String, id? : String, private_key? : String, public_key? : String, sign_count? : Int32, user_handle? : String) -> CredentialsCreateResult
+pub async fn Credentials::delete(Self, String) -> Unit
+pub async fn Credentials::get(Self, id? : String, rp_id? : String) -> FixedArray[CredentialsGetResultItem]
+pub async fn Credentials::install(Self) -> Unit
+
+#external
+pub type CredentialsCreateResult
+pub fn CredentialsCreateResult::id(Self) -> String
+pub fn CredentialsCreateResult::private_key(Self) -> String
+pub fn CredentialsCreateResult::public_key(Self) -> String
+pub fn CredentialsCreateResult::rp_id(Self) -> String
+pub fn CredentialsCreateResult::sign_count(Self) -> Int32
+pub fn CredentialsCreateResult::user_handle(Self) -> String
+
+#external
+pub type CredentialsGetResultItem
+pub fn CredentialsGetResultItem::id(Self) -> String
+pub fn CredentialsGetResultItem::private_key(Self) -> String
+pub fn CredentialsGetResultItem::public_key(Self) -> String
+pub fn CredentialsGetResultItem::rp_id(Self) -> String
+pub fn CredentialsGetResultItem::sign_count(Self) -> Int32
+pub fn CredentialsGetResultItem::user_handle(Self) -> String
+
+#external
+pub type Debugger
+pub async fn Debugger::next(Self) -> Unit
+pub fn Debugger::next_paused_state_changed(Self, timeout? : Int32) -> PendingEvent[Unit]
+pub fn Debugger::on_paused_state_changed(Self, (Unit) -> Unit) -> Subscription
+pub fn Debugger::paused_details(Self) -> DebuggerPausedDetailsResult?
+pub async fn Debugger::request_pause(Self) -> Unit
+pub async fn Debugger::resume_clock(Self) -> Unit
+pub async fn Debugger::run_to(Self, DebuggerRunToArgLocation) -> Unit
+
+#external
+pub type DebuggerPausedDetailsResult
+pub fn DebuggerPausedDetailsResult::location(Self) -> DebuggerPausedDetailsResultLocation
+pub fn DebuggerPausedDetailsResult::title(Self) -> String
+
+#external
+pub type DebuggerPausedDetailsResultLocation
+pub fn DebuggerPausedDetailsResultLocation::column(Self) -> Int32?
+pub fn DebuggerPausedDetailsResultLocation::file(Self) -> String
+pub fn DebuggerPausedDetailsResultLocation::line(Self) -> Int32?
+
+#external
+pub type DebuggerRunToArgLocation
+pub fn DebuggerRunToArgLocation::new(file~ : String, line? : Int32, column? : Int32) -> Self
 
 #external
 pub type Dialog
-pub async fn Dialog::accept(Self) -> Unit
+pub async fn Dialog::accept(Self, prompt_text? : String) -> Unit
 pub fn Dialog::default_value(Self) -> String
 pub async fn Dialog::dismiss(Self) -> Unit
 pub fn Dialog::message(Self) -> String
+pub fn Dialog::page(Self) -> Page?
+pub fn Dialog::type_(Self) -> String
 
 #external
 pub type Disposable
@@ -152,8 +1711,252 @@ pub async fn Disposable::dispose(Self) -> Unit
 #external
 pub type Download
 pub async fn Download::cancel(Self) -> Unit
+pub async fn Download::create_read_stream(Self) -> JsValue
+pub async fn Download::delete(Self) -> Unit
+pub async fn Download::failure(Self) -> String?
+pub fn Download::page(Self) -> Page
+pub async fn Download::path(Self) -> String
 pub async fn Download::save_as(Self, String) -> Unit
 pub fn Download::suggested_filename(Self) -> String
+pub fn Download::url(Self) -> String
+
+#external
+pub type Electron
+pub async fn Electron::launch(Self, accept_downloads? : Bool, args? : FixedArray[String], artifacts_dir? : String, bypass_csp? : Bool, chromium_sandbox? : Bool, color_scheme? : ElectronLaunchOptionColorScheme, cwd? : String, env? : Map[String, String], executable_path? : String, extra_http_headers? : Map[String, String], geolocation? : ElectronLaunchOptionGeolocation, http_credentials? : ElectronLaunchOptionHttpCredentials, ignore_https_errors? : Bool, locale? : String, offline? : Bool, record_har? : ElectronLaunchOptionRecordHar, record_video? : ElectronLaunchOptionRecordVideo, timeout? : Int32, timezone_id? : String, traces_dir? : String) -> ElectronApplication
+
+#external
+pub type ElectronApplication
+pub async fn ElectronApplication::browser_window(Self, Page) -> JSHandle
+pub async fn ElectronApplication::close(Self) -> Unit
+pub fn ElectronApplication::context(Self) -> BrowserContext
+pub async fn ElectronApplication::evaluate(Self, ElectronApplicationEvaluateArgPageFunction, arg? : JsValue) -> JsValue
+pub async fn ElectronApplication::evaluate_handle(Self, ElectronApplicationEvaluateHandleArgPageFunction, arg? : JsValue) -> JSHandle
+pub async fn ElectronApplication::first_window(Self, timeout? : Int32) -> Page
+pub fn ElectronApplication::next_close(Self, timeout? : Int32) -> PendingEvent[Unit]
+pub fn ElectronApplication::next_console(Self, timeout? : Int32) -> PendingEvent[ConsoleMessage]
+pub fn ElectronApplication::next_window(Self, timeout? : Int32) -> PendingEvent[Page]
+pub fn ElectronApplication::on_close(Self, (Unit) -> Unit) -> Subscription
+pub fn ElectronApplication::on_console(Self, (ConsoleMessage) -> Unit) -> Subscription
+pub fn ElectronApplication::on_window(Self, (Page) -> Unit) -> Subscription
+pub fn ElectronApplication::process(Self) -> JsValue
+pub async fn ElectronApplication::wait_for_event(Self, String, options_or_predicate? : ElectronApplicationWaitForEventArgOptionsOrPredicate) -> JsValue
+pub fn ElectronApplication::windows(Self) -> FixedArray[Page]
+
+pub(all) enum ElectronApplicationEvaluateArgPageFunction {
+  Function(JsFunction)
+  Electron(Electron)
+}
+
+pub(all) enum ElectronApplicationEvaluateHandleArgPageFunction {
+  Function(JsFunction)
+  Electron(Electron)
+}
+
+pub(all) enum ElectronApplicationWaitForEventArgOptionsOrPredicate {
+  Function(JsFunction)
+  Record(ElectronApplicationWaitForEventArgOptionsOrPredicateRecord)
+}
+
+#external
+pub type ElectronApplicationWaitForEventArgOptionsOrPredicateRecord
+pub fn ElectronApplicationWaitForEventArgOptionsOrPredicateRecord::new(predicate? : JsFunction, timeout? : Double) -> Self
+
+pub(all) enum ElectronLaunchOptionColorScheme {
+  Null
+  ColorScheme(ColorScheme)
+}
+
+#external
+pub type ElectronLaunchOptionGeolocation
+pub fn ElectronLaunchOptionGeolocation::new(latitude~ : Double, longitude~ : Double, accuracy? : Double) -> Self
+
+pub(all) enum ElectronLaunchOptionHttpCredentials {
+  Record(ElectronLaunchOptionHttpCredentialsRecord)
+  ListOfObject(FixedArray[ElectronLaunchOptionHttpCredentialsListOfObjectItem])
+}
+
+#external
+pub type ElectronLaunchOptionHttpCredentialsListOfObjectItem
+pub fn ElectronLaunchOptionHttpCredentialsListOfObjectItem::new(username~ : String, password~ : String, origin? : String, send? : HttpCredentialsSend) -> Self
+
+#external
+pub type ElectronLaunchOptionHttpCredentialsRecord
+pub fn ElectronLaunchOptionHttpCredentialsRecord::new(username~ : String, password~ : String, origin? : String, send? : HttpCredentialsSend) -> Self
+
+#external
+pub type ElectronLaunchOptionRecordHar
+pub fn ElectronLaunchOptionRecordHar::new(omit_content? : Bool, content? : HarContentPolicy, path~ : String, mode? : HarMode, url_filter? : ElectronLaunchOptionRecordHarUrlFilter) -> Self
+
+pub(all) enum ElectronLaunchOptionRecordHarUrlFilter {
+  String(String)
+  RegExp(Regex)
+}
+
+#external
+pub type ElectronLaunchOptionRecordVideo
+pub fn ElectronLaunchOptionRecordVideo::new(dir? : String, size? : ElectronLaunchOptionRecordVideoSize, fps? : Int32, show_actions? : ElectronLaunchOptionRecordVideoShowActions) -> Self
+
+#external
+pub type ElectronLaunchOptionRecordVideoShowActions
+pub fn ElectronLaunchOptionRecordVideoShowActions::new(duration? : Double, position? : AnnotatePosition, font_size? : Int32, cursor? : ScreencastCursor, style? : ElectronLaunchOptionRecordVideoShowActionsStyle) -> Self
+
+#external
+pub type ElectronLaunchOptionRecordVideoShowActionsStyle
+pub fn ElectronLaunchOptionRecordVideoShowActionsStyle::new(point? : String, highlight? : String, title? : String) -> Self
+
+#external
+pub type ElectronLaunchOptionRecordVideoSize
+pub fn ElectronLaunchOptionRecordVideoSize::new(width~ : Int32, height~ : Int32) -> Self
+
+#external
+pub type ElementHandle
+pub fn ElementHandle::as_element(Self) -> Self?
+pub async fn ElementHandle::bounding_box(Self) -> ElementHandleBoundingBoxResult?
+pub async fn ElementHandle::check(Self, force? : Bool, no_wait_after? : Bool, position? : ElementHandleCheckOptionPosition, scroll? : ScrollMode, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn ElementHandle::click(Self, button? : MouseButton, click_count? : Int32, delay? : Int32, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : ElementHandleClickOptionPosition, scroll? : ScrollMode, steps? : Int32, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn ElementHandle::content_frame(Self) -> Frame?
+pub async fn ElementHandle::dblclick(Self, button? : MouseButton, delay? : Int32, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : ElementHandleDblclickOptionPosition, scroll? : ScrollMode, steps? : Int32, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn ElementHandle::dispatch_event(Self, String, event_init? : JsValue) -> Unit
+pub async fn ElementHandle::dispose(Self) -> Unit
+pub async fn ElementHandle::eval_on_selector(Self, String, String, arg? : JsValue) -> JsValue
+pub async fn ElementHandle::eval_on_selector_all(Self, String, String, arg? : JsValue) -> JsValue
+pub async fn ElementHandle::eval_on_selector_all_full(Self, String, ElementHandleEvalOnSelectorAllArgPageFunction, arg? : JsValue) -> JsValue
+pub async fn ElementHandle::eval_on_selector_full(Self, String, ElementHandleEvalOnSelectorArgPageFunction, arg? : JsValue) -> JsValue
+pub async fn ElementHandle::evaluate(Self, String, arg? : JsValue, expose_functions? : Bool) -> JsValue
+pub async fn ElementHandle::evaluate_full(Self, ElementHandleEvaluateArgPageFunction, arg? : JsValue, expose_functions? : Bool) -> JsValue
+pub async fn ElementHandle::evaluate_handle(Self, String, arg? : JsValue, expose_functions? : Bool) -> JSHandle
+pub async fn ElementHandle::evaluate_handle_full(Self, ElementHandleEvaluateHandleArgPageFunction, arg? : JsValue, expose_functions? : Bool) -> JSHandle
+pub async fn ElementHandle::fill(Self, String, force? : Bool, no_wait_after? : Bool, timeout? : Int32) -> Unit
+pub async fn ElementHandle::focus(Self) -> Unit
+pub async fn ElementHandle::get_attribute(Self, String) -> String?
+pub async fn ElementHandle::get_properties(Self) -> Map[String, JSHandle]
+pub async fn ElementHandle::get_property(Self, String) -> JSHandle
+pub async fn ElementHandle::hover(Self, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : ElementHandleHoverOptionPosition, scroll? : ScrollMode, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn ElementHandle::inner_html(Self) -> String
+pub async fn ElementHandle::inner_text(Self) -> String
+pub async fn ElementHandle::input_value(Self, timeout? : Int32) -> String
+pub async fn ElementHandle::is_checked(Self) -> Bool
+pub async fn ElementHandle::is_disabled(Self) -> Bool
+pub async fn ElementHandle::is_editable(Self) -> Bool
+pub async fn ElementHandle::is_enabled(Self) -> Bool
+pub async fn ElementHandle::is_hidden(Self) -> Bool
+pub async fn ElementHandle::is_visible(Self) -> Bool
+pub async fn ElementHandle::json_value(Self) -> JsValue
+pub async fn ElementHandle::owner_frame(Self) -> Frame?
+pub async fn ElementHandle::press(Self, String, delay? : Int32, no_wait_after? : Bool, timeout? : Int32) -> Unit
+pub async fn ElementHandle::query_selector(Self, String) -> Self?
+pub async fn ElementHandle::query_selector_all(Self, String) -> FixedArray[Self]
+pub async fn ElementHandle::screenshot(Self, animations? : ScreenshotAnimations, caret? : ScreenshotCaret, mask? : FixedArray[Locator], mask_color? : String, omit_background? : Bool, path? : String, quality? : Int32, scale? : ScreenshotScale, style? : String, timeout? : Int32, type_? : ScreenshotType) -> Bytes
+pub async fn ElementHandle::scroll_into_view_if_needed(Self, timeout? : Int32) -> Unit
+pub async fn ElementHandle::select_option(Self, String, force? : Bool, no_wait_after? : Bool, timeout? : Int32) -> FixedArray[String]
+pub async fn ElementHandle::select_option_full(Self, ElementHandleSelectOptionArgValues, force? : Bool, no_wait_after? : Bool, timeout? : Int32) -> FixedArray[String]
+pub async fn ElementHandle::select_text(Self, force? : Bool, timeout? : Int32) -> Unit
+pub async fn ElementHandle::set_checked(Self, Bool, force? : Bool, no_wait_after? : Bool, position? : ElementHandleSetCheckedOptionPosition, scroll? : ScrollMode, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn ElementHandle::set_input_files(Self, String, no_wait_after? : Bool, timeout? : Int32) -> Unit
+pub async fn ElementHandle::set_input_files_full(Self, ElementHandleSetInputFilesArgFiles, no_wait_after? : Bool, timeout? : Int32) -> Unit
+pub async fn ElementHandle::tap(Self, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : ElementHandleTapOptionPosition, scroll? : ScrollMode, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn ElementHandle::text_content(Self) -> String?
+pub async fn ElementHandle::type_(Self, String, delay? : Int32, no_wait_after? : Bool, timeout? : Int32) -> Unit
+pub async fn ElementHandle::uncheck(Self, force? : Bool, no_wait_after? : Bool, position? : ElementHandleUncheckOptionPosition, scroll? : ScrollMode, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn ElementHandle::wait_for_element_state(Self, ElementState, timeout? : Int32) -> Unit
+pub async fn ElementHandle::wait_for_selector(Self, String, state? : WaitForSelectorState, strict? : Bool, timeout? : Int32) -> Self?
+
+#external
+pub type ElementHandleBoundingBoxResult
+pub fn ElementHandleBoundingBoxResult::height(Self) -> Double
+pub fn ElementHandleBoundingBoxResult::width(Self) -> Double
+pub fn ElementHandleBoundingBoxResult::x(Self) -> Double
+pub fn ElementHandleBoundingBoxResult::y(Self) -> Double
+
+#external
+pub type ElementHandleCheckOptionPosition
+pub fn ElementHandleCheckOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type ElementHandleClickOptionPosition
+pub fn ElementHandleClickOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type ElementHandleDblclickOptionPosition
+pub fn ElementHandleDblclickOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum ElementHandleEvalOnSelectorAllArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum ElementHandleEvalOnSelectorArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum ElementHandleEvaluateArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum ElementHandleEvaluateHandleArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+#external
+pub type ElementHandleHoverOptionPosition
+pub fn ElementHandleHoverOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum ElementHandleSelectOptionArgValues {
+  Null
+  String(String)
+  ElementHandle(ElementHandle)
+  ListOfString(FixedArray[String])
+  Record(ElementHandleSelectOptionArgValuesRecord)
+  ListOfElementHandle(FixedArray[ElementHandle])
+  ListOfObject(FixedArray[ElementHandleSelectOptionArgValuesListOfObjectItem])
+}
+
+#external
+pub type ElementHandleSelectOptionArgValuesListOfObjectItem
+pub fn ElementHandleSelectOptionArgValuesListOfObjectItem::new(value? : String, label? : String, index? : Int32) -> Self
+
+#external
+pub type ElementHandleSelectOptionArgValuesRecord
+pub fn ElementHandleSelectOptionArgValuesRecord::new(value? : String, label? : String, index? : Int32) -> Self
+
+#external
+pub type ElementHandleSetCheckedOptionPosition
+pub fn ElementHandleSetCheckedOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum ElementHandleSetInputFilesArgFiles {
+  Path(String)
+  ListOfPath(FixedArray[String])
+  Record(ElementHandleSetInputFilesArgFilesRecord)
+  ListOfObject(FixedArray[ElementHandleSetInputFilesArgFilesListOfObjectItem])
+}
+
+#external
+pub type ElementHandleSetInputFilesArgFilesListOfObjectItem
+pub fn ElementHandleSetInputFilesArgFilesListOfObjectItem::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+#external
+pub type ElementHandleSetInputFilesArgFilesRecord
+pub fn ElementHandleSetInputFilesArgFilesRecord::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+#external
+pub type ElementHandleTapOptionPosition
+pub fn ElementHandleTapOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type ElementHandleUncheckOptionPosition
+pub fn ElementHandleUncheckOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum ElementState {
+  Visible
+  Hidden
+  Stable
+  Enabled
+  Disabled
+  Editable
+}
 
 pub(all) enum Engine {
   Chromium
@@ -163,70 +1966,961 @@ pub(all) enum Engine {
 pub async fn Engine::driver(Self) -> BrowserType
 
 #external
+pub type FileChooser
+pub fn FileChooser::element(Self) -> ElementHandle
+pub fn FileChooser::is_multiple(Self) -> Bool
+pub fn FileChooser::page(Self) -> Page
+pub async fn FileChooser::set_files(Self, String, no_wait_after? : Bool, timeout? : Int32) -> Unit
+pub async fn FileChooser::set_files_full(Self, FileChooserSetFilesArgFiles, no_wait_after? : Bool, timeout? : Int32) -> Unit
+
+pub(all) enum FileChooserSetFilesArgFiles {
+  Path(String)
+  ListOfPath(FixedArray[String])
+  Record(FileChooserSetFilesArgFilesRecord)
+  ListOfObject(FixedArray[FileChooserSetFilesArgFilesListOfObjectItem])
+}
+
+#external
+pub type FileChooserSetFilesArgFilesListOfObjectItem
+pub fn FileChooserSetFilesArgFilesListOfObjectItem::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+#external
+pub type FileChooserSetFilesArgFilesRecord
+pub fn FileChooserSetFilesArgFilesRecord::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+pub(all) enum ForcedColors {
+  Active
+  None
+}
+
+#external
 pub type Frame
-pub async fn Frame::content(Self) -> String
+pub async fn Frame::add_script_tag(Self, content? : String, path? : String, type_? : String, url? : String) -> ElementHandle
+pub async fn Frame::add_style_tag(Self, content? : String, path? : String, url? : String) -> ElementHandle
+pub async fn Frame::check(Self, String, force? : Bool, no_wait_after? : Bool, position? : FrameCheckOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
+pub fn Frame::child_frames(Self) -> FixedArray[Self]
+pub async fn Frame::click(Self, String, button? : MouseButton, click_count? : Int32, delay? : Int32, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : FrameClickOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Frame::content(Self, include_shadow? : Bool) -> String
+pub async fn Frame::dblclick(Self, String, button? : MouseButton, delay? : Int32, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : FrameDblclickOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Frame::dispatch_event(Self, String, String, event_init? : JsValue, strict? : Bool, timeout? : Int32) -> Unit
+pub async fn Frame::drag_and_drop(Self, String, String, force? : Bool, no_wait_after? : Bool, scroll? : ScrollMode, source_position? : FrameDragAndDropOptionSourcePosition, steps? : Int32, strict? : Bool, target_position? : FrameDragAndDropOptionTargetPosition, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Frame::eval_on_selector(Self, String, String, arg? : JsValue) -> JsValue
+pub async fn Frame::eval_on_selector_all(Self, String, String, arg? : JsValue) -> JsValue
+pub async fn Frame::eval_on_selector_all_full(Self, String, FrameEvalOnSelectorAllArgPageFunction, arg? : JsValue) -> JsValue
+pub async fn Frame::eval_on_selector_full(Self, String, FrameEvalOnSelectorArgPageFunction, arg? : JsValue) -> JsValue
+pub async fn Frame::evaluate(Self, String, arg? : JsValue, expose_functions? : Bool) -> JsValue
+pub async fn Frame::evaluate_full(Self, FrameEvaluateArgPageFunction, arg? : JsValue, expose_functions? : Bool) -> JsValue
+pub async fn Frame::evaluate_handle(Self, String, arg? : JsValue, expose_functions? : Bool) -> JSHandle
+pub async fn Frame::evaluate_handle_full(Self, FrameEvaluateHandleArgPageFunction, arg? : JsValue, expose_functions? : Bool) -> JSHandle
+pub async fn Frame::fill(Self, String, String, force? : Bool, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> Unit
+pub async fn Frame::focus(Self, String, strict? : Bool, timeout? : Int32) -> Unit
+pub async fn Frame::frame_element(Self) -> ElementHandle
 pub fn Frame::frame_locator(Self, String) -> FrameLocator
-pub fn Frame::get_by_role(Self, AriaRole, exact? : Bool, name? : String) -> Locator
+pub async fn Frame::get_attribute(Self, String, String, strict? : Bool, timeout? : Int32) -> String?
+pub fn Frame::get_by_alt_text(Self, String, exact? : Bool) -> Locator
+pub fn Frame::get_by_alt_text_full(Self, FrameGetByAltTextArgText, exact? : Bool) -> Locator
+pub fn Frame::get_by_label(Self, String, exact? : Bool) -> Locator
+pub fn Frame::get_by_label_full(Self, FrameGetByLabelArgText, exact? : Bool) -> Locator
+pub fn Frame::get_by_placeholder(Self, String, exact? : Bool) -> Locator
+pub fn Frame::get_by_placeholder_full(Self, FrameGetByPlaceholderArgText, exact? : Bool) -> Locator
+pub fn Frame::get_by_role(Self, AriaRole, checked? : Bool, description? : String, disabled? : Bool, exact? : Bool, expanded? : Bool, include_hidden? : Bool, level? : Int32, name? : String, pressed? : Bool, selected? : Bool) -> Locator
+pub fn Frame::get_by_role_full(Self, AriaRole, checked? : Bool, description? : FrameGetByRoleOptionDescription, disabled? : Bool, exact? : Bool, expanded? : Bool, include_hidden? : Bool, level? : Int32, name? : FrameGetByRoleOptionName, pressed? : Bool, selected? : Bool) -> Locator
+pub fn Frame::get_by_test_id(Self, String) -> Locator
+pub fn Frame::get_by_test_id_full(Self, FrameGetByTestIdArgTestId) -> Locator
 pub fn Frame::get_by_text(Self, String, exact? : Bool) -> Locator
-pub fn Frame::locator(Self, String) -> Locator
+pub fn Frame::get_by_text_full(Self, FrameGetByTextArgText, exact? : Bool) -> Locator
+pub fn Frame::get_by_title(Self, String, exact? : Bool) -> Locator
+pub fn Frame::get_by_title_full(Self, FrameGetByTitleArgText, exact? : Bool) -> Locator
+pub async fn Frame::goto(Self, String, referer? : String, timeout? : Int32, wait_until? : WaitUntilState) -> Response?
+pub async fn Frame::hover(Self, String, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : FrameHoverOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Frame::inner_html(Self, String, strict? : Bool, timeout? : Int32) -> String
+pub async fn Frame::inner_text(Self, String, strict? : Bool, timeout? : Int32) -> String
+pub async fn Frame::input_value(Self, String, strict? : Bool, timeout? : Int32) -> String
+pub async fn Frame::is_checked(Self, String, strict? : Bool, timeout? : Int32) -> Bool
+pub fn Frame::is_detached(Self) -> Bool
+pub async fn Frame::is_disabled(Self, String, strict? : Bool, timeout? : Int32) -> Bool
+pub async fn Frame::is_editable(Self, String, strict? : Bool, timeout? : Int32) -> Bool
+pub async fn Frame::is_enabled(Self, String, strict? : Bool, timeout? : Int32) -> Bool
+pub async fn Frame::is_hidden(Self, String, strict? : Bool, timeout? : Int32) -> Bool
+pub async fn Frame::is_visible(Self, String, strict? : Bool, timeout? : Int32) -> Bool
+pub fn Frame::locator(Self, String, has? : Locator, has_not? : Locator, has_not_text? : String, has_text? : String) -> Locator
+pub fn Frame::locator_full(Self, String, has? : Locator, has_not? : Locator, has_not_text? : FrameLocatorOptionHasNotText, has_text? : FrameLocatorOptionHasText) -> Locator
+pub fn Frame::name(Self) -> String
+pub fn Frame::page(Self) -> Page
+pub fn Frame::parent_frame(Self) -> Self?
+pub async fn Frame::press(Self, String, String, delay? : Int32, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> Unit
+pub async fn Frame::query_selector(Self, String, strict? : Bool) -> ElementHandle?
+pub async fn Frame::query_selector_all(Self, String) -> FixedArray[ElementHandle]
+pub async fn Frame::select_option(Self, String, String, force? : Bool, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> FixedArray[String]
+pub async fn Frame::select_option_full(Self, String, FrameSelectOptionArgValues, force? : Bool, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> FixedArray[String]
+pub async fn Frame::set_checked(Self, String, Bool, force? : Bool, no_wait_after? : Bool, position? : FrameSetCheckedOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Frame::set_content(Self, String, timeout? : Int32, wait_until? : WaitUntilState) -> Unit
+pub async fn Frame::set_input_files(Self, String, String, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> Unit
+pub async fn Frame::set_input_files_full(Self, String, FrameSetInputFilesArgFiles, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> Unit
+pub async fn Frame::tap(Self, String, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : FrameTapOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Frame::text_content(Self, String, strict? : Bool, timeout? : Int32) -> String?
 pub async fn Frame::title(Self) -> String
+pub async fn Frame::type_(Self, String, String, delay? : Int32, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> Unit
+pub async fn Frame::uncheck(Self, String, force? : Bool, no_wait_after? : Bool, position? : FrameUncheckOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
 pub fn Frame::url(Self) -> String
+pub async fn Frame::wait_for_function(Self, String, arg? : JsValue, polling? : FrameWaitForFunctionOptionPolling, timeout? : Int32) -> JSHandle
+pub async fn Frame::wait_for_function_full(Self, FrameWaitForFunctionArgPageFunction, arg? : JsValue, polling? : FrameWaitForFunctionOptionPolling, timeout? : Int32) -> JSHandle
+pub async fn Frame::wait_for_load_state(Self, state? : LoadState, timeout? : Int32) -> Unit
+pub async fn Frame::wait_for_navigation(Self, timeout? : Int32, url? : String, wait_until? : WaitUntilState) -> Response?
+pub async fn Frame::wait_for_navigation_full(Self, timeout? : Int32, url? : FrameWaitForNavigationOptionUrl, wait_until? : WaitUntilState) -> Response?
+pub async fn Frame::wait_for_selector(Self, String, state? : WaitForSelectorState, strict? : Bool, timeout? : Int32) -> ElementHandle?
+pub async fn Frame::wait_for_timeout(Self, Int32) -> Unit
+pub async fn Frame::wait_for_url(Self, String, timeout? : Int32, wait_until? : WaitUntilState) -> Unit
+pub async fn Frame::wait_for_url_full(Self, FrameWaitForUrlArgUrl, timeout? : Int32, wait_until? : WaitUntilState) -> Unit
+pub fn Frame::webmcp(Self) -> WebMCP
+
+#external
+pub type FrameCheckOptionPosition
+pub fn FrameCheckOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type FrameClickOptionPosition
+pub fn FrameClickOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type FrameDblclickOptionPosition
+pub fn FrameDblclickOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type FrameDragAndDropOptionSourcePosition
+pub fn FrameDragAndDropOptionSourcePosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type FrameDragAndDropOptionTargetPosition
+pub fn FrameDragAndDropOptionTargetPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum FrameEvalOnSelectorAllArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum FrameEvalOnSelectorArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum FrameEvaluateArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum FrameEvaluateHandleArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum FrameGetByAltTextArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameGetByLabelArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameGetByPlaceholderArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameGetByRoleOptionDescription {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameGetByRoleOptionName {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameGetByTestIdArgTestId {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameGetByTextArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameGetByTitleArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+#external
+pub type FrameHoverOptionPosition
+pub fn FrameHoverOptionPosition::new(x~ : Double, y~ : Double) -> Self
 
 #external
 pub type FrameLocator
+pub fn FrameLocator::first(Self) -> Self
 pub fn FrameLocator::frame_locator(Self, String) -> Self
+pub fn FrameLocator::get_by_alt_text(Self, String, exact? : Bool) -> Locator
+pub fn FrameLocator::get_by_alt_text_full(Self, FrameLocatorGetByAltTextArgText, exact? : Bool) -> Locator
 pub fn FrameLocator::get_by_label(Self, String, exact? : Bool) -> Locator
-pub fn FrameLocator::get_by_role(Self, AriaRole, exact? : Bool, name? : String) -> Locator
+pub fn FrameLocator::get_by_label_full(Self, FrameLocatorGetByLabelArgText, exact? : Bool) -> Locator
+pub fn FrameLocator::get_by_placeholder(Self, String, exact? : Bool) -> Locator
+pub fn FrameLocator::get_by_placeholder_full(Self, FrameLocatorGetByPlaceholderArgText, exact? : Bool) -> Locator
+pub fn FrameLocator::get_by_role(Self, AriaRole, checked? : Bool, description? : String, disabled? : Bool, exact? : Bool, expanded? : Bool, include_hidden? : Bool, level? : Int32, name? : String, pressed? : Bool, selected? : Bool) -> Locator
+pub fn FrameLocator::get_by_role_full(Self, AriaRole, checked? : Bool, description? : FrameLocatorGetByRoleOptionDescription, disabled? : Bool, exact? : Bool, expanded? : Bool, include_hidden? : Bool, level? : Int32, name? : FrameLocatorGetByRoleOptionName, pressed? : Bool, selected? : Bool) -> Locator
+pub fn FrameLocator::get_by_test_id(Self, String) -> Locator
+pub fn FrameLocator::get_by_test_id_full(Self, FrameLocatorGetByTestIdArgTestId) -> Locator
 pub fn FrameLocator::get_by_text(Self, String, exact? : Bool) -> Locator
-pub fn FrameLocator::locator(Self, String) -> Locator
+pub fn FrameLocator::get_by_text_full(Self, FrameLocatorGetByTextArgText, exact? : Bool) -> Locator
+pub fn FrameLocator::get_by_title(Self, String, exact? : Bool) -> Locator
+pub fn FrameLocator::get_by_title_full(Self, FrameLocatorGetByTitleArgText, exact? : Bool) -> Locator
+pub fn FrameLocator::last(Self) -> Self
+pub fn FrameLocator::locator(Self, String, has? : Locator, has_not? : Locator, has_not_text? : String, has_text? : String) -> Locator
+pub fn FrameLocator::locator_full(Self, FrameLocatorLocatorArgSelectorOrLocator, has? : Locator, has_not? : Locator, has_not_text? : FrameLocatorLocatorOptionHasNotText, has_text? : FrameLocatorLocatorOptionHasText) -> Locator
+pub fn FrameLocator::nth(Self, Int32) -> Self
+pub fn FrameLocator::owner(Self) -> Locator
+
+pub(all) enum FrameLocatorGetByAltTextArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameLocatorGetByLabelArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameLocatorGetByPlaceholderArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameLocatorGetByRoleOptionDescription {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameLocatorGetByRoleOptionName {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameLocatorGetByTestIdArgTestId {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameLocatorGetByTextArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameLocatorGetByTitleArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameLocatorLocatorArgSelectorOrLocator {
+  String(String)
+  Locator(Locator)
+}
+
+pub(all) enum FrameLocatorLocatorOptionHasNotText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameLocatorLocatorOptionHasText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameLocatorOptionHasNotText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameLocatorOptionHasText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum FrameSelectOptionArgValues {
+  Null
+  String(String)
+  ElementHandle(ElementHandle)
+  ListOfString(FixedArray[String])
+  Record(FrameSelectOptionArgValuesRecord)
+  ListOfElementHandle(FixedArray[ElementHandle])
+  ListOfObject(FixedArray[FrameSelectOptionArgValuesListOfObjectItem])
+}
+
+#external
+pub type FrameSelectOptionArgValuesListOfObjectItem
+pub fn FrameSelectOptionArgValuesListOfObjectItem::new(value? : String, label? : String, index? : Int32) -> Self
+
+#external
+pub type FrameSelectOptionArgValuesRecord
+pub fn FrameSelectOptionArgValuesRecord::new(value? : String, label? : String, index? : Int32) -> Self
+
+#external
+pub type FrameSetCheckedOptionPosition
+pub fn FrameSetCheckedOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum FrameSetInputFilesArgFiles {
+  Path(String)
+  ListOfPath(FixedArray[String])
+  Record(FrameSetInputFilesArgFilesRecord)
+  ListOfObject(FixedArray[FrameSetInputFilesArgFilesListOfObjectItem])
+}
+
+#external
+pub type FrameSetInputFilesArgFilesListOfObjectItem
+pub fn FrameSetInputFilesArgFilesListOfObjectItem::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+#external
+pub type FrameSetInputFilesArgFilesRecord
+pub fn FrameSetInputFilesArgFilesRecord::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+#external
+pub type FrameTapOptionPosition
+pub fn FrameTapOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type FrameUncheckOptionPosition
+pub fn FrameUncheckOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum FrameWaitForFunctionArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum FrameWaitForFunctionOptionPolling {
+  Float(Double)
+  Raf
+}
+
+pub(all) enum FrameWaitForNavigationOptionUrl {
+  String(String)
+  RegExp(Regex)
+  URLPattern(URLPattern)
+  Function((String) -> Bool)
+}
+
+pub(all) enum FrameWaitForUrlArgUrl {
+  String(String)
+  RegExp(Regex)
+  URLPattern(URLPattern)
+  Function((String) -> Bool)
+}
+
+#external
+pub type GenericAssertions
+pub fn GenericAssertions::not(Self) -> Self
+pub fn GenericAssertions::rejects(Self) -> Self
+pub fn GenericAssertions::resolves(Self) -> Self
+pub async fn GenericAssertions::to_be(Self, JsValue) -> Unit
+pub async fn GenericAssertions::to_be_close_to(Self, Double, num_digits? : Int32) -> Unit
+pub async fn GenericAssertions::to_be_defined(Self) -> Unit
+pub async fn GenericAssertions::to_be_falsy(Self) -> Unit
+pub async fn GenericAssertions::to_be_greater_than(Self, GenericAssertionsToBeGreaterThanArgExpected) -> Unit
+pub async fn GenericAssertions::to_be_greater_than_or_equal(Self, GenericAssertionsToBeGreaterThanOrEqualArgExpected) -> Unit
+pub async fn GenericAssertions::to_be_instance_of(Self, JsFunction) -> Unit
+pub async fn GenericAssertions::to_be_less_than(Self, GenericAssertionsToBeLessThanArgExpected) -> Unit
+pub async fn GenericAssertions::to_be_less_than_or_equal(Self, GenericAssertionsToBeLessThanOrEqualArgExpected) -> Unit
+pub async fn GenericAssertions::to_be_na_n(Self) -> Unit
+pub async fn GenericAssertions::to_be_null(Self) -> Unit
+pub async fn GenericAssertions::to_be_truthy(Self) -> Unit
+pub async fn GenericAssertions::to_be_undefined(Self) -> Unit
+pub async fn GenericAssertions::to_contain(Self, String) -> Unit
+pub async fn GenericAssertions::to_contain_2(Self, JsValue) -> Unit
+pub async fn GenericAssertions::to_contain_equal(Self, JsValue) -> Unit
+pub async fn GenericAssertions::to_equal(Self, JsValue) -> Unit
+pub async fn GenericAssertions::to_have_length(Self, Int32) -> Unit
+pub async fn GenericAssertions::to_have_property(Self, String, expected? : JsValue) -> Unit
+pub async fn GenericAssertions::to_match(Self, String) -> Unit
+pub async fn GenericAssertions::to_match_full(Self, GenericAssertionsToMatchArgExpected) -> Unit
+pub async fn GenericAssertions::to_match_object(Self, GenericAssertionsToMatchObjectArgExpected) -> Unit
+pub async fn GenericAssertions::to_strict_equal(Self, JsValue) -> Unit
+pub async fn GenericAssertions::to_throw(Self, expected? : JsValue) -> Unit
+pub async fn GenericAssertions::to_throw_error(Self, expected? : JsValue) -> Unit
+
+pub(all) enum GenericAssertionsStringMatchingArgExpected {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum GenericAssertionsToBeGreaterThanArgExpected {
+  Float(Double)
+  Bigint(JsValue)
+}
+
+pub(all) enum GenericAssertionsToBeGreaterThanOrEqualArgExpected {
+  Float(Double)
+  Bigint(JsValue)
+}
+
+pub(all) enum GenericAssertionsToBeLessThanArgExpected {
+  Float(Double)
+  Bigint(JsValue)
+}
+
+pub(all) enum GenericAssertionsToBeLessThanOrEqualArgExpected {
+  Float(Double)
+  Bigint(JsValue)
+}
+
+pub(all) enum GenericAssertionsToMatchArgExpected {
+  RegExp(Regex)
+  String(String)
+}
+
+pub(all) enum GenericAssertionsToMatchObjectArgExpected {
+  Record(JsValue)
+  ListOfValues(JsValue)
+}
+
+pub(all) enum HarContentPolicy {
+  Omit
+  Embed
+  Attach
+}
+
+pub(all) enum HarMode {
+  Full
+  Minimal
+}
+
+pub(all) enum HarNotFound {
+  Abort
+  Fallback
+}
+
+pub(all) enum HttpCredentialsSend {
+  Unauthorized
+  Always
+}
+
+#external
+pub type JSHandle
+pub fn JSHandle::as_element(Self) -> ElementHandle?
+pub async fn JSHandle::dispose(Self) -> Unit
+pub async fn JSHandle::evaluate(Self, String, arg? : JsValue, expose_functions? : Bool) -> JsValue
+pub async fn JSHandle::evaluate_full(Self, JSHandleEvaluateArgPageFunction, arg? : JsValue, expose_functions? : Bool) -> JsValue
+pub async fn JSHandle::evaluate_handle(Self, String, arg? : JsValue, expose_functions? : Bool) -> Self
+pub async fn JSHandle::evaluate_handle_full(Self, JSHandleEvaluateHandleArgPageFunction, arg? : JsValue, expose_functions? : Bool) -> Self
+pub async fn JSHandle::get_properties(Self) -> Map[String, Self]
+pub async fn JSHandle::get_property(Self, String) -> Self
+pub async fn JSHandle::json_value(Self) -> JsValue
+
+pub(all) enum JSHandleEvaluateArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum JSHandleEvaluateHandleArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+#external
+pub type JsFunction
+pub fn JsFunction::from_async(async (FixedArray[JsValue]) -> JsValue) -> Self
+pub fn JsFunction::from_callback((FixedArray[JsValue]) -> JsValue) -> Self
+
+#external
+pub type JsValue
+pub fn JsValue::date(Int64) -> Self
+pub fn JsValue::from_bigint(@bigint.BigInt) -> Self
+pub fn JsValue::from_bytes(Bytes) -> Self
+pub fn JsValue::from_json(@json.Json) -> Self
+pub fn JsValue::from_string(String) -> Self
+pub fn JsValue::get(Self, String) -> Self
+pub fn JsValue::is_nullish(Self) -> Bool
+pub fn JsValue::json(Self) -> @json.Json raise
+pub fn JsValue::text(Self) -> String
+pub fn JsValue::undefined() -> Self
 
 #external
 pub type Keyboard
 pub async fn Keyboard::down(Self, String) -> Unit
 pub async fn Keyboard::insert_text(Self, String) -> Unit
 pub async fn Keyboard::press(Self, String, delay? : Int32) -> Unit
+pub async fn Keyboard::type_(Self, String, delay? : Int32) -> Unit
 pub async fn Keyboard::up(Self, String) -> Unit
+
+pub(all) enum KeyboardModifier {
+  Alt
+  Control
+  ControlOrMeta
+  Meta
+  Shift
+}
+
+pub(all) enum LoadState {
+  Load
+  Domcontentloaded
+  Networkidle
+}
 
 #external
 pub type Locator
+pub async fn Locator::all(Self) -> FixedArray[Self]
+pub async fn Locator::all_inner_texts(Self) -> FixedArray[String]
+pub async fn Locator::all_text_contents(Self) -> FixedArray[String]
+pub fn Locator::and_(Self, Self) -> Self
+pub async fn Locator::aria_snapshot(Self, boxes? : Bool, depth? : Int32, mode? : AriaSnapshotMode, timeout? : Int32) -> String
+pub async fn Locator::aria_snapshot_json(Self, boxes? : Bool, depth? : Int32, mode? : AriaSnapshotMode, timeout? : Int32) -> JsValue
 pub async fn Locator::blur(Self, timeout? : Int32) -> Unit
-pub async fn Locator::check(Self, force? : Bool, timeout? : Int32) -> Unit
-pub async fn Locator::clear(Self, force? : Bool, timeout? : Int32) -> Unit
-pub async fn Locator::click(Self, button? : MouseButton, click_count? : Int32, delay? : Int32, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::bounding_box(Self, timeout? : Int32) -> LocatorBoundingBoxResult?
+pub async fn Locator::check(Self, force? : Bool, no_wait_after? : Bool, position? : LocatorCheckOptionPosition, scroll? : ScrollMode, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Locator::clear(Self, force? : Bool, no_wait_after? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::click(Self, button? : MouseButton, click_count? : Int32, delay? : Int32, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : LocatorClickOptionPosition, scroll? : ScrollMode, steps? : Int32, timeout? : Int32, trial? : Bool) -> Unit
+pub fn Locator::content_frame(Self) -> FrameLocator
 pub async fn Locator::count(Self) -> Int32
-pub async fn Locator::dblclick(Self, button? : MouseButton, delay? : Int32, force? : Bool, timeout? : Int32) -> Unit
-pub async fn Locator::fill(Self, String, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::dblclick(Self, button? : MouseButton, delay? : Int32, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : LocatorDblclickOptionPosition, scroll? : ScrollMode, steps? : Int32, timeout? : Int32, trial? : Bool) -> Unit
+pub fn Locator::describe(Self, String) -> Self
+pub fn Locator::description(Self) -> String?
+pub async fn Locator::dispatch_event(Self, String, event_init? : JsValue, timeout? : Int32) -> Unit
+pub async fn Locator::drag_to(Self, Self, force? : Bool, no_wait_after? : Bool, scroll? : ScrollMode, source_position? : LocatorDragToOptionSourcePosition, steps? : Int32, target_position? : LocatorDragToOptionTargetPosition, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Locator::drop(Self, LocatorDropArgPayload, position? : LocatorDropOptionPosition, timeout? : Int32) -> Unit
+pub async fn Locator::element_handle(Self, timeout? : Int32) -> ElementHandle
+pub async fn Locator::element_handles(Self) -> FixedArray[ElementHandle]
+pub async fn Locator::evaluate(Self, String, arg? : JsValue, expose_functions? : Bool, timeout? : Int32) -> JsValue
+pub async fn Locator::evaluate_all(Self, String, arg? : JsValue) -> JsValue
+pub async fn Locator::evaluate_all_full(Self, LocatorEvaluateAllArgPageFunction, arg? : JsValue) -> JsValue
+pub async fn Locator::evaluate_full(Self, LocatorEvaluateArgPageFunction, arg? : JsValue, expose_functions? : Bool, timeout? : Int32) -> JsValue
+pub async fn Locator::evaluate_handle(Self, String, arg? : JsValue, expose_functions? : Bool, timeout? : Int32) -> JSHandle
+pub async fn Locator::evaluate_handle_full(Self, LocatorEvaluateHandleArgPageFunction, arg? : JsValue, expose_functions? : Bool, timeout? : Int32) -> JSHandle
+pub async fn Locator::fill(Self, String, force? : Bool, no_wait_after? : Bool, timeout? : Int32) -> Unit
+pub fn Locator::filter(Self, has? : Self, has_not? : Self, has_not_text? : String, has_text? : String, visible? : Bool) -> Self
+pub fn Locator::filter_full(Self, has? : Self, has_not? : Self, has_not_text? : LocatorFilterOptionHasNotText, has_text? : LocatorFilterOptionHasText, visible? : Bool) -> Self
 pub fn Locator::first(Self) -> Self
 pub async fn Locator::focus(Self, timeout? : Int32) -> Unit
 pub fn Locator::frame_locator(Self, String) -> FrameLocator
 pub async fn Locator::get_attribute(Self, String) -> String?
+pub async fn Locator::get_attribute_full(Self, String, timeout? : Int32) -> String?
+pub fn Locator::get_by_alt_text(Self, String, exact? : Bool) -> Self
+pub fn Locator::get_by_alt_text_full(Self, LocatorGetByAltTextArgText, exact? : Bool) -> Self
 pub fn Locator::get_by_label(Self, String, exact? : Bool) -> Self
-pub fn Locator::get_by_role(Self, AriaRole, exact? : Bool, name? : String) -> Self
+pub fn Locator::get_by_label_full(Self, LocatorGetByLabelArgText, exact? : Bool) -> Self
+pub fn Locator::get_by_placeholder(Self, String, exact? : Bool) -> Self
+pub fn Locator::get_by_placeholder_full(Self, LocatorGetByPlaceholderArgText, exact? : Bool) -> Self
+pub fn Locator::get_by_role(Self, AriaRole, checked? : Bool, description? : String, disabled? : Bool, exact? : Bool, expanded? : Bool, include_hidden? : Bool, level? : Int32, name? : String, pressed? : Bool, selected? : Bool) -> Self
+pub fn Locator::get_by_role_full(Self, AriaRole, checked? : Bool, description? : LocatorGetByRoleOptionDescription, disabled? : Bool, exact? : Bool, expanded? : Bool, include_hidden? : Bool, level? : Int32, name? : LocatorGetByRoleOptionName, pressed? : Bool, selected? : Bool) -> Self
+pub fn Locator::get_by_test_id(Self, String) -> Self
+pub fn Locator::get_by_test_id_full(Self, LocatorGetByTestIdArgTestId) -> Self
 pub fn Locator::get_by_text(Self, String, exact? : Bool) -> Self
-pub async fn Locator::hover(Self, force? : Bool, timeout? : Int32) -> Unit
+pub fn Locator::get_by_text_full(Self, LocatorGetByTextArgText, exact? : Bool) -> Self
+pub fn Locator::get_by_title(Self, String, exact? : Bool) -> Self
+pub fn Locator::get_by_title_full(Self, LocatorGetByTitleArgText, exact? : Bool) -> Self
+pub async fn Locator::hide_highlight(Self) -> Unit
+pub async fn Locator::highlight(Self, style? : String) -> Disposable
+pub async fn Locator::highlight_full(Self, style? : LocatorHighlightOptionStyle) -> Disposable
+pub async fn Locator::hover(Self, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : LocatorHoverOptionPosition, scroll? : ScrollMode, timeout? : Int32, trial? : Bool) -> Unit
 pub async fn Locator::inner_html(Self, timeout? : Int32) -> String
 pub async fn Locator::inner_text(Self, timeout? : Int32) -> String
 pub async fn Locator::input_value(Self, timeout? : Int32) -> String
 pub async fn Locator::is_checked(Self, timeout? : Int32) -> Bool
 pub async fn Locator::is_disabled(Self, timeout? : Int32) -> Bool
+pub async fn Locator::is_editable(Self, timeout? : Int32) -> Bool
 pub async fn Locator::is_enabled(Self, timeout? : Int32) -> Bool
 pub async fn Locator::is_hidden(Self, timeout? : Int32) -> Bool
 pub async fn Locator::is_visible(Self, timeout? : Int32) -> Bool
 pub fn Locator::last(Self) -> Self
-pub fn Locator::locator(Self, String) -> Self
+pub fn Locator::locator(Self, String, has? : Self, has_not? : Self, has_not_text? : String, has_text? : String) -> Self
+pub fn Locator::locator_full(Self, LocatorLocatorArgSelectorOrLocator, has? : Self, has_not? : Self, has_not_text? : LocatorLocatorOptionHasNotText, has_text? : LocatorLocatorOptionHasText) -> Self
+pub async fn Locator::normalize(Self) -> Self
 pub fn Locator::nth(Self, Int32) -> Self
-pub async fn Locator::press(Self, String, delay? : Int32, timeout? : Int32) -> Unit
-pub async fn Locator::screenshot(Self, path? : String, timeout? : Int32) -> Bytes
-pub async fn Locator::select_option(Self, String, force? : Bool, timeout? : Int32) -> FixedArray[String]
-pub async fn Locator::set_input_files(Self, String, timeout? : Int32) -> Unit
+pub fn Locator::or_(Self, Self) -> Self
+pub fn Locator::page(Self) -> Page
+pub async fn Locator::press(Self, String, delay? : Int32, no_wait_after? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::press_sequentially(Self, String, delay? : Int32, no_wait_after? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::screenshot(Self, animations? : ScreenshotAnimations, caret? : ScreenshotCaret, mask? : FixedArray[Self], mask_color? : String, omit_background? : Bool, path? : String, quality? : Int32, scale? : ScreenshotScale, style? : String, timeout? : Int32, type_? : ScreenshotType) -> Bytes
+pub async fn Locator::scroll_into_view_if_needed(Self, timeout? : Int32) -> Unit
+pub async fn Locator::select_option(Self, String, force? : Bool, no_wait_after? : Bool, timeout? : Int32) -> FixedArray[String]
+pub async fn Locator::select_option_full(Self, LocatorSelectOptionArgValues, force? : Bool, no_wait_after? : Bool, timeout? : Int32) -> FixedArray[String]
+pub async fn Locator::select_text(Self, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::set_checked(Self, Bool, force? : Bool, no_wait_after? : Bool, position? : LocatorSetCheckedOptionPosition, scroll? : ScrollMode, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Locator::set_input_files(Self, String, no_wait_after? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::set_input_files_full(Self, LocatorSetInputFilesArgFiles, no_wait_after? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::tap(Self, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : LocatorTapOptionPosition, scroll? : ScrollMode, timeout? : Int32, trial? : Bool) -> Unit
 pub async fn Locator::text_content(Self) -> String?
-pub async fn Locator::uncheck(Self, force? : Bool, timeout? : Int32) -> Unit
-pub async fn Locator::wait_for(Self, timeout? : Int32) -> Unit
+pub async fn Locator::text_content_full(Self, timeout? : Int32) -> String?
+pub fn Locator::to_string(Self) -> String
+pub async fn Locator::type_(Self, String, delay? : Int32, no_wait_after? : Bool, timeout? : Int32) -> Unit
+pub async fn Locator::uncheck(Self, force? : Bool, no_wait_after? : Bool, position? : LocatorUncheckOptionPosition, scroll? : ScrollMode, timeout? : Int32, trial? : Bool) -> Unit
+pub fn Locator::visible(Self) -> Self
+pub async fn Locator::wait_for(Self, state? : WaitForSelectorState, timeout? : Int32) -> Unit
+pub async fn Locator::wait_for_function(Self, String, arg? : JsValue, timeout? : Int32) -> Unit
+pub async fn Locator::wait_for_function_full(Self, LocatorWaitForFunctionArgPageFunction, arg? : JsValue, timeout? : Int32) -> Unit
+pub fn Locator::within(Self, Self) -> Self
+
+#external
+pub type LocatorAssertions
+pub fn LocatorAssertions::not(Self) -> Self
+pub async fn LocatorAssertions::to_be_attached(Self, attached? : Bool, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_be_checked(Self, checked? : Bool, indeterminate? : Bool, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_be_disabled(Self, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_be_editable(Self, editable? : Bool, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_be_empty(Self, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_be_enabled(Self, enabled? : Bool, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_be_focused(Self, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_be_hidden(Self, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_be_in_viewport(Self, ratio? : Double, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_be_visible(Self, timeout? : Int32, visible? : Bool) -> Unit
+pub async fn LocatorAssertions::to_contain_class(Self, String, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_contain_class_full(Self, LocatorAssertionsToContainClassArgExpected, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_contain_text(Self, String, ignore_case? : Bool, timeout? : Int32, use_inner_text? : Bool) -> Unit
+pub async fn LocatorAssertions::to_contain_text_full(Self, LocatorAssertionsToContainTextArgExpected, ignore_case? : Bool, timeout? : Int32, use_inner_text? : Bool) -> Unit
+pub async fn LocatorAssertions::to_have_accessible_description(Self, String, ignore_case? : Bool, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_accessible_description_full(Self, LocatorAssertionsToHaveAccessibleDescriptionArgDescription, ignore_case? : Bool, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_accessible_error_message(Self, String, ignore_case? : Bool, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_accessible_error_message_full(Self, LocatorAssertionsToHaveAccessibleErrorMessageArgErrorMessage, ignore_case? : Bool, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_accessible_name(Self, String, ignore_case? : Bool, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_accessible_name_full(Self, LocatorAssertionsToHaveAccessibleNameArgName, ignore_case? : Bool, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_attribute(Self, String, String, ignore_case? : Bool, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_attribute_2(Self, String, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_attribute_full(Self, String, LocatorAssertionsToHaveAttributeArgValue, ignore_case? : Bool, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_class(Self, String, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_class_full(Self, LocatorAssertionsToHaveClassArgExpected, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_count(Self, Int32, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_css(Self, String, String, pseudo? : PseudoElement, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_css_full(Self, String, LocatorAssertionsToHaveCssArgValue, pseudo? : PseudoElement, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_id(Self, String, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_id_full(Self, LocatorAssertionsToHaveIdArgId, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_js_property(Self, String, JsValue, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_role(Self, AriaRole, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_screenshot(Self, String, animations? : ScreenshotAnimations, caret? : ScreenshotCaret, mask? : FixedArray[Locator], mask_color? : String, max_diff_pixel_ratio? : Double, max_diff_pixels? : Int32, omit_background? : Bool, scale? : ScreenshotScale, style_path? : String, threshold? : Double, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_screenshot_2(Self, animations? : ScreenshotAnimations, caret? : ScreenshotCaret, mask? : FixedArray[Locator], mask_color? : String, max_diff_pixel_ratio? : Double, max_diff_pixels? : Int32, omit_background? : Bool, scale? : ScreenshotScale, style_path? : String, threshold? : Double, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_screenshot_2_full(Self, animations? : ScreenshotAnimations, caret? : ScreenshotCaret, mask? : FixedArray[Locator], mask_color? : String, max_diff_pixel_ratio? : Double, max_diff_pixels? : Int32, omit_background? : Bool, scale? : ScreenshotScale, style_path? : LocatorAssertionsToHaveScreenshot2OptionStylePath, threshold? : Double, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_screenshot_full(Self, LocatorAssertionsToHaveScreenshotArgName, animations? : ScreenshotAnimations, caret? : ScreenshotCaret, mask? : FixedArray[Locator], mask_color? : String, max_diff_pixel_ratio? : Double, max_diff_pixels? : Int32, omit_background? : Bool, scale? : ScreenshotScale, style_path? : LocatorAssertionsToHaveScreenshotOptionStylePath, threshold? : Double, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_text(Self, String, ignore_case? : Bool, timeout? : Int32, use_inner_text? : Bool) -> Unit
+pub async fn LocatorAssertions::to_have_text_full(Self, LocatorAssertionsToHaveTextArgExpected, ignore_case? : Bool, timeout? : Int32, use_inner_text? : Bool) -> Unit
+pub async fn LocatorAssertions::to_have_value(Self, String, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_value_full(Self, LocatorAssertionsToHaveValueArgValue, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_have_values(Self, FixedArray[LocatorAssertionsToHaveValuesArgValuesItem], timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_match_aria_snapshot(Self, String, timeout? : Int32) -> Unit
+pub async fn LocatorAssertions::to_match_aria_snapshot_2(Self, name? : String, timeout? : Int32) -> Unit
+
+pub(all) enum LocatorAssertionsToContainClassArgExpected {
+  String(String)
+  ListOfString(FixedArray[String])
+}
+
+pub(all) enum LocatorAssertionsToContainTextArgExpected {
+  String(String)
+  RegExp(Regex)
+  ListOfEmpty(FixedArray[LocatorAssertionsToContainTextArgExpectedListOfEmptyItem])
+}
+
+pub(all) enum LocatorAssertionsToContainTextArgExpectedListOfEmptyItem {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorAssertionsToHaveAccessibleDescriptionArgDescription {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorAssertionsToHaveAccessibleErrorMessageArgErrorMessage {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorAssertionsToHaveAccessibleNameArgName {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorAssertionsToHaveAttributeArgValue {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorAssertionsToHaveClassArgExpected {
+  String(String)
+  RegExp(Regex)
+  ListOfEmpty(FixedArray[LocatorAssertionsToHaveClassArgExpectedListOfEmptyItem])
+}
+
+pub(all) enum LocatorAssertionsToHaveClassArgExpectedListOfEmptyItem {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorAssertionsToHaveCssArgValue {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorAssertionsToHaveIdArgId {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorAssertionsToHaveScreenshot2OptionStylePath {
+  String(String)
+  ListOfString(FixedArray[String])
+}
+
+pub(all) enum LocatorAssertionsToHaveScreenshotArgName {
+  String(String)
+  ListOfString(FixedArray[String])
+}
+
+pub(all) enum LocatorAssertionsToHaveScreenshotOptionStylePath {
+  String(String)
+  ListOfString(FixedArray[String])
+}
+
+pub(all) enum LocatorAssertionsToHaveTextArgExpected {
+  String(String)
+  RegExp(Regex)
+  ListOfEmpty(FixedArray[LocatorAssertionsToHaveTextArgExpectedListOfEmptyItem])
+}
+
+pub(all) enum LocatorAssertionsToHaveTextArgExpectedListOfEmptyItem {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorAssertionsToHaveValueArgValue {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorAssertionsToHaveValuesArgValuesItem {
+  String(String)
+  RegExp(Regex)
+}
+
+#external
+pub type LocatorBoundingBoxResult
+pub fn LocatorBoundingBoxResult::height(Self) -> Double
+pub fn LocatorBoundingBoxResult::width(Self) -> Double
+pub fn LocatorBoundingBoxResult::x(Self) -> Double
+pub fn LocatorBoundingBoxResult::y(Self) -> Double
+
+#external
+pub type LocatorCheckOptionPosition
+pub fn LocatorCheckOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type LocatorClickOptionPosition
+pub fn LocatorClickOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type LocatorDblclickOptionPosition
+pub fn LocatorDblclickOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type LocatorDragToOptionSourcePosition
+pub fn LocatorDragToOptionSourcePosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type LocatorDragToOptionTargetPosition
+pub fn LocatorDragToOptionTargetPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type LocatorDropArgPayload
+pub fn LocatorDropArgPayload::new(files? : LocatorDropArgPayloadFiles, data? : Map[String, String]) -> Self
+
+pub(all) enum LocatorDropArgPayloadFiles {
+  Path(String)
+  ListOfPath(FixedArray[String])
+  Record(LocatorDropArgPayloadFilesRecord)
+  ListOfObject(FixedArray[LocatorDropArgPayloadFilesListOfObjectItem])
+}
+
+#external
+pub type LocatorDropArgPayloadFilesListOfObjectItem
+pub fn LocatorDropArgPayloadFilesListOfObjectItem::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+#external
+pub type LocatorDropArgPayloadFilesRecord
+pub fn LocatorDropArgPayloadFilesRecord::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+#external
+pub type LocatorDropOptionPosition
+pub fn LocatorDropOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum LocatorEvaluateAllArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum LocatorEvaluateArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum LocatorEvaluateHandleArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum LocatorFilterOptionHasNotText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorFilterOptionHasText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorGetByAltTextArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorGetByLabelArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorGetByPlaceholderArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorGetByRoleOptionDescription {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorGetByRoleOptionName {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorGetByTestIdArgTestId {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorGetByTextArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorGetByTitleArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorHighlightOptionStyle {
+  String(String)
+  Record(JsValue)
+}
+
+#external
+pub type LocatorHoverOptionPosition
+pub fn LocatorHoverOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum LocatorLocatorArgSelectorOrLocator {
+  String(String)
+  Locator(Locator)
+}
+
+pub(all) enum LocatorLocatorOptionHasNotText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorLocatorOptionHasText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum LocatorSelectOptionArgValues {
+  Null
+  String(String)
+  ElementHandle(ElementHandle)
+  ListOfString(FixedArray[String])
+  Record(LocatorSelectOptionArgValuesRecord)
+  ListOfElementHandle(FixedArray[ElementHandle])
+  ListOfObject(FixedArray[LocatorSelectOptionArgValuesListOfObjectItem])
+}
+
+#external
+pub type LocatorSelectOptionArgValuesListOfObjectItem
+pub fn LocatorSelectOptionArgValuesListOfObjectItem::new(value? : String, label? : String, index? : Int32) -> Self
+
+#external
+pub type LocatorSelectOptionArgValuesRecord
+pub fn LocatorSelectOptionArgValuesRecord::new(value? : String, label? : String, index? : Int32) -> Self
+
+#external
+pub type LocatorSetCheckedOptionPosition
+pub fn LocatorSetCheckedOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum LocatorSetInputFilesArgFiles {
+  Path(String)
+  ListOfPath(FixedArray[String])
+  Record(LocatorSetInputFilesArgFilesRecord)
+  ListOfObject(FixedArray[LocatorSetInputFilesArgFilesListOfObjectItem])
+}
+
+#external
+pub type LocatorSetInputFilesArgFilesListOfObjectItem
+pub fn LocatorSetInputFilesArgFilesListOfObjectItem::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+#external
+pub type LocatorSetInputFilesArgFilesRecord
+pub fn LocatorSetInputFilesArgFilesRecord::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+#external
+pub type LocatorTapOptionPosition
+pub fn LocatorTapOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type LocatorUncheckOptionPosition
+pub fn LocatorUncheckOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum LocatorWaitForFunctionArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum LogSeverity {
+  Verbose
+  Info
+  Warning
+  Error
+}
+
+#external
+pub type Logger
+pub fn Logger::is_enabled(Self, String, LogSeverity) -> Bool
+pub fn Logger::log(Self, String, LogSeverity, String, FixedArray[JsValue], LoggerLogArgHints) -> Unit
+pub fn Logger::log_full(Self, String, LogSeverity, LoggerLogArgMessage, FixedArray[JsValue], LoggerLogArgHints) -> Unit
+
+#external
+pub type LoggerLogArgHints
+pub fn LoggerLogArgHints::new(color? : String) -> Self
+
+pub(all) enum LoggerLogArgMessage {
+  String(String)
+  Error(JsValue)
+}
+
+pub(all) enum Media {
+  Screen
+  Print
+}
 
 #external
 pub type Mouse
 pub async fn Mouse::click(Self, Double, Double, button? : MouseButton, click_count? : Int32, delay? : Int32) -> Unit
-pub async fn Mouse::move_to(Self, Double, Double) -> Unit
+pub async fn Mouse::dblclick(Self, Double, Double, button? : MouseButton, delay? : Int32) -> Unit
+pub async fn Mouse::down(Self, button? : MouseButton, click_count? : Int32) -> Unit
+pub async fn Mouse::move_to(Self, Double, Double, steps? : Int32) -> Unit
+pub async fn Mouse::up(Self, button? : MouseButton, click_count? : Int32) -> Unit
 pub async fn Mouse::wheel(Self, Double, Double) -> Unit
 
 pub(all) enum MouseButton {
@@ -237,80 +2931,840 @@ pub(all) enum MouseButton {
 
 #external
 pub type Page
-pub async fn Page::add_init_script(Self, String) -> Disposable
+pub async fn Page::add_init_script(Self, String, arg? : JsValue, expose_functions? : Bool) -> Disposable
+pub async fn Page::add_init_script_full(Self, PageAddInitScriptArgScript, arg? : JsValue, expose_functions? : Bool) -> Disposable
+pub async fn Page::add_locator_handler(Self, Locator, async (Locator) -> Unit, no_wait_after? : Bool, times? : Int32) -> Unit
+pub async fn Page::add_script_tag(Self, content? : String, path? : String, type_? : String, url? : String) -> ElementHandle
+pub async fn Page::add_style_tag(Self, content? : String, path? : String, url? : String) -> ElementHandle
+pub async fn Page::aria_snapshot(Self, boxes? : Bool, depth? : Int32, mode? : AriaSnapshotMode, timeout? : Int32) -> String
+pub async fn Page::aria_snapshot_json(Self, boxes? : Bool, depth? : Int32, mode? : AriaSnapshotMode, timeout? : Int32) -> JsValue
 pub async fn Page::bring_to_front(Self) -> Unit
-pub async fn Page::check(Self, String, force? : Bool, timeout? : Int32) -> Unit
-pub async fn Page::click(Self, String, button? : MouseButton, click_count? : Int32, delay? : Int32, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Page::cancel_pick_locator(Self) -> Unit
+pub async fn Page::check(Self, String, force? : Bool, no_wait_after? : Bool, position? : PageCheckOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Page::clear_console_messages(Self) -> Unit
+pub async fn Page::clear_page_errors(Self) -> Unit
+pub async fn Page::click(Self, String, button? : MouseButton, click_count? : Int32, delay? : Int32, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : PageClickOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
 pub fn Page::clock(Self) -> Clock
-pub async fn Page::close(Self) -> Unit
-pub async fn Page::content(Self) -> String
+pub async fn Page::close(Self, reason? : String, run_before_unload? : Bool) -> Unit
+pub async fn Page::console_messages(Self, filter? : ConsoleMessagesFilter) -> FixedArray[ConsoleMessage]
+pub async fn Page::content(Self, include_shadow? : Bool) -> String
 pub fn Page::context(Self) -> BrowserContext
+pub fn Page::coverage(Self) -> Coverage
+pub async fn Page::dblclick(Self, String, button? : MouseButton, delay? : Int32, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : PageDblclickOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Page::dispatch_event(Self, String, String, event_init? : JsValue, strict? : Bool, timeout? : Int32) -> Unit
+pub async fn Page::drag_and_drop(Self, String, String, force? : Bool, no_wait_after? : Bool, scroll? : ScrollMode, source_position? : PageDragAndDropOptionSourcePosition, steps? : Int32, strict? : Bool, target_position? : PageDragAndDropOptionTargetPosition, timeout? : Int32, trial? : Bool) -> Unit
 pub async fn Page::emulate_media(Self, color_scheme~ : ColorScheme) -> Unit
+pub async fn Page::emulate_media_full(Self, color_scheme? : PageEmulateMediaOptionColorScheme, contrast? : PageEmulateMediaOptionContrast, forced_colors? : PageEmulateMediaOptionForcedColors, media? : PageEmulateMediaOptionMedia, reduced_motion? : PageEmulateMediaOptionReducedMotion) -> Unit
+pub async fn Page::eval_on_selector(Self, String, String, arg? : JsValue) -> JsValue
+pub async fn Page::eval_on_selector_all(Self, String, String, arg? : JsValue) -> JsValue
+pub async fn Page::eval_on_selector_all_full(Self, String, PageEvalOnSelectorAllArgPageFunction, arg? : JsValue) -> JsValue
+pub async fn Page::eval_on_selector_full(Self, String, PageEvalOnSelectorArgPageFunction, arg? : JsValue) -> JsValue
 pub async fn Page::evaluate(Self, String) -> @json.Json
-pub async fn Page::fill(Self, String, String, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Page::evaluate_full(Self, PageEvaluateArgPageFunction, arg? : JsValue, expose_functions? : Bool) -> JsValue
+pub async fn Page::evaluate_handle(Self, String, arg? : JsValue, expose_functions? : Bool) -> JSHandle
+pub async fn Page::evaluate_handle_full(Self, PageEvaluateHandleArgPageFunction, arg? : JsValue, expose_functions? : Bool) -> JSHandle
+pub async fn Page::expose_binding(Self, String, JsFunction) -> Disposable
+pub async fn Page::expose_function(Self, String, JsFunction) -> Disposable
+pub async fn Page::fill(Self, String, String, force? : Bool, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> Unit
+pub async fn Page::focus(Self, String, strict? : Bool, timeout? : Int32) -> Unit
+pub fn Page::frame(Self, String) -> Frame?
+pub fn Page::frame_full(Self, PageFrameArgFrameSelector) -> Frame?
 pub fn Page::frame_locator(Self, String) -> FrameLocator
+pub fn Page::frames(Self) -> FixedArray[Frame]
+pub async fn Page::get_attribute(Self, String, String, strict? : Bool, timeout? : Int32) -> String?
+pub fn Page::get_by_alt_text(Self, String, exact? : Bool) -> Locator
+pub fn Page::get_by_alt_text_full(Self, PageGetByAltTextArgText, exact? : Bool) -> Locator
 pub fn Page::get_by_label(Self, String, exact? : Bool) -> Locator
-pub fn Page::get_by_role(Self, AriaRole, exact? : Bool, name? : String) -> Locator
+pub fn Page::get_by_label_full(Self, PageGetByLabelArgText, exact? : Bool) -> Locator
+pub fn Page::get_by_placeholder(Self, String, exact? : Bool) -> Locator
+pub fn Page::get_by_placeholder_full(Self, PageGetByPlaceholderArgText, exact? : Bool) -> Locator
+pub fn Page::get_by_ref(Self, String) -> Locator
+pub fn Page::get_by_role(Self, AriaRole, checked? : Bool, description? : String, disabled? : Bool, exact? : Bool, expanded? : Bool, include_hidden? : Bool, level? : Int32, name? : String, pressed? : Bool, selected? : Bool) -> Locator
+pub fn Page::get_by_role_full(Self, AriaRole, checked? : Bool, description? : PageGetByRoleOptionDescription, disabled? : Bool, exact? : Bool, expanded? : Bool, include_hidden? : Bool, level? : Int32, name? : PageGetByRoleOptionName, pressed? : Bool, selected? : Bool) -> Locator
+pub fn Page::get_by_test_id(Self, String) -> Locator
+pub fn Page::get_by_test_id_full(Self, PageGetByTestIdArgTestId) -> Locator
 pub fn Page::get_by_text(Self, String, exact? : Bool) -> Locator
+pub fn Page::get_by_text_full(Self, PageGetByTextArgText, exact? : Bool) -> Locator
+pub fn Page::get_by_title(Self, String, exact? : Bool) -> Locator
+pub fn Page::get_by_title_full(Self, PageGetByTitleArgText, exact? : Bool) -> Locator
+pub async fn Page::go_back(Self, timeout? : Int32, wait_until? : WaitUntilState) -> Response?
+pub async fn Page::go_forward(Self, timeout? : Int32, wait_until? : WaitUntilState) -> Response?
 pub async fn Page::goto(Self, String, timeout? : Int32) -> Response?
-pub async fn Page::inner_text(Self, String, timeout? : Int32) -> String
-pub async fn Page::input_value(Self, String, timeout? : Int32) -> String
-pub async fn Page::is_checked(Self, String, timeout? : Int32) -> Bool
+pub async fn Page::goto_full(Self, String, referer? : String, timeout? : Int32, wait_until? : WaitUntilState) -> Response?
+pub async fn Page::hide_highlight(Self) -> Unit
+pub async fn Page::hover(Self, String, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : PageHoverOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Page::inner_html(Self, String, strict? : Bool, timeout? : Int32) -> String
+pub async fn Page::inner_text(Self, String, strict? : Bool, timeout? : Int32) -> String
+pub async fn Page::input_value(Self, String, strict? : Bool, timeout? : Int32) -> String
+pub async fn Page::is_checked(Self, String, strict? : Bool, timeout? : Int32) -> Bool
 pub fn Page::is_closed(Self) -> Bool
-pub async fn Page::is_visible(Self, String, timeout? : Int32) -> Bool
+pub async fn Page::is_disabled(Self, String, strict? : Bool, timeout? : Int32) -> Bool
+pub async fn Page::is_editable(Self, String, strict? : Bool, timeout? : Int32) -> Bool
+pub async fn Page::is_enabled(Self, String, strict? : Bool, timeout? : Int32) -> Bool
+pub async fn Page::is_hidden(Self, String, strict? : Bool, timeout? : Int32) -> Bool
+pub async fn Page::is_visible(Self, String, strict? : Bool, timeout? : Int32) -> Bool
 pub fn Page::keyboard(Self) -> Keyboard
-pub fn Page::locator(Self, String) -> Locator
+pub fn Page::local_storage(Self) -> WebStorage
+pub fn Page::locator(Self, String, has? : Locator, has_not? : Locator, has_not_text? : String, has_text? : String) -> Locator
+pub fn Page::locator_full(Self, String, has? : Locator, has_not? : Locator, has_not_text? : PageLocatorOptionHasNotText, has_text? : PageLocatorOptionHasText) -> Locator
 pub fn Page::main_frame(Self) -> Frame
 pub fn Page::mouse(Self) -> Mouse
+pub fn Page::next_close(Self, timeout? : Int32) -> PendingEvent[Self]
+pub fn Page::next_console(Self, timeout? : Int32) -> PendingEvent[ConsoleMessage]
+pub fn Page::next_crash(Self, timeout? : Int32) -> PendingEvent[Self]
+pub fn Page::next_dialog(Self, timeout? : Int32) -> PendingEvent[Dialog]
+pub fn Page::next_dialog_closed(Self, timeout? : Int32) -> PendingEvent[Dialog]
+pub fn Page::next_dom_content_loaded(Self, timeout? : Int32) -> PendingEvent[Self]
+pub fn Page::next_download(Self, timeout? : Int32) -> PendingEvent[Download]
+pub fn Page::next_file_chooser(Self, timeout? : Int32) -> PendingEvent[FileChooser]
+pub fn Page::next_frame_attached(Self, timeout? : Int32) -> PendingEvent[Frame]
+pub fn Page::next_frame_detached(Self, timeout? : Int32) -> PendingEvent[Frame]
+pub fn Page::next_frame_navigated(Self, timeout? : Int32) -> PendingEvent[Frame]
+pub fn Page::next_load(Self, timeout? : Int32) -> PendingEvent[Self]
+pub fn Page::next_page_error(Self, timeout? : Int32) -> PendingEvent[String]
+pub fn Page::next_popup(Self, timeout? : Int32) -> PendingEvent[Self]
+pub fn Page::next_request(Self, timeout? : Int32) -> PendingEvent[Request]
+pub fn Page::next_request_failed(Self, timeout? : Int32) -> PendingEvent[Request]
+pub fn Page::next_request_finished(Self, timeout? : Int32) -> PendingEvent[Request]
+pub fn Page::next_response(Self, timeout? : Int32) -> PendingEvent[Response]
+pub fn Page::next_web_socket(Self, timeout? : Int32) -> PendingEvent[WebSocket]
+pub fn Page::next_worker(Self, timeout? : Int32) -> PendingEvent[Worker]
+pub fn Page::on_close(Self, (Self) -> Unit) -> Subscription
 pub fn Page::on_console(Self, (ConsoleMessage) -> Unit) -> Subscription
+pub fn Page::on_crash(Self, (Self) -> Unit) -> Subscription
 pub fn Page::on_dialog(Self, async (Dialog) -> Unit, on_error~ : (String) -> Unit) -> Subscription
+pub fn Page::on_dialog_closed(Self, (Dialog) -> Unit) -> Subscription
+pub fn Page::on_dialog_sync(Self, (Dialog) -> Unit) -> Subscription
+pub fn Page::on_dom_content_loaded(Self, (Self) -> Unit) -> Subscription
 pub fn Page::on_download(Self, (Download) -> Unit) -> Subscription
+pub fn Page::on_file_chooser(Self, (FileChooser) -> Unit) -> Subscription
+pub fn Page::on_frame_attached(Self, (Frame) -> Unit) -> Subscription
+pub fn Page::on_frame_detached(Self, (Frame) -> Unit) -> Subscription
+pub fn Page::on_frame_navigated(Self, (Frame) -> Unit) -> Subscription
+pub fn Page::on_load(Self, (Self) -> Unit) -> Subscription
 pub fn Page::on_page_error(Self, (String) -> Unit) -> Subscription
+pub fn Page::on_popup(Self, (Self) -> Unit) -> Subscription
 pub fn Page::on_request(Self, (Request) -> Unit) -> Subscription
+pub fn Page::on_request_failed(Self, (Request) -> Unit) -> Subscription
+pub fn Page::on_request_finished(Self, (Request) -> Unit) -> Subscription
 pub fn Page::on_response(Self, (Response) -> Unit) -> Subscription
-pub async fn Page::press(Self, String, String, delay? : Int32, timeout? : Int32) -> Unit
+pub fn Page::on_web_socket(Self, (WebSocket) -> Unit) -> Subscription
+pub fn Page::on_worker(Self, (Worker) -> Unit) -> Subscription
+pub async fn Page::opener(Self) -> Self?
+pub async fn Page::page_errors(Self, filter? : PageErrorsFilter) -> FixedArray[JsValue]
+pub async fn Page::pause(Self) -> Unit
+pub async fn Page::pdf(Self, display_header_footer? : Bool, footer_template? : String, format? : String, header_template? : String, height? : String, landscape? : Bool, margin? : PagePdfOptionMargin, outline? : Bool, page_ranges? : String, path? : String, prefer_css_page_size? : Bool, print_background? : Bool, scale? : Double, tagged? : Bool, width? : String) -> Bytes
+pub async fn Page::pdf_full(Self, display_header_footer? : Bool, footer_template? : String, format? : String, header_template? : String, height? : PagePdfOptionHeight, landscape? : Bool, margin? : PagePdfOptionMargin, outline? : Bool, page_ranges? : String, path? : String, prefer_css_page_size? : Bool, print_background? : Bool, scale? : Double, tagged? : Bool, width? : PagePdfOptionWidth) -> Bytes
+pub async fn Page::pick_locator(Self) -> Locator
+pub async fn Page::press(Self, String, String, delay? : Int32, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> Unit
+pub async fn Page::query_selector(Self, String, strict? : Bool) -> ElementHandle?
+pub async fn Page::query_selector_all(Self, String) -> FixedArray[ElementHandle]
 pub async fn Page::reload(Self) -> Response?
+pub async fn Page::reload_full(Self, timeout? : Int32, wait_until? : WaitUntilState) -> Response?
+pub async fn Page::remove_all_listeners(Self, type_? : String, behavior? : RemoveAllListenersBehavior) -> Unit
+pub async fn Page::remove_locator_handler(Self, Locator) -> Unit
+pub fn Page::request(Self) -> APIRequestContext
+pub async fn Page::request_gc(Self) -> Unit
+pub async fn Page::requests(Self) -> FixedArray[Request]
 pub async fn Page::route(Self, String, async (Route) -> Unit, times? : Int32, on_error~ : (String) -> Unit) -> Disposable
+pub async fn Page::route_from_har(Self, String, not_found? : HarNotFound, update? : Bool, update_content? : RouteFromHarUpdateContentPolicy, update_mode? : HarMode, url? : String) -> Unit
+pub async fn Page::route_from_har_full(Self, String, not_found? : HarNotFound, update? : Bool, update_content? : RouteFromHarUpdateContentPolicy, update_mode? : HarMode, url? : PageRouteFromHarOptionUrl) -> Unit
+pub async fn Page::route_full(Self, PageRouteArgUrl, async (Route, Request) -> Unit, times? : Int32) -> Disposable
+pub async fn Page::route_web_socket(Self, String, async (WebSocketRoute) -> Unit) -> Unit
+pub async fn Page::route_web_socket_full(Self, PageRouteWebSocketArgUrl, async (WebSocketRoute) -> Unit) -> Unit
 pub async fn Page::route_where(Self, (String) -> Bool, async (Route) -> Unit, on_error~ : (String) -> Unit) -> Disposable
-pub async fn Page::screenshot(Self, full_page? : Bool, path? : String, timeout? : Int32) -> Bytes
-pub async fn Page::select_option(Self, String, String, force? : Bool, timeout? : Int32) -> FixedArray[String]
-pub async fn Page::set_content(Self, String, timeout? : Int32) -> Unit
-pub fn Page::set_default_timeout(Self, Double) -> Unit
+pub fn Page::screencast(Self) -> Screencast
+pub async fn Page::screenshot(Self, animations? : ScreenshotAnimations, caret? : ScreenshotCaret, clip? : PageScreenshotOptionClip, full_page? : Bool, mask? : FixedArray[Locator], mask_color? : String, omit_background? : Bool, path? : String, quality? : Int32, scale? : ScreenshotScale, style? : String, timeout? : Int32, type_? : ScreenshotType) -> Bytes
+pub async fn Page::select_option(Self, String, String, force? : Bool, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> FixedArray[String]
+pub async fn Page::select_option_full(Self, String, PageSelectOptionArgValues, force? : Bool, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> FixedArray[String]
+pub fn Page::session_storage(Self) -> WebStorage
+pub async fn Page::set_checked(Self, String, Bool, force? : Bool, no_wait_after? : Bool, position? : PageSetCheckedOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Page::set_content(Self, String, timeout? : Int32, wait_until? : WaitUntilState) -> Unit
+pub fn Page::set_default_navigation_timeout(Self, Int32) -> Unit
+pub fn Page::set_default_timeout(Self, Int32) -> Unit
+pub async fn Page::set_extra_http_headers(Self, Map[String, String]) -> Unit
+pub async fn Page::set_input_files(Self, String, String, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> Unit
+pub async fn Page::set_input_files_full(Self, String, PageSetInputFilesArgFiles, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> Unit
 pub async fn Page::set_viewport_size(Self, width~ : Int32, height~ : Int32) -> Unit
+pub async fn Page::set_viewport_size_full(Self, PageSetViewportSizeArgViewportSize) -> Unit
+pub async fn Page::tap(Self, String, force? : Bool, modifiers? : FixedArray[KeyboardModifier], no_wait_after? : Bool, position? : PageTapOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Page::text_content(Self, String, strict? : Bool, timeout? : Int32) -> String?
 pub async fn Page::title(Self) -> String
 pub fn Page::touchscreen(Self) -> Touchscreen
-pub async fn Page::uncheck(Self, String, force? : Bool, timeout? : Int32) -> Unit
+pub async fn Page::type_(Self, String, String, delay? : Int32, no_wait_after? : Bool, strict? : Bool, timeout? : Int32) -> Unit
+pub async fn Page::uncheck(Self, String, force? : Bool, no_wait_after? : Bool, position? : PageUncheckOptionPosition, scroll? : ScrollMode, strict? : Bool, timeout? : Int32, trial? : Bool) -> Unit
+pub async fn Page::unroute(Self, String, handler? : async (Route, Request) -> Unit) -> Unit
+pub async fn Page::unroute_all(Self, behavior? : UnrouteBehavior) -> Unit
+pub async fn Page::unroute_full(Self, PageUnrouteArgUrl, handler? : async (Route, Request) -> Unit) -> Unit
 pub fn Page::url(Self) -> String
+pub fn Page::video(Self) -> Video?
+pub fn Page::viewport_size(Self) -> PageViewportSizeResult?
 pub async fn Page::wait_for_download(Self, timeout? : Int32) -> Download
+pub async fn Page::wait_for_event(Self, String, options_or_predicate? : PageWaitForEventArgOptionsOrPredicate) -> JsValue
 pub async fn Page::wait_for_function(Self, String, timeout? : Int32) -> Unit
+pub async fn Page::wait_for_function_full(Self, PageWaitForFunctionArgPageFunction, arg? : JsValue, polling? : PageWaitForFunctionOptionPolling, timeout? : Int32) -> JSHandle
+pub async fn Page::wait_for_load_state(Self, state? : LoadState, timeout? : Int32) -> Unit
+pub async fn Page::wait_for_navigation(Self, timeout? : Int32, url? : String, wait_until? : WaitUntilState) -> Response?
+pub async fn Page::wait_for_navigation_full(Self, timeout? : Int32, url? : PageWaitForNavigationOptionUrl, wait_until? : WaitUntilState) -> Response?
 pub async fn Page::wait_for_request(Self, String, timeout? : Int32) -> Request
+pub async fn Page::wait_for_request_full(Self, PageWaitForRequestArgUrlOrPredicate, timeout? : Int32) -> Request
 pub async fn Page::wait_for_response(Self, String, timeout? : Int32) -> Response
+pub async fn Page::wait_for_response_full(Self, PageWaitForResponseArgUrlOrPredicate, timeout? : Int32) -> Response
 pub async fn Page::wait_for_response_where(Self, (Response) -> Bool, timeout? : Int32) -> Response
-pub async fn Page::wait_for_url(Self, String, timeout? : Int32) -> Unit
+pub async fn Page::wait_for_selector(Self, String, state? : WaitForSelectorState, strict? : Bool, timeout? : Int32) -> ElementHandle?
+pub async fn Page::wait_for_timeout(Self, Int32) -> Unit
+pub async fn Page::wait_for_url(Self, String, timeout? : Int32, wait_until? : WaitUntilState) -> Unit
+pub async fn Page::wait_for_url_full(Self, PageWaitForUrlArgUrl, timeout? : Int32, wait_until? : WaitUntilState) -> Unit
+pub fn Page::webmcp(Self) -> WebMCP
+pub fn Page::workers(Self) -> FixedArray[Worker]
+
+pub(all) enum PageAddInitScriptArgScript {
+  Function(JsFunction)
+  String(String)
+  Record(PageAddInitScriptArgScriptRecord)
+}
+
+#external
+pub type PageAddInitScriptArgScriptRecord
+pub fn PageAddInitScriptArgScriptRecord::new(path? : String, content? : String) -> Self
+
+#external
+pub type PageAssertions
+pub fn PageAssertions::not(Self) -> Self
+pub async fn PageAssertions::to_have_screenshot(Self, String, animations? : ScreenshotAnimations, caret? : ScreenshotCaret, clip? : PageAssertionsToHaveScreenshotOptionClip, full_page? : Bool, mask? : FixedArray[Locator], mask_color? : String, max_diff_pixel_ratio? : Double, max_diff_pixels? : Int32, omit_background? : Bool, scale? : ScreenshotScale, style_path? : String, threshold? : Double, timeout? : Int32) -> Unit
+pub async fn PageAssertions::to_have_screenshot_2(Self, animations? : ScreenshotAnimations, caret? : ScreenshotCaret, clip? : PageAssertionsToHaveScreenshot2OptionClip, full_page? : Bool, mask? : FixedArray[Locator], mask_color? : String, max_diff_pixel_ratio? : Double, max_diff_pixels? : Int32, omit_background? : Bool, scale? : ScreenshotScale, style_path? : String, threshold? : Double, timeout? : Int32) -> Unit
+pub async fn PageAssertions::to_have_screenshot_2_full(Self, animations? : ScreenshotAnimations, caret? : ScreenshotCaret, clip? : PageAssertionsToHaveScreenshot2OptionClip, full_page? : Bool, mask? : FixedArray[Locator], mask_color? : String, max_diff_pixel_ratio? : Double, max_diff_pixels? : Int32, omit_background? : Bool, scale? : ScreenshotScale, style_path? : PageAssertionsToHaveScreenshot2OptionStylePath, threshold? : Double, timeout? : Int32) -> Unit
+pub async fn PageAssertions::to_have_screenshot_full(Self, PageAssertionsToHaveScreenshotArgName, animations? : ScreenshotAnimations, caret? : ScreenshotCaret, clip? : PageAssertionsToHaveScreenshotOptionClip, full_page? : Bool, mask? : FixedArray[Locator], mask_color? : String, max_diff_pixel_ratio? : Double, max_diff_pixels? : Int32, omit_background? : Bool, scale? : ScreenshotScale, style_path? : PageAssertionsToHaveScreenshotOptionStylePath, threshold? : Double, timeout? : Int32) -> Unit
+pub async fn PageAssertions::to_have_title(Self, String, timeout? : Int32) -> Unit
+pub async fn PageAssertions::to_have_title_full(Self, PageAssertionsToHaveTitleArgTitleOrRegExp, timeout? : Int32) -> Unit
+pub async fn PageAssertions::to_have_url(Self, String, ignore_case? : Bool, timeout? : Int32) -> Unit
+pub async fn PageAssertions::to_have_url_full(Self, PageAssertionsToHaveUrlArgUrl, ignore_case? : Bool, timeout? : Int32) -> Unit
+pub async fn PageAssertions::to_match_aria_snapshot(Self, String, timeout? : Int32) -> Unit
+pub async fn PageAssertions::to_match_aria_snapshot_2(Self, name? : String, timeout? : Int32) -> Unit
+
+#external
+pub type PageAssertionsToHaveScreenshot2OptionClip
+pub fn PageAssertionsToHaveScreenshot2OptionClip::new(x~ : Double, y~ : Double, width~ : Double, height~ : Double) -> Self
+
+pub(all) enum PageAssertionsToHaveScreenshot2OptionStylePath {
+  String(String)
+  ListOfString(FixedArray[String])
+}
+
+pub(all) enum PageAssertionsToHaveScreenshotArgName {
+  String(String)
+  ListOfString(FixedArray[String])
+}
+
+#external
+pub type PageAssertionsToHaveScreenshotOptionClip
+pub fn PageAssertionsToHaveScreenshotOptionClip::new(x~ : Double, y~ : Double, width~ : Double, height~ : Double) -> Self
+
+pub(all) enum PageAssertionsToHaveScreenshotOptionStylePath {
+  String(String)
+  ListOfString(FixedArray[String])
+}
+
+pub(all) enum PageAssertionsToHaveTitleArgTitleOrRegExp {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum PageAssertionsToHaveUrlArgUrl {
+  String(String)
+  RegExp(Regex)
+  URLPattern(URLPattern)
+  Function((String) -> Bool)
+}
+
+#external
+pub type PageCheckOptionPosition
+pub fn PageCheckOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type PageClickOptionPosition
+pub fn PageClickOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type PageDblclickOptionPosition
+pub fn PageDblclickOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type PageDragAndDropOptionSourcePosition
+pub fn PageDragAndDropOptionSourcePosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type PageDragAndDropOptionTargetPosition
+pub fn PageDragAndDropOptionTargetPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum PageEmulateMediaOptionColorScheme {
+  Null
+  ColorScheme(ColorScheme)
+}
+
+pub(all) enum PageEmulateMediaOptionContrast {
+  Null
+  Contrast(Contrast)
+}
+
+pub(all) enum PageEmulateMediaOptionForcedColors {
+  Null
+  ForcedColors(ForcedColors)
+}
+
+pub(all) enum PageEmulateMediaOptionMedia {
+  Null
+  Media(Media)
+}
+
+pub(all) enum PageEmulateMediaOptionReducedMotion {
+  Null
+  ReducedMotion(ReducedMotion)
+}
+
+pub(all) enum PageErrorsFilter {
+  All
+  SinceNavigation
+}
+
+pub(all) enum PageEvalOnSelectorAllArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum PageEvalOnSelectorArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum PageEvaluateArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum PageEvaluateHandleArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum PageFrameArgFrameSelector {
+  String(String)
+  Record(PageFrameArgFrameSelectorRecord)
+}
+
+#external
+pub type PageFrameArgFrameSelectorRecord
+pub fn PageFrameArgFrameSelectorRecord::new(name? : String, url? : PageFrameArgFrameSelectorRecordUrl) -> Self
+
+pub(all) enum PageFrameArgFrameSelectorRecordUrl {
+  String(String)
+  RegExp(Regex)
+  URLPattern(URLPattern)
+  Function((String) -> Bool)
+}
+
+pub(all) enum PageGetByAltTextArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum PageGetByLabelArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum PageGetByPlaceholderArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum PageGetByRoleOptionDescription {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum PageGetByRoleOptionName {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum PageGetByTestIdArgTestId {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum PageGetByTextArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum PageGetByTitleArgText {
+  String(String)
+  RegExp(Regex)
+}
+
+#external
+pub type PageHoverOptionPosition
+pub fn PageHoverOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum PageLocatorOptionHasNotText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum PageLocatorOptionHasText {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum PagePdfOptionHeight {
+  String(String)
+  Float(Double)
+}
+
+#external
+pub type PagePdfOptionMargin
+pub fn PagePdfOptionMargin::new(top? : PagePdfOptionMarginTop, right? : PagePdfOptionMarginRight, bottom? : PagePdfOptionMarginBottom, left? : PagePdfOptionMarginLeft) -> Self
+
+pub(all) enum PagePdfOptionMarginBottom {
+  String(String)
+  Float(Double)
+}
+
+pub(all) enum PagePdfOptionMarginLeft {
+  String(String)
+  Float(Double)
+}
+
+pub(all) enum PagePdfOptionMarginRight {
+  String(String)
+  Float(Double)
+}
+
+pub(all) enum PagePdfOptionMarginTop {
+  String(String)
+  Float(Double)
+}
+
+pub(all) enum PagePdfOptionWidth {
+  String(String)
+  Float(Double)
+}
+
+pub(all) enum PageRouteArgUrl {
+  String(String)
+  RegExp(Regex)
+  URLPattern(URLPattern)
+  Function((String) -> Bool)
+}
+
+pub(all) enum PageRouteFromHarOptionUrl {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum PageRouteWebSocketArgUrl {
+  String(String)
+  RegExp(Regex)
+  URLPattern(URLPattern)
+  Function((String) -> Bool)
+}
+
+#external
+pub type PageScreenshotOptionClip
+pub fn PageScreenshotOptionClip::new(x~ : Double, y~ : Double, width~ : Double, height~ : Double) -> Self
+
+pub(all) enum PageSelectOptionArgValues {
+  Null
+  String(String)
+  ElementHandle(ElementHandle)
+  ListOfString(FixedArray[String])
+  Record(PageSelectOptionArgValuesRecord)
+  ListOfElementHandle(FixedArray[ElementHandle])
+  ListOfObject(FixedArray[PageSelectOptionArgValuesListOfObjectItem])
+}
+
+#external
+pub type PageSelectOptionArgValuesListOfObjectItem
+pub fn PageSelectOptionArgValuesListOfObjectItem::new(value? : String, label? : String, index? : Int32) -> Self
+
+#external
+pub type PageSelectOptionArgValuesRecord
+pub fn PageSelectOptionArgValuesRecord::new(value? : String, label? : String, index? : Int32) -> Self
+
+#external
+pub type PageSetCheckedOptionPosition
+pub fn PageSetCheckedOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum PageSetInputFilesArgFiles {
+  Path(String)
+  ListOfPath(FixedArray[String])
+  Record(PageSetInputFilesArgFilesRecord)
+  ListOfObject(FixedArray[PageSetInputFilesArgFilesListOfObjectItem])
+}
+
+#external
+pub type PageSetInputFilesArgFilesListOfObjectItem
+pub fn PageSetInputFilesArgFilesListOfObjectItem::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+#external
+pub type PageSetInputFilesArgFilesRecord
+pub fn PageSetInputFilesArgFilesRecord::new(name~ : String, mime_type~ : String, buffer~ : Bytes) -> Self
+
+#external
+pub type PageSetViewportSizeArgViewportSize
+pub fn PageSetViewportSizeArgViewportSize::new(width~ : Int32, height~ : Int32) -> Self
+
+#external
+pub type PageTapOptionPosition
+pub fn PageTapOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+#external
+pub type PageUncheckOptionPosition
+pub fn PageUncheckOptionPosition::new(x~ : Double, y~ : Double) -> Self
+
+pub(all) enum PageUnrouteArgUrl {
+  String(String)
+  RegExp(Regex)
+  URLPattern(URLPattern)
+  Function((String) -> Bool)
+}
+
+#external
+pub type PageViewportSizeResult
+pub fn PageViewportSizeResult::height(Self) -> Int32
+pub fn PageViewportSizeResult::width(Self) -> Int32
+
+pub(all) enum PageWaitForEventArgOptionsOrPredicate {
+  Function(JsFunction)
+  Record(PageWaitForEventArgOptionsOrPredicateRecord)
+}
+
+#external
+pub type PageWaitForEventArgOptionsOrPredicateRecord
+pub fn PageWaitForEventArgOptionsOrPredicateRecord::new(predicate? : JsFunction, timeout? : Double) -> Self
+
+pub(all) enum PageWaitForFunctionArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum PageWaitForFunctionOptionPolling {
+  Float(Double)
+  Raf
+}
+
+pub(all) enum PageWaitForNavigationOptionUrl {
+  String(String)
+  RegExp(Regex)
+  URLPattern(URLPattern)
+  Function((String) -> Bool)
+}
+
+pub(all) enum PageWaitForRequestArgUrlOrPredicate {
+  String(String)
+  RegExp(Regex)
+  Function((Request) -> Bool)
+}
+
+pub(all) enum PageWaitForResponseArgUrlOrPredicate {
+  String(String)
+  RegExp(Regex)
+  Function((Response) -> Bool)
+}
+
+pub(all) enum PageWaitForUrlArgUrl {
+  String(String)
+  RegExp(Regex)
+  URLPattern(URLPattern)
+  Function((String) -> Bool)
+}
+
+type PendingEvent[T]
+pub fn[T] PendingEvent::cancel(Self[T]) -> Unit
+pub async fn[T] PendingEvent::wait(Self[T]) -> T
+
+#external
+pub type Playwright
+pub fn Playwright::chromium(Self) -> BrowserType
+pub fn Playwright::devices(Self) -> JsValue
+pub fn Playwright::errors(Self) -> PlaywrightErrorsResult
+pub fn Playwright::firefox(Self) -> BrowserType
+pub fn Playwright::request(Self) -> APIRequest
+pub fn Playwright::selectors(Self) -> Selectors
+pub fn Playwright::webkit(Self) -> BrowserType
+
+#external
+pub type PlaywrightAssertions
+pub fn PlaywrightAssertions::any(Self, JsFunction) -> JsValue
+pub fn PlaywrightAssertions::anything(Self) -> JsValue
+pub fn PlaywrightAssertions::array_containing(Self, FixedArray[JsValue]) -> JsValue
+pub fn PlaywrightAssertions::array_of(Self, JsFunction) -> JsValue
+pub fn PlaywrightAssertions::close_to(Self, Double, num_digits? : Int32) -> JsValue
+pub fn PlaywrightAssertions::expect_locator(Self, Locator) -> LocatorAssertions
+pub fn PlaywrightAssertions::expect_page(Self, Page) -> PageAssertions
+pub fn PlaywrightAssertions::expect_response(Self, APIResponse) -> APIResponseAssertions
+pub fn PlaywrightAssertions::expect_value(Self, JsValue) -> GenericAssertions
+pub fn PlaywrightAssertions::object_containing(Self, JsValue) -> JsValue
+pub fn PlaywrightAssertions::snapshot(Self, Bytes) -> SnapshotAssertions
+pub fn PlaywrightAssertions::string_containing(Self, String) -> JsValue
+pub fn PlaywrightAssertions::string_matching(Self, String) -> JsValue
+pub fn PlaywrightAssertions::string_matching_full(Self, GenericAssertionsStringMatchingArgExpected) -> JsValue
+
+#external
+pub type PlaywrightErrorsResult
+pub fn PlaywrightErrorsResult::timeout_error(Self) -> JsFunction
+
+pub(all) enum PseudoElement {
+  Before
+  After
+}
+
+pub(all) enum ReducedMotion {
+  Reduce
+  NoPreference
+}
+
+#external
+pub type Regex
+pub fn Regex::new(String, flags? : String) -> Self
+
+pub(all) enum RemoveAllListenersBehavior {
+  Wait
+  IgnoreErrors
+  Default
+}
 
 #external
 pub type Request
+pub async fn Request::all_headers(Self) -> Map[String, String]
+pub fn Request::existing_response(Self) -> Response?
+pub fn Request::failure(Self) -> RequestFailureResult?
+pub fn Request::frame(Self) -> Frame
+pub async fn Request::header_value(Self, String) -> String?
+pub fn Request::headers(Self) -> Map[String, String]
+pub async fn Request::headers_array(Self) -> FixedArray[RequestHeadersArrayResultItem]
 pub fn Request::http_method(Self) -> String
 pub fn Request::is_navigation_request(Self) -> Bool
+pub fn Request::post_data(Self) -> String?
+pub fn Request::post_data_buffer(Self) -> Bytes?
+pub fn Request::post_data_json(Self) -> JsValue?
+pub fn Request::redirected_from(Self) -> Self?
+pub fn Request::redirected_to(Self) -> Self?
 pub fn Request::resource_type(Self) -> String
+pub async fn Request::response(Self) -> Response?
+pub fn Request::service_worker(Self) -> Worker?
+pub async fn Request::sizes(Self) -> RequestSizesResult
+pub fn Request::timing(Self) -> RequestTimingResult
 pub fn Request::url(Self) -> String
 
 #external
+pub type RequestFailureResult
+pub fn RequestFailureResult::error_text(Self) -> String
+
+#external
+pub type RequestHeadersArrayResultItem
+pub fn RequestHeadersArrayResultItem::name(Self) -> String
+pub fn RequestHeadersArrayResultItem::value(Self) -> String
+
+#external
+pub type RequestSizesResult
+pub fn RequestSizesResult::request_body_size(Self) -> Int32
+pub fn RequestSizesResult::request_headers_size(Self) -> Int32
+pub fn RequestSizesResult::response_body_size(Self) -> Int32
+pub fn RequestSizesResult::response_headers_size(Self) -> Int32
+
+#external
+pub type RequestTimingResult
+pub fn RequestTimingResult::connect_end(Self) -> Double
+pub fn RequestTimingResult::connect_start(Self) -> Double
+pub fn RequestTimingResult::domain_lookup_end(Self) -> Double
+pub fn RequestTimingResult::domain_lookup_start(Self) -> Double
+pub fn RequestTimingResult::request_start(Self) -> Double
+pub fn RequestTimingResult::response_end(Self) -> Double
+pub fn RequestTimingResult::response_start(Self) -> Double
+pub fn RequestTimingResult::secure_connection_start(Self) -> Double
+pub fn RequestTimingResult::start_time(Self) -> Double
+
+#external
 pub type Response
+pub async fn Response::all_headers(Self) -> Map[String, String]
 pub async fn Response::body(Self) -> Bytes
+pub async fn Response::finished(Self) -> JsValue?
+pub fn Response::frame(Self) -> Frame
+pub fn Response::from_service_worker(Self) -> Bool
+pub async fn Response::header_value(Self, String) -> String?
+pub async fn Response::header_values(Self, String) -> FixedArray[String]
+pub fn Response::headers(Self) -> Map[String, String]
+pub async fn Response::headers_array(Self) -> FixedArray[ResponseHeadersArrayResultItem]
+pub async fn Response::http_version(Self) -> String
+pub async fn Response::json(Self) -> JsValue
 pub fn Response::ok(Self) -> Bool
 pub fn Response::request(Self) -> Request
+pub async fn Response::security_details(Self) -> ResponseSecurityDetailsResult?
+pub async fn Response::server_addr(Self) -> ResponseServerAddrResult?
 pub fn Response::status(Self) -> Int32
 pub fn Response::status_text(Self) -> String
 pub async fn Response::text(Self) -> String
 pub fn Response::url(Self) -> String
 
 #external
+pub type ResponseHeadersArrayResultItem
+pub fn ResponseHeadersArrayResultItem::name(Self) -> String
+pub fn ResponseHeadersArrayResultItem::value(Self) -> String
+
+#external
+pub type ResponseSecurityDetailsResult
+pub fn ResponseSecurityDetailsResult::issuer(Self) -> String?
+pub fn ResponseSecurityDetailsResult::protocol(Self) -> String?
+pub fn ResponseSecurityDetailsResult::subject_name(Self) -> String?
+pub fn ResponseSecurityDetailsResult::valid_from(Self) -> Double?
+pub fn ResponseSecurityDetailsResult::valid_to(Self) -> Double?
+
+#external
+pub type ResponseServerAddrResult
+pub fn ResponseServerAddrResult::ip_address(Self) -> String
+pub fn ResponseServerAddrResult::port(Self) -> Int32
+
+#external
 pub type Route
-pub async fn Route::abort(Self) -> Unit
-pub async fn Route::continue_(Self) -> Unit
+pub async fn Route::abort(Self, error_code? : String) -> Unit
+pub async fn Route::continue_(Self, headers? : Map[String, String], http_method? : String, post_data? : String, url? : String) -> Unit
+pub async fn Route::continue__full(Self, headers? : Map[String, String], http_method? : String, post_data? : RouteContinueOptionPostData, url? : String) -> Unit
+pub async fn Route::fallback(Self, headers? : Map[String, String], http_method? : String, post_data? : String, url? : String) -> Unit
+pub async fn Route::fallback_full(Self, headers? : Map[String, String], http_method? : String, post_data? : RouteFallbackOptionPostData, url? : String) -> Unit
+pub async fn Route::fetch(Self, headers? : Map[String, String], max_redirects? : Int32, max_retries? : Int32, http_method? : String, post_data? : String, timeout? : Int32, url? : String) -> APIResponse
+pub async fn Route::fetch_full(Self, headers? : Map[String, String], max_redirects? : Int32, max_retries? : Int32, http_method? : String, post_data? : RouteFetchOptionPostData, timeout? : Int32, url? : String) -> APIResponse
 pub async fn Route::fulfill(Self, status? : Int32, body? : String, content_type? : String) -> Unit
+pub async fn Route::fulfill_full(Self, body? : RouteFulfillOptionBody, content_type? : String, headers? : Map[String, String], json? : JsValue, path? : String, response? : APIResponse, status? : Int32) -> Unit
 pub fn Route::request(Self) -> Request
+
+pub(all) enum RouteContinueOptionPostData {
+  String(String)
+  Buffer(Bytes)
+  Serializable(JsValue)
+}
+
+pub(all) enum RouteFallbackOptionPostData {
+  String(String)
+  Buffer(Bytes)
+  Serializable(JsValue)
+}
+
+pub(all) enum RouteFetchOptionPostData {
+  String(String)
+  Buffer(Bytes)
+  Serializable(JsValue)
+}
+
+pub(all) enum RouteFromHarUpdateContentPolicy {
+  Embed
+  Attach
+}
+
+pub(all) enum RouteFulfillOptionBody {
+  String(String)
+  Buffer(Bytes)
+}
+
+pub(all) enum SameSiteAttribute {
+  Strict
+  Lax
+  None
+}
+
+#external
+pub type Screencast
+pub async fn Screencast::hide_actions(Self) -> Unit
+pub async fn Screencast::hide_overlays(Self) -> Unit
+pub async fn Screencast::show_actions(Self, cursor? : ScreencastCursor, duration? : Double, font_size? : Int32, position? : AnnotatePosition, style? : ScreencastShowActionsOptionStyle) -> Disposable
+pub async fn Screencast::show_chapter(Self, String, description? : String, duration? : Double) -> Unit
+pub async fn Screencast::show_overlay(Self, String, duration? : Double) -> Disposable
+pub async fn Screencast::show_overlays(Self) -> Unit
+pub async fn Screencast::start(Self, fps? : Int32, on_frame? : JsFunction, path? : String, quality? : Int32, size? : ScreencastStartOptionSize) -> Disposable
+pub async fn Screencast::stop(Self) -> Unit
+
+pub(all) enum ScreencastCursor {
+  None
+  Pointer
+}
+
+#external
+pub type ScreencastShowActionsOptionStyle
+pub fn ScreencastShowActionsOptionStyle::new(point? : String, highlight? : String, title? : String) -> Self
+
+#external
+pub type ScreencastStartOptionSize
+pub fn ScreencastStartOptionSize::new(width~ : Int32, height~ : Int32) -> Self
+
+pub(all) enum ScreenshotAnimations {
+  Disabled
+  Allow
+}
+
+pub(all) enum ScreenshotCaret {
+  Hide
+  Initial
+}
+
+pub(all) enum ScreenshotScale {
+  Css
+  Device
+}
+
+pub(all) enum ScreenshotType {
+  Png
+  Jpeg
+  Webp
+}
+
+pub(all) enum ScrollMode {
+  Auto
+  None
+}
+
+#external
+pub type Selectors
+pub async fn Selectors::register(Self, String, String, content_script? : Bool) -> Unit
+pub async fn Selectors::register_full(Self, String, SelectorsRegisterArgScript, content_script? : Bool) -> Unit
+pub fn Selectors::set_test_id_attribute(Self, String) -> Unit
+
+pub(all) enum SelectorsRegisterArgScript {
+  Function(JsFunction)
+  String(String)
+  Record(SelectorsRegisterArgScriptRecord)
+}
+
+#external
+pub type SelectorsRegisterArgScriptRecord
+pub fn SelectorsRegisterArgScriptRecord::new(path? : String, content? : String) -> Self
+
+pub(all) enum ServiceWorkerPolicy {
+  Allow
+  Block
+}
+
+#external
+pub type SnapshotAssertions
+pub async fn SnapshotAssertions::to_match_snapshot(Self, String, max_diff_pixel_ratio? : Double, max_diff_pixels? : Int32, threshold? : Double) -> Unit
+pub async fn SnapshotAssertions::to_match_snapshot_2(Self, max_diff_pixel_ratio? : Double, max_diff_pixels? : Int32, name? : String, threshold? : Double) -> Unit
+pub async fn SnapshotAssertions::to_match_snapshot_2_full(Self, max_diff_pixel_ratio? : Double, max_diff_pixels? : Int32, name? : SnapshotAssertionsToMatchSnapshot2OptionName, threshold? : Double) -> Unit
+pub async fn SnapshotAssertions::to_match_snapshot_full(Self, SnapshotAssertionsToMatchSnapshotArgName, max_diff_pixel_ratio? : Double, max_diff_pixels? : Int32, threshold? : Double) -> Unit
+
+pub(all) enum SnapshotAssertionsToMatchSnapshot2OptionName {
+  String(String)
+  ListOfString(FixedArray[String])
+}
+
+pub(all) enum SnapshotAssertionsToMatchSnapshotArgName {
+  String(String)
+  ListOfString(FixedArray[String])
+}
+
+pub(all) enum SocketPayload {
+  Text(String)
+  Binary(Bytes)
+}
 
 #external
 pub type Subscription
@@ -322,8 +3776,186 @@ pub async fn Touchscreen::tap(Self, Double, Double) -> Unit
 
 #external
 pub type Tracing
-pub async fn Tracing::start(Self, screenshots? : Bool, snapshots? : Bool) -> Disposable
+pub async fn Tracing::group(Self, String, location? : TracingGroupOptionLocation) -> Disposable
+pub async fn Tracing::group_end(Self) -> Unit
+pub async fn Tracing::start(Self, live? : Bool, name? : String, screenshots? : Bool, snapshots? : Bool, sources? : Bool, title? : String) -> Disposable
+pub async fn Tracing::start_chunk(Self, name? : String, title? : String) -> Disposable
+pub async fn Tracing::start_full(Self, live? : Bool, name? : String, screenshots? : Bool, snapshots? : TracingStartOptionSnapshots, sources? : Bool, title? : String) -> Disposable
+pub async fn Tracing::start_har(Self, String, content? : HarContentPolicy, mode? : HarMode, resources_dir? : String, url_filter? : String) -> Disposable
+pub async fn Tracing::start_har_full(Self, String, content? : HarContentPolicy, mode? : HarMode, resources_dir? : String, url_filter? : TracingStartHarOptionUrlFilter) -> Disposable
 pub async fn Tracing::stop(Self, path? : String) -> Unit
+pub async fn Tracing::stop_chunk(Self, path? : String) -> Unit
+pub async fn Tracing::stop_har(Self) -> Unit
+
+#external
+pub type TracingGroupOptionLocation
+pub fn TracingGroupOptionLocation::new(file~ : String, line? : Int32, column? : Int32) -> Self
+
+pub(all) enum TracingStartHarOptionUrlFilter {
+  String(String)
+  RegExp(Regex)
+}
+
+pub(all) enum TracingStartOptionSnapshots {
+  Boolean(Bool)
+  Record(TracingStartOptionSnapshotsRecord)
+}
+
+#external
+pub type TracingStartOptionSnapshotsRecord
+pub fn TracingStartOptionSnapshotsRecord::new(dom? : Bool, aria? : Bool, screen? : Bool) -> Self
+
+#external
+pub type URLPattern
+pub fn URLPattern::new(String) -> Self
+
+pub(all) enum UnrouteBehavior {
+  Wait
+  IgnoreErrors
+  Default
+}
+
+#external
+pub type Video
+pub async fn Video::delete(Self) -> Unit
+pub async fn Video::path(Self) -> String
+pub async fn Video::save_as(Self, String) -> Unit
+
+pub(all) enum WaitForSelectorState {
+  Attached
+  Detached
+  Visible
+  Hidden
+}
+
+pub(all) enum WaitUntilState {
+  Load
+  Domcontentloaded
+  Networkidle
+  Commit
+}
+
+#external
+pub type WebError
+pub fn WebError::error_(Self) -> JsValue
+pub fn WebError::location(Self) -> WebErrorLocationResult
+pub fn WebError::page(Self) -> Page?
+
+#external
+pub type WebErrorLocationResult
+pub fn WebErrorLocationResult::column(Self) -> Int32
+pub fn WebErrorLocationResult::line(Self) -> Int32
+pub fn WebErrorLocationResult::url(Self) -> String
+
+#external
+pub type WebMCP
+pub async fn WebMCP::call_tool(Self, String, input? : JsValue, timeout? : Int32) -> JsValue
+pub async fn WebMCP::tools(Self, timeout? : Int32) -> FixedArray[WebMCPToolsResultItem]
+
+#external
+pub type WebMCPToolsResultItem
+pub fn WebMCPToolsResultItem::annotations(Self) -> WebMCPToolsResultItemAnnotations?
+pub fn WebMCPToolsResultItem::description(Self) -> String
+pub fn WebMCPToolsResultItem::input_schema(Self) -> JsValue?
+pub fn WebMCPToolsResultItem::name(Self) -> String
+
+#external
+pub type WebMCPToolsResultItemAnnotations
+pub fn WebMCPToolsResultItemAnnotations::consequential(Self) -> Bool?
+pub fn WebMCPToolsResultItemAnnotations::read_only(Self) -> Bool?
+pub fn WebMCPToolsResultItemAnnotations::untrusted_content(Self) -> Bool?
+
+#external
+pub type WebSocket
+pub fn WebSocket::is_closed(Self) -> Bool
+pub fn WebSocket::next_close(Self, timeout? : Int32) -> PendingEvent[Self]
+pub fn WebSocket::next_frame_received(Self, timeout? : Int32) -> PendingEvent[WebSocketFrameReceivedEvent]
+pub fn WebSocket::next_frame_sent(Self, timeout? : Int32) -> PendingEvent[WebSocketFrameSentEvent]
+pub fn WebSocket::next_socket_error(Self, timeout? : Int32) -> PendingEvent[String]
+pub fn WebSocket::on_close(Self, (Self) -> Unit) -> Subscription
+pub fn WebSocket::on_frame_received(Self, (WebSocketFrameReceivedEvent) -> Unit) -> Subscription
+pub fn WebSocket::on_frame_sent(Self, (WebSocketFrameSentEvent) -> Unit) -> Subscription
+pub fn WebSocket::on_socket_error(Self, (String) -> Unit) -> Subscription
+pub fn WebSocket::url(Self) -> String
+pub async fn WebSocket::wait_for_event(Self, String, options_or_predicate? : WebSocketWaitForEventArgOptionsOrPredicate) -> JsValue
+
+#external
+pub type WebSocketFrameReceivedEvent
+pub fn WebSocketFrameReceivedEvent::payload(Self) -> SocketPayload
+
+#external
+pub type WebSocketFrameSentEvent
+pub fn WebSocketFrameSentEvent::payload(Self) -> SocketPayload
+
+#external
+pub type WebSocketRoute
+pub async fn WebSocketRoute::close(Self, code? : Int32, reason? : String) -> Unit
+pub fn WebSocketRoute::connect_to_server(Self) -> Self
+pub fn WebSocketRoute::on_close(Self, JsFunction) -> Unit
+pub fn WebSocketRoute::on_message(Self, JsFunction) -> Unit
+pub fn WebSocketRoute::protocols(Self) -> FixedArray[String]
+pub fn WebSocketRoute::send(Self, String) -> Unit
+pub fn WebSocketRoute::send_full(Self, WebSocketRouteSendArgMessage) -> Unit
+pub fn WebSocketRoute::url(Self) -> String
+
+pub(all) enum WebSocketRouteSendArgMessage {
+  String(String)
+  Buffer(Bytes)
+}
+
+pub(all) enum WebSocketWaitForEventArgOptionsOrPredicate {
+  Function(JsFunction)
+  Record(WebSocketWaitForEventArgOptionsOrPredicateRecord)
+}
+
+#external
+pub type WebSocketWaitForEventArgOptionsOrPredicateRecord
+pub fn WebSocketWaitForEventArgOptionsOrPredicateRecord::new(predicate? : JsFunction, timeout? : Double) -> Self
+
+#external
+pub type WebStorage
+pub async fn WebStorage::clear(Self) -> Unit
+pub async fn WebStorage::get_item(Self, String) -> String?
+pub async fn WebStorage::items(Self) -> FixedArray[WebStorageItemsResultItem]
+pub async fn WebStorage::remove_item(Self, String) -> Unit
+pub async fn WebStorage::set_item(Self, String, String) -> Unit
+
+#external
+pub type WebStorageItemsResultItem
+pub fn WebStorageItemsResultItem::name(Self) -> String
+pub fn WebStorageItemsResultItem::value(Self) -> String
+
+#external
+pub type Worker
+pub async fn Worker::evaluate(Self, String, arg? : JsValue) -> JsValue
+pub async fn Worker::evaluate_full(Self, WorkerEvaluateArgPageFunction, arg? : JsValue) -> JsValue
+pub async fn Worker::evaluate_handle(Self, String, arg? : JsValue) -> JSHandle
+pub async fn Worker::evaluate_handle_full(Self, WorkerEvaluateHandleArgPageFunction, arg? : JsValue) -> JSHandle
+pub fn Worker::next_close(Self, timeout? : Int32) -> PendingEvent[Self]
+pub fn Worker::next_console(Self, timeout? : Int32) -> PendingEvent[ConsoleMessage]
+pub fn Worker::on_close(Self, (Self) -> Unit) -> Subscription
+pub fn Worker::on_console(Self, (ConsoleMessage) -> Unit) -> Subscription
+pub fn Worker::url(Self) -> String
+pub async fn Worker::wait_for_event(Self, String, options_or_predicate? : WorkerWaitForEventArgOptionsOrPredicate) -> JsValue
+
+pub(all) enum WorkerEvaluateArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum WorkerEvaluateHandleArgPageFunction {
+  Function(JsFunction)
+  String(String)
+}
+
+pub(all) enum WorkerWaitForEventArgOptionsOrPredicate {
+  Function(JsFunction)
+  Record(WorkerWaitForEventArgOptionsOrPredicateRecord)
+}
+
+#external
+pub type WorkerWaitForEventArgOptionsOrPredicateRecord
+pub fn WorkerWaitForEventArgOptionsOrPredicateRecord::new(predicate? : JsFunction, timeout? : Double) -> Self
 
 // Type aliases
 

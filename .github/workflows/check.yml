@@ -39,6 +39,7 @@ jobs:
           moon run --deny-warn tools/upstream.mbtx
           moon run --deny-warn tools/generate.mbtx --target js
           moon info
+          moon run --deny-warn tools/audit.mbtx
           moon fmt
           moon fmt tools/*.mbtx .github/scripts/*.mbtx
           git diff --exit-code

@@ -1,21 +1,26 @@
 # Compatibility
 
-The reference pair is Playwright **1.66.0** and Node **26.13.1**, using the browsers installed by that CLI on Linux. Use the package's matching browsers. The consumer installs playwright-core separately. JS is the only SDK target. The generator and TypeScript are development dependencies.
+The reference pair is Playwright **1.66.0** and Node **26.13.1** on Linux. Install matching browsers and `playwright-core` in the consuming project. JS is the only target. The optional [assertion loader](../assertions/load.mbt) uses `@playwright/test` at the same version.
+
+## Reading the inventory
+
+The [inventory](api.md) maps 656 methods, 31 properties and 58 events to the [public interface](../pkg.generated.mbti). Upstream rows include inherited members and documented overloads. The 938 public symbols include convenience signatures, additional union variants and two operations per event. The TS column counts candidate declarations by name and kind. A row does not guarantee every TypeScript overload, default, option or runtime environment has been tested.
 
 ## OpenLepus migration audit
 
-The following groups come from the browser-facing calls under `tests/e2e` on [OpenLepus a1a6946](https://github.com/openlepus/openlepus/tree/a1a6946/tests/e2e). They guide compatibility testing. See the [inventory](api.md) for each upstream member and the [public interface](../pkg.generated.mbti) for actual arguments.
+The browser calls under [OpenLepus a1a6946](https://github.com/openlepus/openlepus/tree/a1a6946/tests/e2e) guide compatibility testing. Migration remains a separate task.
 
-| Workflow | Available now | Remaining differences |
-| --- | --- | --- |
-| Forms and locators | Label, role, text, CSS, fill, select, check, click, wait and frame operations | Use locator wait_for in place of waitForSelector when only visibility matters. RegExp overloads and arbitrary filters are outside this subset. |
-| Browser state | Viewport, locale, touch, color scheme, screenshot, init script, JSON evaluation and wait_for_function | Evaluation accepts trusted expression text. Handle-valued results, exposed bindings and custom function arguments need separate adapters. |
-| HTTP and events | Request and response listeners, glob and predicate interception, one-shot routes, response waits, fulfill and abort | Use disposal for off and unroute. Header rewriting, generic EventEmitter calls, WebSockets and page.request are not covered. |
-| Timing | Install, pause, resume, fast forward, run for, fixed and system time | Time uses integer milliseconds. Clock.install uses the default start time. |
-| Files | Single path upload, download, trace and PNG bytes | Multi-file payloads, PDF, video and remote browser connections are outside the tested scope. |
+| Workflow | Available bindings | Review before migration |
+|---|---|---|
+| Forms and locators | Labels, roles, CSS, RegExp, frames, multi-value selection and actionability | Use the union variant for RegExp and arrays. Check the generated type for each overload. |
+| Browser state | Viewport, locale, storage, cookies, screenshots, handles and page evaluation | Distinguish omitted options from explicit Null. Dispose handles. Use trusted page code. |
+| HTTP and events | Request contexts, interception, WebSockets, persistent subscriptions and single-event waits | Register before the action. Settle every intercepted request. Use the error-reporting route adapter for fallible handlers. |
+| Time | Clock installation and control, timeouts, fixed time | Use integer milliseconds for short Clock signatures. |
+| Files | File paths, arrays, payloads, downloads and traces | Keep artifacts isolated. Browser-specific APIs require separate verification. |
+| Assertions | Page, locator, response and generic matchers | Load the optional package. Snapshot comparisons require runner state. |
 
-The [known limitations](known-issues.md) apply to all three engines. OpenLepus migration is tracked separately from SDK development.
+See [known limitations](known-issues.md) and the [browser test cases](../generated_test.mbt).
 
 ## Updating the baseline
 
-Change the exact npm version and lock, find its corresponding upstream commit and independently verify the archive digest. Update the pin and checksum, then use a fresh source cache. Run the [local checks](design.md#local-checks). Compare the declaration snapshot, binding inventory, generated interface and manual adapters. Investigate additions, removals, overload changes and newly required parameters before changing the supported version. Test neighboring runtimes separately before widening this compatibility statement.
+Update exact npm versions and the lockfile together. Verify the upstream revision and archive digest independently. Refresh the source cache and run the [local checks](design.md#local-checks). Review declaration, binding and compiler interface changes. Investigate additions, removals and overload changes before updating the audit count. Test neighboring runtimes separately before widening this compatibility statement.

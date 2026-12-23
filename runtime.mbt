@@ -23,14 +23,6 @@ extern "js" fn Options::put_int(
   #| (o,k,v) => {o[k]=v}
 
 ///|
-extern "js" fn Options::put_bool(
-  self : Options,
-  key : String,
-  value : Bool,
-) -> Unit =
-  #| (o,k,v) => {o[k]=v}
-
-///|
 extern "js" fn Options::put_signal(
   self : Options,
   signal : @js_async.AbortSignal,

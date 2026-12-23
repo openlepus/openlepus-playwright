@@ -1,0 +1,48 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+}
+----
+
+///|
+/// Check emitted names against the compiler's public interface. This check is
+/// independent of the emitter and runs after moon info.
+async fn main {
+  let declared : Map[String, Bool] = Map([])
+  for line in @fs.read_text("pkg.generated.mbti").split("\n") {
+    if line.has_prefix("pub fn ") || line.has_prefix("pub async fn ") {
+      let symbol = line
+        .split("fn ")
+        .drop(1)
+        .next()
+        .unwrap()
+        .split("(")
+        .next()
+        .unwrap()
+      declared[symbol.to_owned()] = true
+    }
+  }
+  let mut count = 0
+  let seen : Map[String, Bool] = Map([])
+  for line in @fs.read_text("docs/api.md").split("\n") {
+    if !line.has_prefix("| ") || line.has_prefix("| Class |") {
+      continue
+    }
+    let cells = line.split(" | ").to_array()
+    guard cells.length() == 6 && cells[4] != "0" else {
+      fail("Invalid declaration row " + line.to_owned())
+    }
+    for symbol in cells[3].split(", ") {
+      let key = symbol.to_owned()
+      guard declared.contains(key) && !seen.contains(key) else {
+        fail("Missing or repeated public binding " + key)
+      }
+      seen[key] = true
+    }
+    count += 1
+  }
+  guard count == 745 else { fail("Review pinned JS inventory size \{count}") }
+  println(
+    "Verified \{count} Documentation members against \{seen.length()} public symbols",
+  )
+}
