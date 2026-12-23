@@ -6,16 +6,17 @@ Write browser tests in MoonBit and let the official Playwright runtime drive Chr
 
 ```moonbit
 async test "reader" {
-  @playwright.with_browser(async fn(browser) {
-    browser.with_page(async fn(page) {
-      page.set_content("<title>Ready</title>")
-      assert_eq(page.title(), "Ready")
-    })
-  })
+  let session = @playwright.launch()
+  defer session.close()
+  let page = session.page()
+  page.set_content("<title>Ready</title>")
+  assert_eq(page.title(), "Ready")
 }
 ```
 
-MoonBit waits for each async call automatically. See the [sequential example](examples/testing/reader_test.mbt) for an event captured before a click and consumed afterwards. After running the quick start, the local inventory in `docs/api.md` maps all 745 JS Documentation members to public methods and records native payload types. Optional assertions require `@playwright/test@1.66.0`.
+MoonBit waits for each async call automatically. A session starts headless Chromium with an isolated context and a ready page. Deferred cleanup waits for the context and browser to close on success, failure or cancellation. The [API guide](README.mbt.md) shows how to choose another engine, locale or viewport.
+
+See the [sequential example](examples/testing/reader_test.mbt) for an event captured before a click and consumed afterwards. After running the quick start, the local inventory in `docs/api.md` maps all 745 JS Documentation members to public methods and records native payload types. Optional assertions require `@playwright/test@1.66.0`.
 
 This is a pre-release checkout of `openlepus/playwright`. The [quick start](examples/getting_started/README.md) runs directly from source. See [request mocking](examples/network_mocking/README.md), [virtual time](examples/virtual_clock/README.md), [screenshots](examples/screenshots/README.md) and [testing](examples/testing/README.md).
 

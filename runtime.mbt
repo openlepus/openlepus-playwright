@@ -51,27 +51,3 @@ pub async fn Engine::driver(self : Engine) -> BrowserType {
     },
   ).wait()
 }
-
-///|
-/// Close the browser on normal return, error or cancellation.
-pub async fn[T] with_browser(
-  run : async (Browser) -> T,
-  engine~ : Engine = Chromium,
-  headless~ : Bool = true,
-  executable_path? : String,
-) -> T {
-  let b = engine.driver().launch(headless~, executable_path?)
-  defer @async.protect_from_cancel(() => b.close())
-  run(b)
-}
-
-///|
-pub async fn[T] Browser::with_page(
-  self : Browser,
-  run : async (Page) -> T,
-  locale? : String,
-) -> T {
-  let context = self.new_context(locale?)
-  defer @async.protect_from_cancel(() => context.close())
-  run(context.new_page())
-}

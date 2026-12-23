@@ -6,14 +6,15 @@
 
 ```moonbit
 async test "页面标题" {
-  @playwright.with_browser(async fn(browser) {
-    browser.with_page(async fn(page) {
-      page.set_content("<title>就绪</title>")
-      assert_eq(page.title(), "就绪")
-    })
-  })
+  let session = @playwright.launch()
+  defer session.close()
+  let page = session.page()
+  page.set_content("<title>就绪</title>")
+  assert_eq(page.title(), "就绪")
 }
 ```
+
+`launch()` 默认启动无头 Chromium，创建隔离的浏览器上下文并打开一个页面。紧接着写 `defer session.close()`，即使测试失败或被取消，也会等上下文和浏览器关闭。可以用 `session.context().new_page()` 打开同一上下文中的另一个页面，用 `session.browser()` 访问浏览器。[API 指南](README.mbt.md)中有切换浏览器、语言和视口大小的示例。
 
 `openlepus/playwright` 尚未发布。请先按[快速开始](examples/getting_started/README.md)从源码运行，再参考[网络拦截](examples/network_mocking/README.md)、[虚拟时钟](examples/virtual_clock/README.md)、[截图](examples/screenshots/README.md)和[测试](examples/testing/README.md)。
 

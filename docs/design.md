@@ -14,6 +14,8 @@ The JS package delegates actions and protocol handling to the installed Playwrig
 
 ## Lifetime
 
+Use [Session](../session.mbt) for sequential tests. Launch acquires a browser, a context and a page in order. A cancellation checkpoint follows each acquisition so a cancelled caller cannot leak a handle while waiting on an uninterruptible Promise. Deferred cleanup releases partial acquisitions in reverse order. A successful launch transfers ownership to the session. Its non-cancellable close serializes callers and attempts browser shutdown even if context cleanup fails.
+
 Browser contexts isolate storage. Close them and their parent browsers in protected deferred cleanup. For methods declaring a signal, waiting on a JS promise installs an AbortController and propagates task cancellation. For other operations the underlying promise may run until completion or Playwright timeout. Prefer bounded timeouts. A listener token unregisters its own function. Disposing a route stops future matches. A callback already running can continue until it returns. Collect errors explicitly in asynchronous handlers.
 
 ## Local checks

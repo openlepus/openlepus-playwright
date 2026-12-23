@@ -1,5 +1,6 @@
 import {
   "openlepus/playwright",
+  "moonbitlang/async",
 }
 
 pkgtype(kind: "executable")
