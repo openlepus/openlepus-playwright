@@ -5,20 +5,34 @@ Typed browser automation for the MoonBit JS target. Install `playwright-core@1.6
 ```moonbit nocheck
 ///|
 async test "query by label" {
-  @playwright.with_browser(engine=Chromium, async fn(browser) {
-    browser.with_page(async fn(page) {
-      page.set_content("<label>Name<input></label>")
-      let field = page.get_by_label("Name")
-      field.fill("Ada")
-      assert_eq(field.input_value(), "Ada")
-    })
-  })
+  let session = @playwright.launch()
+  defer session.close()
+  let page = session.page()
+  page.set_content("<label>Name<input></label>")
+  let field = page.get_by_label("Name")
+  field.fill("Ada")
+  assert_eq(field.input_value(), "Ada")
 }
 ```
 
 ## Ownership
 
-`with_browser` closes its browser on return, error or cancellation. `Browser::with_page` creates an isolated context and closes the context and its pages. Use `Engine::driver` and `BrowserType::launch` for manual ownership. Protect asynchronous cleanup with `@async.protect_from_cancel`. Keep handle use inside its owner’s lifetime.
+`@playwright.launch()` starts headless Chromium with a fresh context and one ready page. Register `defer session.close()` immediately. It waits for context cleanup and browser shutdown even when a test fails or is cancelled. Repeated closes are safe.
+
+```moonbit nocheck
+///|
+async test "custom viewport" {
+  let session = @playwright.launch(engine=Firefox, locale="fr-FR", viewport={
+    width: 415,
+    height: 720,
+  })
+  defer session.close()
+  let page = session.page()
+  assert_eq(page.viewport_size().unwrap().width(), 415)
+}
+```
+
+`session.page()` always returns the initial page. Open another tab with `session.context().new_page()`. Use `session.browser()` for other isolated contexts. For a custom browser, pass `executable_path`, `headless` or `has_touch` to launch. The lower-level `Engine::driver` and `BrowserType::launch` remain available for manual ownership.
 
 ## Network and events
 
@@ -27,9 +41,9 @@ MoonBit implicitly waits at each async call. For one event, register before the 
 ```moonbit nocheck
 ///|
 async test "sequential browser actions" {
-  let browser = @playwright.Engine::Chromium.driver().launch(headless=true)
-  defer @async.protect_from_cancel(() => browser.close())
-  let page = browser.new_page()
+  let session = @playwright.launch()
+  defer session.close()
+  let page = session.page()
   page.set_content("<button onclick=\"console.log('saved')\">Save</button>")
   let saved = page.next_console(timeout=5000)
   defer saved.cancel()

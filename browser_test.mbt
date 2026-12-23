@@ -12,34 +12,28 @@ fn test_engine() -> @playwright.Engine {
 }
 
 ///|
-async fn on_page(run : async (@playwright.Page) -> Unit) -> Unit {
+async test "navigation, nullable attributes, locale and form controls" {
   browser_slots.acquire()
   defer browser_slots.release()
-  @playwright.with_browser(engine=test_engine(), async fn(b) {
-    b.with_page(run, locale="zh-CN")
-  })
-}
-
-///|
-async test "navigation, nullable attributes, locale and form controls" {
-  on_page(async fn(p) {
-    p.set_viewport_size(width=320, height=740)
-    let _ = p.goto("data:text/html,<title>Test</title>")
-    assert_eq(p.title(), "Test")
-    let _ = p.reload()
-    p.set_content(
-      "<label>名字<input></label><button onclick=\"document.title=innerWidth+'x'+innerHeight+document.querySelector('input').value\">保存</button>",
-    )
-    let field = p.get_by_label("名字")
-    field.fill("中文 input")
-    assert_eq(field.input_value(), "中文 input")
-    assert_eq(field.get_attribute("missing"), None)
-    let button = p.get_by_text("保存", exact=true)
-    assert_eq(button.count(), 1)
-    assert_eq(button.text_content(), Some("保存"))
-    button.click(timeout=3000)
-    assert_eq(p.title(), "320x740中文 input")
-  })
+  let session = @playwright.launch(engine=test_engine(), locale="zh-CN")
+  defer session.close()
+  let p = session.page()
+  p.set_viewport_size(width=320, height=740)
+  let _ = p.goto("data:text/html,<title>Test</title>")
+  assert_eq(p.title(), "Test")
+  let _ = p.reload()
+  p.set_content(
+    "<label>名字<input></label><button onclick=\"document.title=innerWidth+'x'+innerHeight+document.querySelector('input').value\">保存</button>",
+  )
+  let field = p.get_by_label("名字")
+  field.fill("中文 input")
+  assert_eq(field.input_value(), "中文 input")
+  assert_eq(field.get_attribute("missing"), None)
+  let button = p.get_by_text("保存", exact=true)
+  assert_eq(button.count(), 1)
+  assert_eq(button.text_content(), Some("保存"))
+  button.click(timeout=3000)
+  assert_eq(p.title(), "320x740中文 input")
 }
 
 ///|
@@ -54,45 +48,82 @@ async fn click_error(l : @playwright.Locator) -> String {
 
 ///|
 async test "actionability, strictness and delayed enablement" {
-  on_page(async fn(p) {
-    p.set_content(
-      "<button hidden>hidden</button><button disabled>disabled</button>",
-    )
-    assert_true(click_error(p.locator("#absent")).contains("Timeout"))
-    assert_true(click_error(p.locator("button").first()).contains("Timeout"))
-    assert_true(click_error(p.locator("button").last()).contains("Timeout"))
-    assert_true(click_error(p.locator("button")).contains("strict mode"))
-    p.set_content(
-      "<button disabled onclick=\"document.title='clicked'\">go</button><script>setTimeout(()=>document.querySelector('button').disabled=false,150)</script>",
-    )
-    p.locator("button").click(timeout=3000)
-    assert_eq(p.title(), "clicked")
-  })
+  browser_slots.acquire()
+  defer browser_slots.release()
+  let session = @playwright.launch(engine=test_engine(), locale="zh-CN")
+  defer session.close()
+  let p = session.page()
+  p.set_content(
+    "<button hidden>hidden</button><button disabled>disabled</button>",
+  )
+  assert_true(click_error(p.locator("#absent")).contains("Timeout"))
+  assert_true(click_error(p.locator("button").first()).contains("Timeout"))
+  assert_true(click_error(p.locator("button").last()).contains("Timeout"))
+  assert_true(click_error(p.locator("button")).contains("strict mode"))
+  p.set_content(
+    "<button disabled onclick=\"document.title='clicked'\">go</button><script>setTimeout(()=>document.querySelector('button').disabled=false,150)</script>",
+  )
+  p.locator("button").click(timeout=3000)
+  assert_eq(p.title(), "clicked")
 }
 
 ///|
-async test "failure closes browser and cancellation closes the page" {
+async test "session owns the ready page, additional pages and browser" {
+  browser_slots.acquire()
+  defer browser_slots.release()
+  let session = @playwright.launch(
+    engine=test_engine(),
+    headless=true,
+    locale="fr-FR",
+    viewport={ width: 415, height: 720, },
+  )
+  defer session.close()
+  let page = session.page()
+  page.set_content("<title>owned</title>")
+  assert_eq(session.page().title(), "owned")
+  assert_eq(page.evaluate("navigator.language"), "fr-FR")
+  assert_eq(page.viewport_size().unwrap().width(), 415)
+  let sibling = session.context().new_page()
+  assert_eq(session.context().pages().length(), 2)
+  session.close()
+  assert_true(page.is_closed())
+  assert_true(sibling.is_closed())
+  assert_false(session.browser().is_connected())
+  session.close()
+}
+
+///|
+async test "defer releases the session on a test error" {
   browser_slots.acquire()
   defer browser_slots.release()
   let mut observed : @playwright.Browser? = None
   let failed = try {
-    @playwright.with_browser(engine=test_engine(), async fn(b) {
-      observed = Some(b)
-      let mut page : @playwright.Page? = None
-      let result = @async.with_timeout_opt(1200, async fn() {
-        b.with_page(async fn(p) {
-          page = Some(p)
-          p.locator("#never").click(timeout=15000)
-        })
-      })
-      guard result is None else { fail("did not cancel") }
-      guard page is Some(p) && p.is_closed() else { fail("page still open") }
-      fail("intentional failure")
-    })
-    false
+    let session = @playwright.launch(engine=test_engine())
+    defer session.close()
+    observed = Some(session.browser())
+    fail("intentional failure")
   } catch {
     e => e.to_string().contains("intentional failure")
   }
   assert_true(failed)
   assert_false(observed.unwrap().is_connected())
+}
+
+///|
+async test "cancelled action still awaits session cleanup" {
+  browser_slots.acquire()
+  defer browser_slots.release()
+  let session = @playwright.launch(engine=test_engine())
+  async fn action() -> Bool {
+    defer session.close()
+    session.page().locator("#never").click(timeout=15000)
+    false
+  }
+  async fn cancel_after_start() -> Bool {
+    @async.pause()
+    true
+  }
+  assert_true(@async.any([action, cancel_after_start]))
+  assert_true(session.page().is_closed())
+  assert_false(session.browser().is_connected())
 }
