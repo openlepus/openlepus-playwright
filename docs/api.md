@@ -2,7 +2,7 @@
 
 Official documentation filtered for JavaScript. Generated and adapted rows describe selected signatures only. See pkg.generated.mbti for supported arguments. Unbound rows have no public binding. TS counts matching declarations by name and kind, including overloads.
 
-118 generated and 16 adapted of 745 members.
+118 generated and 17 adapted of 745 members.
 
 | Class | Kind | Member | Binding | TS |
 |---|---|---|---|---|
@@ -50,24 +50,24 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | Browser | method | stopTracing | Unbound | 1 |
 | Browser | method | unbind | Unbound | 1 |
 | Browser | method | version | Unbound | 1 |
-| BrowserContext | event | backgroundPage | Unbound | 0 |
+| BrowserContext | event | backgroundPage | Unbound | 1 |
 | BrowserContext | event | close | Unbound | 1 |
 | BrowserContext | event | console | Unbound | 1 |
 | BrowserContext | event | dialog | Unbound | 1 |
-| BrowserContext | event | dialogClosed | Unbound | 0 |
+| BrowserContext | event | dialogClosed | Unbound | 1 |
 | BrowserContext | event | download | Unbound | 1 |
-| BrowserContext | event | frameAttached | Unbound | 0 |
-| BrowserContext | event | frameDetached | Unbound | 0 |
-| BrowserContext | event | frameNavigated | Unbound | 0 |
+| BrowserContext | event | frameAttached | Unbound | 1 |
+| BrowserContext | event | frameDetached | Unbound | 1 |
+| BrowserContext | event | frameNavigated | Unbound | 1 |
 | BrowserContext | event | page | Unbound | 1 |
-| BrowserContext | event | pageClose | Unbound | 0 |
-| BrowserContext | event | pageLoad | Unbound | 0 |
+| BrowserContext | event | pageClose | Unbound | 1 |
+| BrowserContext | event | pageLoad | Unbound | 1 |
 | BrowserContext | event | request | Unbound | 1 |
-| BrowserContext | event | requestFailed | Unbound | 0 |
-| BrowserContext | event | requestFinished | Unbound | 0 |
+| BrowserContext | event | requestFailed | Unbound | 1 |
+| BrowserContext | event | requestFinished | Unbound | 1 |
 | BrowserContext | event | response | Unbound | 1 |
-| BrowserContext | event | serviceWorker | Unbound | 0 |
-| BrowserContext | event | webError | Unbound | 0 |
+| BrowserContext | event | serviceWorker | Unbound | 1 |
+| BrowserContext | event | webError | Unbound | 1 |
 | BrowserContext | method | addCookies | Unbound | 1 |
 | BrowserContext | method | addInitScript | Unbound | 1 |
 | BrowserContext | method | backgroundPages | Unbound | 1 |
@@ -142,7 +142,7 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | Credentials | method | delete | Unbound | 1 |
 | Credentials | method | get | Unbound | 1 |
 | Credentials | method | install | Unbound | 1 |
-| Debugger | event | pausedStateChanged | Unbound | 0 |
+| Debugger | event | pausedStateChanged | Unbound | 1 |
 | Debugger | method | next | Unbound | 1 |
 | Debugger | method | pausedDetails | Unbound | 1 |
 | Debugger | method | requestPause | Unbound | 1 |
@@ -448,21 +448,21 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | Page | event | console | Adapted | 1 |
 | Page | event | crash | Unbound | 1 |
 | Page | event | dialog | Adapted | 1 |
-| Page | event | dialogClosed | Unbound | 0 |
-| Page | event | DOMContentLoaded | Unbound | 0 |
+| Page | event | dialogClosed | Unbound | 1 |
+| Page | event | DOMContentLoaded | Unbound | 1 |
 | Page | event | download | Adapted | 1 |
-| Page | event | fileChooser | Unbound | 0 |
-| Page | event | frameAttached | Unbound | 0 |
-| Page | event | frameDetached | Unbound | 0 |
-| Page | event | frameNavigated | Unbound | 0 |
+| Page | event | fileChooser | Unbound | 1 |
+| Page | event | frameAttached | Unbound | 1 |
+| Page | event | frameDetached | Unbound | 1 |
+| Page | event | frameNavigated | Unbound | 1 |
 | Page | event | load | Unbound | 1 |
-| Page | event | pageError | Unbound | 0 |
+| Page | event | pageError | Adapted | 1 |
 | Page | event | popup | Unbound | 1 |
 | Page | event | request | Adapted | 1 |
-| Page | event | requestFailed | Unbound | 0 |
-| Page | event | requestFinished | Unbound | 0 |
+| Page | event | requestFailed | Unbound | 1 |
+| Page | event | requestFinished | Unbound | 1 |
 | Page | event | response | Adapted | 1 |
-| Page | event | webSocket | Unbound | 0 |
+| Page | event | webSocket | Unbound | 1 |
 | Page | event | worker | Unbound | 1 |
 | Page | method | $ | Unbound | 2 |
 | Page | method | $$ | Unbound | 2 |
@@ -669,9 +669,9 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | WebMCP | method | callTool | Unbound | 1 |
 | WebMCP | method | tools | Unbound | 1 |
 | WebSocket | event | close | Unbound | 1 |
-| WebSocket | event | frameReceived | Unbound | 0 |
-| WebSocket | event | frameSent | Unbound | 0 |
-| WebSocket | event | socketError | Unbound | 0 |
+| WebSocket | event | frameReceived | Unbound | 1 |
+| WebSocket | event | frameSent | Unbound | 1 |
+| WebSocket | event | socketError | Unbound | 1 |
 | WebSocket | method | isClosed | Unbound | 1 |
 | WebSocket | method | url | Unbound | 1 |
 | WebSocket | method | waitForEvent | Unbound | 4 |
@@ -711,7 +711,7 @@ Official documentation filtered for JavaScript. Generated and adapted rows descr
 | Android | method | launchServer | Unbound | 1 |
 | Android | method | setDefaultTimeout | Unbound | 1 |
 | AndroidDevice | event | close | Unbound | 1 |
-| AndroidDevice | event | webView | Unbound | 0 |
+| AndroidDevice | event | webView | Unbound | 1 |
 | AndroidDevice | method | close | Unbound | 1 |
 | AndroidDevice | method | drag | Unbound | 1 |
 | AndroidDevice | method | fill | Unbound | 1 |

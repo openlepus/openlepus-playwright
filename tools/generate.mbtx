@@ -40,7 +40,7 @@ extern "js" fn load() -> @js_async.Promise[FixedArray[Member]] =
   #|   for(const c of api.classesArray) for(const m of c.membersArray) {
   #|     const members = byClass.get(c.name) || []
   #|     const matches = members.filter(x=>m.kind==="event"
-  #|       ? x.name?.getText()==="on" && x.parameters[0]?.type?.literal?.text===m.alias
+  #|       ? x.name?.getText()==="on" && x.parameters[0]?.type?.literal?.text===m.alias.toLowerCase()
   #|       : x.name?.getText()===m.alias && (m.kind==="property" ? ts.isPropertySignature(x)
   #|         : ts.isMethodSignature(x) && m.async===x.type.getText().startsWith("Promise<")))
   #|     const sig = matches.map(x=>x.getText().replace(/\/\*[\s\S]*?\*\//g,"").replace(/\s+/g," ")).join("\n")
@@ -336,7 +336,7 @@ async fn main {
       None =>
         if kind(m) == "event" &&
           cls(m) == "Page" &&
-          ["dialog", "request", "response", "console", "download", "pageerror"].contains(
+          ["dialog", "request", "response", "console", "download", "pageError"].contains(
             name(m),
           ) {
           guard sig != "" else { fail("Missing event: " + key) }

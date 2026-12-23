@@ -163,8 +163,16 @@ pub fn Page::keyboard(Self) -> Keyboard
 pub fn Page::locator(Self, String) -> Locator
 pub fn Page::main_frame(Self) -> Frame
 pub fn Page::mouse(Self) -> Mouse
+pub fn Page::on_console(Self, (ConsoleMessage) -> Unit) -> Subscription
+pub fn Page::on_dialog(Self, async (Dialog) -> Unit, on_error~ : (String) -> Unit) -> Subscription
+pub fn Page::on_download(Self, (Download) -> Unit) -> Subscription
+pub fn Page::on_page_error(Self, (String) -> Unit) -> Subscription
+pub fn Page::on_request(Self, (Request) -> Unit) -> Subscription
+pub fn Page::on_response(Self, (Response) -> Unit) -> Subscription
 pub async fn Page::press(Self, String, String, delay? : Int32, timeout? : Int32) -> Unit
 pub async fn Page::reload(Self) -> Response?
+pub async fn Page::route(Self, String, async (Route) -> Unit, times? : Int32, on_error~ : (String) -> Unit) -> Disposable
+pub async fn Page::route_where(Self, (String) -> Bool, async (Route) -> Unit, on_error~ : (String) -> Unit) -> Disposable
 pub async fn Page::screenshot(Self, full_page? : Bool, path? : String, timeout? : Int32) -> Bytes
 pub async fn Page::set_content(Self, String, timeout? : Int32) -> Unit
 pub fn Page::set_default_timeout(Self, Double) -> Unit
@@ -172,8 +180,10 @@ pub async fn Page::set_viewport_size(Self, width~ : Int32, height~ : Int32) -> U
 pub async fn Page::title(Self) -> String
 pub fn Page::touchscreen(Self) -> Touchscreen
 pub fn Page::url(Self) -> String
+pub async fn Page::wait_for_download(Self, timeout? : Int32) -> Download
 pub async fn Page::wait_for_request(Self, String, timeout? : Int32) -> Request
 pub async fn Page::wait_for_response(Self, String, timeout? : Int32) -> Response
+pub async fn Page::wait_for_response_where(Self, (Response) -> Bool, timeout? : Int32) -> Response
 pub async fn Page::wait_for_url(Self, String, timeout? : Int32) -> Unit
 
 #external
@@ -197,7 +207,12 @@ pub fn Response::url(Self) -> String
 pub type Route
 pub async fn Route::abort(Self) -> Unit
 pub async fn Route::continue_(Self) -> Unit
+pub async fn Route::fulfill(Self, status? : Int32, body? : String, content_type? : String) -> Unit
 pub fn Route::request(Self) -> Request
+
+#external
+pub type Subscription
+pub fn Subscription::dispose(Self) -> Unit
 
 #external
 pub type Touchscreen
