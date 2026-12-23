@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   verify:
-    if: github.repository == 'openlepus/playwright' && github.ref == 'refs/heads/main'
+    if: github.repository == 'openlepus/openlepus-playwright' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/check.yml
 
   release:

@@ -1,0 +1,60 @@
+----
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+}
+----
+
+///|
+/// Verify the exact archive from moon package with a separate module.
+async fn main {
+  let archives = @fs.readdir("_build/publish").filter(s => s.has_suffix(".zip"))
+  guard archives.length() == 1 else { fail("Expected one source archive") }
+  let dir = ".local/consumer"
+  if @fs.exists(dir) {
+    @fs.remove(dir, recursive=true)
+  }
+  @fs.mkdir(dir + "/app", recursive=true)
+  let _ = @process.run("unzip", [
+    "-q",
+    "_build/publish/" + archives[0],
+    "-d",
+    dir + "/sdk",
+  ])
+  let files = @fs.readdir(dir + "/sdk", include_hidden=true)
+  for file in files {
+    guard [
+        "moon.mod", "moon.pkg", "LICENSE", "NOTICE", "README.mbt.md", "pkg.generated.mbti",
+      ].contains(file) ||
+      file.has_suffix(".mbt") else {
+      fail("Unexpected archive entry " + file)
+    }
+  }
+  for
+    file in [
+      "LICENSE", "NOTICE", "README.mbt.md", "pkg.generated.mbti", "api.generated.mbt",
+    ] {
+    guard files.contains(file) else { fail("Missing archive entry " + file) }
+  }
+  @fs.write_text(dir + "/moon.work", "members = [\"./sdk\", \"./app\"]\n")
+  @fs.write_text(
+    dir + "/app/moon.mod",
+    (
+      #|name = "example/consumer"
+      #|preferred_target = "js"
+      #|import { "openlepus/playwright@0.1.0", "moonbitlang/async@0.22.11", }
+    ),
+  )
+  for file in ["moon.pkg", "reader_test.mbt"] {
+    @fs.write_text(
+      dir + "/app/" + file,
+      @fs.read_text("examples/testing/" + file),
+    )
+  }
+  let result = @process.run(
+    "moon",
+    ["test", "--target", "js", "--deny-warn", "-v"],
+    cwd=dir + "/app",
+  )
+  guard result.exit_code == 0 else { fail("Consumer failed") }
+}

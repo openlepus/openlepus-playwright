@@ -1,0 +1,66 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      PW_ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+        with:
+          version: stable
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+      - run: moon update
+      - run: npm ci --ignore-scripts
+      - run: node node_modules/playwright-core/cli.js install --with-deps ${{ matrix.engine }}
+      - name: Regenerate and verify the public interface
+        if: matrix.engine == 'chromium'
+        run: |
+          moon run --deny-warn tools/upstream.mbtx
+          moon run --deny-warn tools/generate.mbtx --target js
+          moon info
+          moon fmt
+          moon fmt tools/*.mbtx .github/scripts/*.mbtx
+          git diff --exit-code
+          test -z "$(git ls-files --others --exclude-standard)"
+      - run: moon check --target js --deny-warn
+      - run: moon test --target js --deny-warn -p openlepus/playwright -v
+      - name: Examples, coverage and isolated consumer
+        if: matrix.engine == 'chromium'
+        run: |
+          moon run examples/getting_started --target js --deny-warn
+          moon run examples/screenshots --target js --deny-warn
+          moon run examples/virtual_clock --target js --deny-warn
+          moon run examples/network_mocking --target js --deny-warn
+          moon coverage clean
+          moon test --target js --deny-warn --release --enable-coverage
+          moon coverage report -f summary
+          moon run --deny-warn .github/scripts/package.mbtx
+          moon run --deny-warn tools/consumer.mbtx
+  required:
+    name: Required checks
+    needs: browser
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "${{ needs.browser.result }}" = success

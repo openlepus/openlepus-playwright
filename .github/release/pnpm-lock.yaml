@@ -165,13 +165,16 @@ settings:
 overrides:
   semantic-release>@semantic-release/npm: '-'
 
+patchedDependencies:
+  '@semantic-release/core@1.0.0': 44de584290c17422ee34c95ad4bc4377248b0c346f1ce115c370c7b19c2bac14
+
 importers:
 
   .:
     devDependencies:
       '@semantic-release/exec':
         specifier: 8.0.0
-        version: 8.0.0(@semantic-release/core@1.0.0(supports-color@7.2.0))(supports-color@7.2.0)
+        version: 8.0.0(@semantic-release/core@1.0.0(patch_hash=44de584290c17422ee34c95ad4bc4377248b0c346f1ce115c370c7b19c2bac14)(supports-color@7.2.0))(supports-color@7.2.0)
       conventional-changelog-conventionalcommits:
         specifier: 10.4.1
         version: 10.4.1
@@ -1226,9 +1229,9 @@ snapshots:
 
   '@sec-ant/readable-stream@0.4.1': {}
 
-  '@semantic-release/commit-analyzer@14.0.0(@semantic-release/core@1.0.0(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@semantic-release/commit-analyzer@14.0.0(@semantic-release/core@1.0.0(patch_hash=44de584290c17422ee34c95ad4bc4377248b0c346f1ce115c370c7b19c2bac14)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
-      '@semantic-release/core': 1.0.0(supports-color@7.2.0)
+      '@semantic-release/core': 1.0.0(patch_hash=44de584290c17422ee34c95ad4bc4377248b0c346f1ce115c370c7b19c2bac14)(supports-color@7.2.0)
       conventional-changelog-angular: 9.4.1
       conventional-changelog-conventionalcommits: 10.4.1
       conventional-commits-filter: 6.0.1
@@ -1240,9 +1243,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@semantic-release/core@1.0.0(supports-color@7.2.0)':
+  '@semantic-release/core@1.0.0(patch_hash=44de584290c17422ee34c95ad4bc4377248b0c346f1ce115c370c7b19c2bac14)(supports-color@7.2.0)':
     dependencies:
-      '@semantic-release/commit-analyzer': 14.0.0(@semantic-release/core@1.0.0(supports-color@7.2.0))(supports-color@7.2.0)
+      '@semantic-release/commit-analyzer': 14.0.0(@semantic-release/core@1.0.0(patch_hash=44de584290c17422ee34c95ad4bc4377248b0c346f1ce115c370c7b19c2bac14)(supports-color@7.2.0))(supports-color@7.2.0)
       '@semantic-release/error': 4.0.0
       aggregate-error: 5.1.0
       cosmiconfig: 10.0.1
@@ -1268,9 +1271,9 @@ snapshots:
 
   '@semantic-release/error@4.0.0': {}
 
-  '@semantic-release/exec@8.0.0(@semantic-release/core@1.0.0(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@semantic-release/exec@8.0.0(@semantic-release/core@1.0.0(patch_hash=44de584290c17422ee34c95ad4bc4377248b0c346f1ce115c370c7b19c2bac14)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
-      '@semantic-release/core': 1.0.0(supports-color@7.2.0)
+      '@semantic-release/core': 1.0.0(patch_hash=44de584290c17422ee34c95ad4bc4377248b0c346f1ce115c370c7b19c2bac14)(supports-color@7.2.0)
       '@semantic-release/error': 4.0.0
       aggregate-error: 3.1.0
       debug: 4.4.3(supports-color@7.2.0)
@@ -1304,9 +1307,9 @@ snapshots:
       - kerberos
       - supports-color
 
-  '@semantic-release/release-notes-generator@15.0.1(@semantic-release/core@1.0.0(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@semantic-release/release-notes-generator@15.0.1(@semantic-release/core@1.0.0(patch_hash=44de584290c17422ee34c95ad4bc4377248b0c346f1ce115c370c7b19c2bac14)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
-      '@semantic-release/core': 1.0.0(supports-color@7.2.0)
+      '@semantic-release/core': 1.0.0(patch_hash=44de584290c17422ee34c95ad4bc4377248b0c346f1ce115c370c7b19c2bac14)(supports-color@7.2.0)
       conventional-changelog-angular: 9.4.1
       conventional-changelog-conventionalcommits: 10.4.1
       conventional-changelog-writer: 9.3.0
@@ -1900,10 +1903,10 @@ snapshots:
 
   semantic-release@26.0.2(supports-color@7.2.0):
     dependencies:
-      '@semantic-release/commit-analyzer': 14.0.0(@semantic-release/core@1.0.0(supports-color@7.2.0))(supports-color@7.2.0)
-      '@semantic-release/core': 1.0.0(supports-color@7.2.0)
+      '@semantic-release/commit-analyzer': 14.0.0(@semantic-release/core@1.0.0(patch_hash=44de584290c17422ee34c95ad4bc4377248b0c346f1ce115c370c7b19c2bac14)(supports-color@7.2.0))(supports-color@7.2.0)
+      '@semantic-release/core': 1.0.0(patch_hash=44de584290c17422ee34c95ad4bc4377248b0c346f1ce115c370c7b19c2bac14)(supports-color@7.2.0)
       '@semantic-release/github': 12.0.11(semantic-release@26.0.2(supports-color@7.2.0))(supports-color@7.2.0)
-      '@semantic-release/release-notes-generator': 15.0.1(@semantic-release/core@1.0.0(supports-color@7.2.0))(supports-color@7.2.0)
+      '@semantic-release/release-notes-generator': 15.0.1(@semantic-release/core@1.0.0(patch_hash=44de584290c17422ee34c95ad4bc4377248b0c346f1ce115c370c7b19c2bac14)(supports-color@7.2.0))(supports-color@7.2.0)
       debug: 4.4.3(supports-color@7.2.0)
       execa: 10.2.1
       find-versions: 6.0.0

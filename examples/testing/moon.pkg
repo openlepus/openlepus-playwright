@@ -1,0 +1,6 @@
+import {
+  "openlepus/playwright",
+  "moonbitlang/async",
+} for "test"
+
+supported_targets = "js"

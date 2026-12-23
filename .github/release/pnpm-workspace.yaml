@@ -5,3 +5,7 @@ nodeLinker: hoisted
 # brings its own npm CLI with a separate set of bundled dependencies.
 overrides:
   "semantic-release>@semantic-release/npm": "-"
+
+# Start at 0.1.0 without inventing a historical release tag.
+patchedDependencies:
+  "@semantic-release/core@1.0.0": first-release.patch

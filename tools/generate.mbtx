@@ -6,6 +6,7 @@ import {
 ----
 
 // Only this adapter knows the upstream documentation and TypeScript AST shapes.
+
 ///|
 #external
 type Member
