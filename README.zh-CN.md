@@ -23,3 +23,5 @@ async test "页面标题" {
 按快速开始生成的本地接口清单 `docs/api.md` 列出全部 745 条 JS 文档成员对应的公开方法，并标明使用 JS 原生值的场景。可选断言包依赖 `@playwright/test@1.66.0`。生成数量不代表实际浏览器测试覆盖率。
 
 升级前请查看[兼容性说明](docs/compatibility.md)。开发、评审和发布流程见[贡献指南](CONTRIBUTING.md)。
+
+通过[具名探针](README.mbt.md#named-page-probes)调用页面中编译好的 MoonBit 函数、等待条件并测量布局。参数单独传递，无需把测试数据拼接成脚本。

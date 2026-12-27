@@ -21,3 +21,5 @@ See the [sequential example](examples/testing/reader_test.mbt) for an event capt
 This is a pre-release checkout of `openlepus/playwright`. The [quick start](examples/getting_started/README.md) runs directly from source. See [request mocking](examples/network_mocking/README.md), [virtual time](examples/virtual_clock/README.md), [screenshots](examples/screenshots/README.md) and [testing](examples/testing/README.md).
 
 Read the [compatibility notes](docs/compatibility.md) before upgrading. See [Contributing](CONTRIBUTING.md) for the review and release process.
+
+Use [named probes](README.mbt.md#named-page-probes) to call compiled MoonBit functions in the page, wait for conditions and measure layout without assembling scripts from test data.
