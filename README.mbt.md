@@ -70,6 +70,6 @@ Use `page.install_probe(path)` before navigation to register a compiled browser 
 
 `page.call_probe(name, args=[...])` invokes one trusted global property as a function. `page.read_global(name)` reads a property. Both await promises and return JSON, mapping undefined to null. Names are literal keys. Pass data separately, including quotes and newlines. Use `page.wait_for_probe(name, args=[...], timeout=5000)` with a repeatable predicate. It releases the result handle. Cancelling a wait does not undo actions that page code already performed.
 
-`locator.call_probe(name, arg=value)` passes the matched element followed by a JsValue. `call_probe_all` passes the entire matching array in document order. The result is a JsValue. Keep element-specific rules in the browser script.
+`locator.call_probe(name, arg=value)` passes the matched element followed by a JsValue. `call_probe_all` passes the entire matching array in document order. Use `ElementHandle::call_probe` to inspect the original node after a DOM update. The result is a JsValue. Keep element-specific rules in the browser script.
 
 `page.viewport_metrics()` samples CSS widths, scroll position and the first image's natural width in one turn. `page.scroll_to(x, y)` uses CSS pixels. `page.navigation_timing()` returns the page clock, document time origin and optional negotiated protocol.

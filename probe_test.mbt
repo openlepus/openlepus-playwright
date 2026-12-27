@@ -10,6 +10,7 @@ async test "named probes keep arguments as data across reloads" {
     (
       #|globalThis.echoProbe = async (...values) => values;
       #|globalThis.matchesProbe = (el, arg) => el.textContent === arg;
+      #|globalThis.attachedProbe = el => el.isConnected;
       #|globalThis.listProbe = els => els.map(el => el.textContent);
       #|globalThis.readyProbe = n => document.querySelectorAll("b").length === n;
     ),
@@ -45,6 +46,12 @@ async test "named probes keep arguments as data across reloads" {
     _ => true
   }
   assert_true(missing)
+  let original = items.first().element_handle()
+  assert_eq(original.call_probe("attachedProbe").json(), true)
+  page.set_content("<b>one</b>")
+  assert_eq(original.call_probe("attachedProbe").json(), false)
+  assert_eq(items.first().call_probe("attachedProbe").json(), true)
+  original.dispose()
   mark.dispose()
   script.dispose()
   ignore(page.reload())

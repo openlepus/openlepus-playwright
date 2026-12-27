@@ -114,3 +114,17 @@ pub async fn Page::init_global(
     arg=JsValue::from_json([Json::string(name), value]),
   )
 }
+
+///|
+/// Inspect the original node even if a re-render replaced it. A locator
+/// would resolve again and could hide the replacement.
+pub async fn ElementHandle::call_probe(
+  self : ElementHandle,
+  name : String,
+  arg~ : JsValue = JsValue::undefined(),
+) -> JsValue {
+  self.evaluate_full(
+    Function(invoke_element_probe()),
+    arg=element_args(name, arg),
+  )
+}
